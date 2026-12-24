@@ -1,0 +1,38 @@
+{
+ "id": "syn-0284-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-light size=28 fg=#ffffff bg=#000000 scale=1.11",
+ "lines": [
+  {
+   "text": "その少年は学校の活動についていくことができなかった。",
+   "box": [
+    59,
+    61,
+    841,
+    91
+   ],
+   "targets": [
+    {
+     "start": 16,
+     "end": 25,
+     "surface": "ことができなかった",
+     "headword": "ことができなかった"
+    },
+    {
+     "start": 11,
+     "end": 16,
+     "surface": "ついていく",
+     "headword": "ついていく"
+    }
+   ]
+  }
+ ]
+}

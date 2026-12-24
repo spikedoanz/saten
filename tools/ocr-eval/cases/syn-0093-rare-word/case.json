@@ -1,0 +1,37 @@
+{
+ "id": "syn-0093-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "rare-word",
+  "dim",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 毮 font=notoserif-regular size=28 fg=#8a8a8a bg=#000000 scale=1.01",
+ "lines": [
+  {
+   "text": "草毮り",
+   "box": [
+    39,
+    38,
+    116,
+    65
+   ],
+   "hard": [
+    "毮"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "草毮り",
+     "headword": "草毮り"
+    }
+   ]
+  }
+ ]
+}

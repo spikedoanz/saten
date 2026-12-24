@@ -1,0 +1,31 @@
+{
+ "id": "syn-0353-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "word",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-regular size=42 fg=#f1f1f1 bg=#0f0f0f scale=0.86",
+ "lines": [
+  {
+   "text": "Ｘ線",
+   "box": [
+    39,
+    29,
+    104,
+    63
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "Ｘ線",
+     "headword": "Ｘ線"
+    }
+   ]
+  }
+ ]
+}

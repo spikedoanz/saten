@@ -1,0 +1,35 @@
+{
+ "id": "syn-0144-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "dim",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 縺 font=notosans-medium size=32 fg=#6e6e6e bg=#000000 scale=1.0",
+ "lines": [
+  {
+   "text": "手蔓縺",
+   "box": [
+    38,
+    53,
+    132,
+    85
+   ],
+   "hard": [
+    "縺"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "手蔓縺",
+     "headword": "手蔓縺"
+    }
+   ]
+  }
+ ]
+}

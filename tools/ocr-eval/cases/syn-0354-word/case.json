@@ -1,0 +1,30 @@
+{
+ "id": "syn-0354-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "word"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=42 fg=#202124 bg=#ffffff scale=1.0",
+ "lines": [
+  {
+   "text": "責務",
+   "box": [
+    37,
+    59,
+    118,
+    99
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "責務",
+     "headword": "責務"
+    }
+   ]
+  }
+ ]
+}

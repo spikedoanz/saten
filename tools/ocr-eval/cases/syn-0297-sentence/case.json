@@ -1,0 +1,37 @@
+{
+ "id": "syn-0297-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "sentence",
+  "jpeg"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=56 fg=#b0b0b0 bg=#0f0f0f scale=1.0",
+ "lines": [
+  {
+   "text": "それはいったい何なんだろう。",
+   "box": [
+    65,
+    38,
+    807,
+    90
+   ],
+   "targets": [
+    {
+     "start": 3,
+     "end": 7,
+     "surface": "いったい",
+     "headword": "いったい"
+    },
+    {
+     "start": 10,
+     "end": 13,
+     "surface": "だろう",
+     "headword": "だろう"
+    }
+   ]
+  }
+ ]
+}

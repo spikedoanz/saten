@@ -1,0 +1,13 @@
+{
+  "id": "real-youtube-subtitle-001",
+  "tags": ["real", "screenshot", "dark-mode", "youtube", "rare-kanji"],
+  "source": "YouTube video frame (1386x208) with burned-in white-on-black subtitles, supplied by the app owner.",
+  "notes": "User reported the earlier model failed on 惹 at the end of line 0. 惹 is present in both the stock PP-OCRv6 dict (18,708 chars) and ja-v1 dict (18,957 chars). Non-Japanese UI text ('38:51 / 44:52', 'In this video') is excluded, matching real-youtube-dark-001. Boxes were measured from glyph pixel rows and padded ~4px inside the black subtitle box. 惹きつけられる wraps across lines 0-1.",
+  "lines": [
+    {"text": "すごくギャップがあってとても惹きつけ", "box": [440, 62, 945, 96], "hard": ["惹"],
+     "targets": [{"start": 3, "end": 7, "surface": "ギャップ", "headword": "ギャップ"},
+                 {"start": 14, "end": 18, "surface": "惹きつけ", "headword": "惹きつける"}]},
+    {"text": "られるそういう裏切りです", "box": [443, 101, 780, 135],
+     "targets": [{"start": 7, "end": 10, "surface": "裏切り", "headword": "裏切り"}]}
+  ]
+}

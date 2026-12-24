@@ -1,0 +1,32 @@
+{
+ "id": "syn-0396-screen",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "screen",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notosans-regular size=44 fg=#222222 bg=#fafafa scale=1.04",
+ "lines": [
+  {
+   "text": "予約席はありますか。子供たちは",
+   "box": [
+    53,
+    125,
+    733,
+    168
+   ]
+  },
+  {
+   "text": "じっとはしていられない。",
+   "box": [
+    61,
+    203,
+    568,
+    244
+   ]
+  }
+ ]
+}

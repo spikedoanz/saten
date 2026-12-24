@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+ * Gaten
+ * Copyright (C) 2026 Anurag Raut
+ * Portions derived from CircleToSearch, Copyright (C) 2025 AKS-Labs
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ -->
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- The answers' own feedback vibrates through the Vibrator service (`ui/Feedback.kt`'s
+         FeedbackPattern), which needs this; the five older cues go through
+         View.performHapticFeedback and would not. It is a normal permission: granted at install,
+         never prompted for. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Reading is offline: the screenshot is recognised on-device, the dictionary is bundled and
+         the Anki export is local IPC. INTERNET is here for optional WaniKani (wanikani/) after a
+         personal access token is connected on the WaniKani settings screen: connecting or
+         rechecking sends the token to api.wanikani.com over HTTPS, and
+            opening a kanji or one of its radicals sends that character or that subject id to fetch
+            the page (plus cdn.wanikani.com for the SVG of a radical that has no character). Pages
+            are cached on the device and read from there offline; nothing is fetched or cached in the
+            background.
+
+         The screenshot, the scanned sentence and the other words never leave the device. With a token
+         connected, WaniKani study progress is read too - the account's level, the reviews due now and
+         over the next 24 hours, and how its items are spread across WaniKani's review stages - for the
+         analytics dashboard. It comes from api.wanikani.com, through the same allow-listed read-only
+         client, is cached on the device, and is never sent anywhere else.
+
+         The OCR model no longer downloads anything in-app. On a Play install the optional PP-OCRv6
+         Medium model arrives through Google Play's own fast-follow asset pack (ocr/PpOcrPack.kt),
+         which Play fetches and verifies; Gaten only reads the installed files, and an install Play
+         did not make cannot get the engine at all — so this permission is not used by the OCR path.
+
+         It also has to be declared rather than removed: ML Kit's transport library and ONNX Runtime
+         both ask for it for their analytics and telemetry backends, and stripping it from the merged
+         manifest would take those libraries' integrations with it. ACCESS_NETWORK_STATE, which those
+         libraries also merge in, is not requested by this app's own code. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- AnkiDroid is reached through its `flashcards` ContentProvider, which Android 11+ hides from
+         other packages unless the package is named here. The provider's READ_WRITE_DATABASE
+         permission comes along with the API library. No network is involved: this is on-device IPC. -->
+    <queries>
+        <package android:name="com.ichi2.anki" />
+    </queries>
+
+    <!-- MainActivity's portrait lock makes the build imply android.hardware.screen.portrait as a
+         required feature, which Play uses to hide the app from devices that do not report
+         portrait (some tablets, Chromebooks, desktop and Android XR). The lock is a layout choice,
+         not a hardware need, so the feature is declared optional: those devices can install the
+         app and show it letterboxed in a portrait window. -->
+    <uses-feature
+        android:name="android.hardware.screen.portrait"
+        android:required="false" />
+
+    <!-- Backup: allowBackup with whitelist rules (res/xml/backup_rules.xml, data_extraction_rules.xml)
+         restores the user's own state after a reinstall. hasFragileUserData makes Android 10+ offer
+         "Keep app data" in the uninstall dialog, so the data can survive the uninstall altogether. -->
+    <application
+        android:name=".MainApplication"
+        android:allowBackup="true"
+        android:hasFragileUserData="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Gaten"
+        android:enableOnBackInvokedCallback="false"
+        android:extractNativeLibs="true"
+        tools:targetApi="31">
+        <!-- Targeting SDK 36, Android 16 ignores screenOrientation on large screens
+             (smallest width >= 600dp), so tablets and unfolded foldables would rotate the app into
+             a landscape layout it does not have. This opts out of that change and keeps the
+             portrait lock there. It is only honoured while targetSdk is 36: SDK 37 removes it, and
+             by then the screens need a large-screen/landscape form. -->
+        <property
+            android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY"
+            android:value="true" />
+        <!-- The React host's activity, with the window settings React Native expects of it.
+
+             configChanges: these are handled without recreating the activity — ReactActivity hands
+             onConfigurationChanged to React, which re-reads the display metrics and announces a
+             colour-scheme change to the JS `Appearance` module, so a rotation or a dark-mode switch
+             repaints the running app instead of rebuilding the activity (and every saveable screen
+             state in it). It is the list the React Native template ships; anything not named here is
+             still delivered as a recreation, which MainActivity's react-native-screens fragment
+             factory covers.
+
+             windowSoftInputMode: from targetSdk 35 on, Android 15 and later display the app
+             edge-to-edge, so the window need not shrink for the keyboard on its own. The one RN
+             screen that has a list under a keyboard turns that inset into layout itself (the search
+             tab, through KeyboardAvoidingView), so adjustResize — the platform's own layout
+             adjustment for the IME, and the precondition that component documents on Android — is
+             still what is declared here.
+
+             Measured on a moto g35 5G (Android 15, gesture navigation) after installing this build:
+             with the keyboard up the app's own root view still spans the full 1080×2400 — the window
+             is *not* resized, so adjustResize alone changes nothing, and the inset is turned into
+             layout in JS instead. The search screen wraps its whole body in KeyboardAvoidingView
+             (`behavior="padding"`, no `keyboardVerticalOffset` — it is the scene's top child, so its
+             frame is already the rectangle that calculation wants): with the keyboard up (top edge
+             measured at y=1591) the results list's own bounds become [0,448][1080,1591] — it ends
+             exactly at the keyboard's top edge — and with the keyboard hidden they return to
+             [0,448][1080,2200], the full scene, so nothing is padded twice.
+
+             The launcher reaches this permanent component through LauncherActivity. It stays
+             enabled for the lookup overlay, Quick Settings tile and settings deep links too.
+
+             screenOrientation: Gaten's own UI is portrait only. Every screen, the bottom bar and the
+             tab headings are laid out for a tall window, and none of them has a landscape form. The
+             lock is on this activity because this activity is that UI.
+
+             It deliberately does not reach the lookup sheet: the sheet is drawn in the accessibility
+             service's own TYPE_ACCESSIBILITY_OVERLAY window (OverlayWindowController), a different
+             window that follows the display, so the sheet keeps its landscape form — held sideways
+             it is one full-height panel — while the app behind it stays portrait. The two windows
+             are independent: locking the app must not lock the overlay, and the overlay is not a
+             reason to let the app rotate. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Gaten"
+            android:screenOrientation="portrait"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Keep the alias's task separate from MainActivity. Android may finish a disabled
+             alias's activity/task even with DONT_KILL_APP; this dispatcher finishes before the
+             theme/icon sync on MainActivity's resume. NoDisplay prevents an extra launch screen. -->
+        <activity
+            android:name=".LauncherActivity"
+            android:exported="false"
+            android:noHistory="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <!-- Stable component names preserve Android's enabled-state overrides across updates.
+             Fully qualified targets also preserve the com.gaten.app namespace when the manifest
+             package is renamed to the installed applicationId (com.gaten). -->
+        <!-- The app ships light, so the light alias is the one a fresh install starts on; every
+             launch resyncs it from the stored choice (LauncherIcon). -->
+        <activity-alias
+            android:name="com.gaten.app.LauncherIconSystem"
+            android:targetActivity="com.gaten.app.LauncherActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.gaten.app.LauncherIconLight"
+            android:targetActivity="com.gaten.app.LauncherActivity"
+            android:exported="true"
+            android:enabled="true"
+            android:icon="@mipmap/ic_launcher_light"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.gaten.app.LauncherIconDark"
+            android:targetActivity="com.gaten.app.LauncherActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_dark"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <service
+            android:name=".GatenAccessibilityService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- Does nothing with notifications: it exists only so MediaSessionManager will hand
+             Gaten the active media sessions, which the platform gates on notification access. -->
+        <service
+            android:name=".media.MediaNotificationListener"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- While lookup mode is on, the trigger is answered by the accessibility service's
+             context-registered receiver: a custom, action-only broadcast is not delivered to a
+             manifest receiver on apps targeting Android 8.0+. This receiver stays exported for a
+             sender that names it explicitly, and keeps the floating-button-changed action below.
+             The trigger actions are deliberately not in this filter, so a package-scoped send is
+             delivered exactly once — to the context-registered receiver, not also here. -->
+        <receiver
+            android:name=".LookupTriggerReceiver"
+            android:exported="true">
+            <intent-filter>
+                <!-- Sent by the home screen after the floating-button switch is toggled. -->
+                <action android:name="com.gaten.app.action.FLOATING_BUTTON_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".LookupTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_qs_lookup"
+            android:label="@string/qs_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".CaptionTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_qs_lookup"
+            android:label="@string/caption_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".captions.LiveCaptionService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+
+        <activity
+            android:name=".captions.CaptionProjectionActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+
+</manifest>

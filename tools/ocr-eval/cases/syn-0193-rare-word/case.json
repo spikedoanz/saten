@@ -1,0 +1,37 @@
+{
+ "id": "syn-0193-rare-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "rare-word",
+  "dim",
+  "scaled",
+  "rare-kanji",
+  "kokuji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 辷 font=notosans-regular size=28 fg=#999999 bg=#ffffff scale=1.09",
+ "lines": [
+  {
+   "text": "地辷",
+   "box": [
+    44,
+    34,
+    102,
+    63
+   ],
+   "hard": [
+    "辷"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "地辷",
+     "headword": "地辷"
+    }
+   ]
+  }
+ ]
+}

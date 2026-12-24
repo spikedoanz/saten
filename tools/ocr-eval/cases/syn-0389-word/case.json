@@ -1,0 +1,32 @@
+{
+ "id": "syn-0389-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "word",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=56 fg=#222222 bg=#fafafa scale=0.97",
+ "lines": [
+  {
+   "text": "成約",
+   "box": [
+    35,
+    36,
+    139,
+    89
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "成約",
+     "headword": "成約"
+    }
+   ]
+  }
+ ]
+}

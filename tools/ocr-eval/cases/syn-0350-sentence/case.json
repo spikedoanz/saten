@@ -1,0 +1,39 @@
+{
+ "id": "syn-0350-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "dim",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-regular size=32 fg=#9aa0a6 bg=#1e1e1e scale=1.07",
+ "lines": [
+  {
+   "text": "そのショーは今夜の番組の大きな呼び物になる。",
+   "box": [
+    37,
+    64,
+    762,
+    98
+   ],
+   "targets": [
+    {
+     "start": 12,
+     "end": 15,
+     "surface": "大きな",
+     "headword": "大きな"
+    },
+    {
+     "start": 15,
+     "end": 18,
+     "surface": "呼び物",
+     "headword": "呼び物"
+    }
+   ]
+  }
+ ]
+}

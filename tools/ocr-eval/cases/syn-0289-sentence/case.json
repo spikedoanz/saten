@@ -1,0 +1,37 @@
+{
+ "id": "syn-0289-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "sentence",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-light size=56 fg=#5f6368 bg=#fafafa scale=1.02",
+ "lines": [
+  {
+   "text": "外相は、戦争は避けられないと言った。",
+   "box": [
+    42,
+    43,
+    1028,
+    96
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "外相",
+     "headword": "外相"
+    },
+    {
+     "start": 4,
+     "end": 6,
+     "surface": "戦争",
+     "headword": "戦争"
+    }
+   ]
+  }
+ ]
+}

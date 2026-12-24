@@ -1,0 +1,38 @@
+{
+ "id": "syn-0283-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "dim",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-light size=42 fg=#909090 bg=#0f0f0f scale=0.87",
+ "lines": [
+  {
+   "text": "計画は雨でぜんぜんだめになった。",
+   "box": [
+    42,
+    32,
+    600,
+    67
+   ],
+   "targets": [
+    {
+     "start": 5,
+     "end": 9,
+     "surface": "ぜんぜん",
+     "headword": "ぜんぜん"
+    },
+    {
+     "start": 11,
+     "end": 15,
+     "surface": "になった",
+     "headword": "になった"
+    }
+   ]
+  }
+ ]
+}

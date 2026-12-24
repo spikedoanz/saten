@@ -1,0 +1,38 @@
+{
+ "id": "syn-0345-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-light size=32 fg=#aaaaaa bg=#000000 scale=0.89",
+ "lines": [
+  {
+   "text": "一つお願いを聞いてくれませんか。",
+   "box": [
+    30,
+    36,
+    466,
+    62
+   ],
+   "targets": [
+    {
+     "start": 9,
+     "end": 14,
+     "surface": "くれません",
+     "headword": "くれません"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "一つ",
+     "headword": "一つ"
+    }
+   ]
+  }
+ ]
+}

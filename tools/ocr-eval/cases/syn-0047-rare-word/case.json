@@ -1,0 +1,35 @@
+{
+ "id": "syn-0047-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 宀 font=notosans-regular size=56 fg=#e0e0e0 bg=#1e1e1e scale=1.03",
+ "lines": [
+  {
+   "text": "宀部",
+   "box": [
+    63,
+    69,
+    171,
+    123
+   ],
+   "hard": [
+    "宀"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "宀部",
+     "headword": "宀部"
+    }
+   ]
+  }
+ ]
+}

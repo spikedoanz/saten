@@ -1,0 +1,36 @@
+{
+ "id": "syn-0097-rare-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "rare-word",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 滊 font=notosans-bold size=32 fg=#000000 bg=#ffffff scale=0.88",
+ "lines": [
+  {
+   "text": "滊車",
+   "box": [
+    42,
+    46,
+    97,
+    74
+   ],
+   "hard": [
+    "滊"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "滊車",
+     "headword": "滊車"
+    }
+   ]
+  }
+ ]
+}

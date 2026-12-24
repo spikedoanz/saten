@@ -1,0 +1,38 @@
+{
+ "id": "syn-0326-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-bold size=56 fg=#dddddd bg=#121212 scale=0.87",
+ "lines": [
+  {
+   "text": "僕は彼のような奴を尊敬したくない。",
+   "box": [
+    36,
+    55,
+    833,
+    102
+   ],
+   "targets": [
+    {
+     "start": 11,
+     "end": 16,
+     "surface": "したくない",
+     "headword": "したくない"
+    },
+    {
+     "start": 4,
+     "end": 7,
+     "surface": "ような",
+     "headword": "ような"
+    }
+   ]
+  }
+ ]
+}

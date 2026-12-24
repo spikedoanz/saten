@@ -1,0 +1,35 @@
+{
+ "id": "syn-0041-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "rare-word",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 壒 font=notoserif-regular size=32 fg=#dddddd bg=#121212 scale=1.05",
+ "lines": [
+  {
+   "text": "壒嚢鈔",
+   "box": [
+    35,
+    57,
+    133,
+    88
+   ],
+   "hard": [
+    "壒"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "壒嚢鈔",
+     "headword": "壒嚢鈔"
+    }
+   ]
+  }
+ ]
+}

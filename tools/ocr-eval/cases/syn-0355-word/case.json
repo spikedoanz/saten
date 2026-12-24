@@ -1,0 +1,32 @@
+{
+ "id": "syn-0355-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "word",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=56 fg=#a0a0a0 bg=#121212 scale=0.9",
+ "lines": [
+  {
+   "text": "不祥事",
+   "box": [
+    56,
+    49,
+    204,
+    98
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "不祥事",
+     "headword": "不祥事"
+    }
+   ]
+  }
+ ]
+}

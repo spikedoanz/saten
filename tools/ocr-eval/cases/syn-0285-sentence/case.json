@@ -1,0 +1,37 @@
+{
+ "id": "syn-0285-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "sentence",
+  "jpeg"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=sourcehanserif-regular size=32 fg=#a0a0a0 bg=#121212 scale=1.0",
+ "lines": [
+  {
+   "text": "何がその机の上にありますか。",
+   "box": [
+    46,
+    42,
+    472,
+    72
+   ],
+   "targets": [
+    {
+     "start": 8,
+     "end": 12,
+     "surface": "あります",
+     "headword": "あります"
+    },
+    {
+     "start": 2,
+     "end": 4,
+     "surface": "その",
+     "headword": "その"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "syn-0394-screen",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "screen",
+  "jpeg",
+  "scaled",
+  "rare-kanji",
+  "kokuji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notosans-medium size=30 fg=#f1f1f1 bg=#0f0f0f scale=1.02",
+ "lines": [
+  {
+   "text": "凧揚げをしよう。その新作映画の前評判は非常に好ましいも",
+   "box": [
+    40,
+    41,
+    864,
+    72
+   ],
+   "hard": [
+    "凧"
+   ]
+  },
+  {
+   "text": "のである。彼女はいわゆる野球後家だ。",
+   "box": [
+    41,
+    95,
+    572,
+    126
+   ]
+  }
+ ]
+}

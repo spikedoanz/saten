@@ -1,0 +1,38 @@
+{
+ "id": "syn-0308-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "sentence",
+  "dim",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-bold size=28 fg=#999999 bg=#ffffff scale=0.86",
+ "lines": [
+  {
+   "text": "新しい客はホテルの宿帳に登録せねばならない。",
+   "box": [
+    46,
+    30,
+    561,
+    54
+   ],
+   "targets": [
+    {
+     "start": 14,
+     "end": 21,
+     "surface": "せねばならない",
+     "headword": "せねばならない"
+    },
+    {
+     "start": 5,
+     "end": 8,
+     "surface": "ホテル",
+     "headword": "ホテル"
+    }
+   ]
+  }
+ ]
+}

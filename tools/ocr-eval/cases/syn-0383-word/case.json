@@ -1,0 +1,32 @@
+{
+ "id": "syn-0383-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "word",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-bold size=32 fg=#dddddd bg=#121212 scale=0.86",
+ "lines": [
+  {
+   "text": "濃度",
+   "box": [
+    46,
+    28,
+    100,
+    56
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "濃度",
+     "headword": "濃度"
+    }
+   ]
+  }
+ ]
+}

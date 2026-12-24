@@ -1,0 +1,33 @@
+{
+ "id": "syn-0404-screen",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "screen",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notosans-medium size=44 fg=#333333 bg=#f8f8f8 scale=0.99",
+ "lines": [
+  {
+   "text": "私は彼に電話をしたが、話中だった。彼",
+   "box": [
+    28,
+    121,
+    810,
+    163
+   ]
+  },
+  {
+   "text": "女は遅刻の言い訳をした。",
+   "box": [
+    29,
+    189,
+    523,
+    230
+   ]
+  }
+ ]
+}

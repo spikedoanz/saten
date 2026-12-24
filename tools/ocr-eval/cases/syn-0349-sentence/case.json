@@ -1,0 +1,37 @@
+{
+ "id": "syn-0349-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "dim"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-bold size=48 fg=#6e6e6e bg=#000000 scale=1.0",
+ "lines": [
+  {
+   "text": "彼女もまたあの辞書を買った。",
+   "box": [
+    55,
+    40,
+    695,
+    86
+   ],
+   "targets": [
+    {
+     "start": 3,
+     "end": 5,
+     "surface": "また",
+     "headword": "また"
+    },
+    {
+     "start": 5,
+     "end": 7,
+     "surface": "あの",
+     "headword": "あの"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "syn-0091-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "dim",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 殱 font=notosans-light size=32 fg=#7c7c7c bg=#1e1e1e scale=0.89",
+ "lines": [
+  {
+   "text": "殱滅",
+   "box": [
+    33,
+    54,
+    88,
+    81
+   ],
+   "hard": [
+    "殱"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "殱滅",
+     "headword": "殱滅"
+    }
+   ]
+  }
+ ]
+}

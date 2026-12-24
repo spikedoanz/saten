@@ -1,0 +1,37 @@
+{
+ "id": "syn-0303-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "jpeg"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=36 fg=#a0a0a0 bg=#121212 scale=1.0",
+ "lines": [
+  {
+   "text": "その店は劇場の真ん前にあります。",
+   "box": [
+    44,
+    47,
+    590,
+    82
+   ],
+   "targets": [
+    {
+     "start": 11,
+     "end": 15,
+     "surface": "あります",
+     "headword": "あります"
+    },
+    {
+     "start": 7,
+     "end": 10,
+     "surface": "真ん前",
+     "headword": "真ん前"
+    }
+   ]
+  }
+ ]
+}

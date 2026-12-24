@@ -1,0 +1,36 @@
+{
+ "id": "syn-0118-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "dim",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 磤 font=notosans-medium size=36 fg=#6e6e6e bg=#000000 scale=0.91",
+ "lines": [
+  {
+   "text": "磤馭慮島",
+   "box": [
+    50,
+    38,
+    180,
+    70
+   ],
+   "hard": [
+    "磤"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 4,
+     "surface": "磤馭慮島",
+     "headword": "磤馭慮島"
+    }
+   ]
+  }
+ ]
+}

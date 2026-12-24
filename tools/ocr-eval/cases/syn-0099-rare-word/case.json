@@ -1,0 +1,36 @@
+{
+ "id": "syn-0099-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "rare-word",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 熕 font=sourcehanserif-regular size=28 fg=#a0a0a0 bg=#121212 scale=0.87",
+ "lines": [
+  {
+   "text": "砲熕",
+   "box": [
+    23,
+    31,
+    70,
+    54
+   ],
+   "hard": [
+    "熕"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "砲熕",
+     "headword": "砲熕"
+    }
+   ]
+  }
+ ]
+}

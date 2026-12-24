@@ -1,0 +1,37 @@
+{
+ "id": "syn-0296-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "sentence",
+  "jpeg"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=28 fg=#000000 bg=#ffffff scale=1.0",
+ "lines": [
+  {
+   "text": "彼女は私に対する態度がいつもと違っていた。",
+   "box": [
+    31,
+    39,
+    600,
+    66
+   ],
+   "targets": [
+    {
+     "start": 4,
+     "end": 8,
+     "surface": "に対する",
+     "headword": "に対する"
+    },
+    {
+     "start": 11,
+     "end": 14,
+     "surface": "いつも",
+     "headword": "いつも"
+    }
+   ]
+  }
+ ]
+}

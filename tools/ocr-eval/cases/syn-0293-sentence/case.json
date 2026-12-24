@@ -1,0 +1,38 @@
+{
+ "id": "syn-0293-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "sentence",
+  "dim",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=sourcehanserif-regular size=48 fg=#909090 bg=#0f0f0f scale=1.08",
+ "lines": [
+  {
+   "text": "彼がいつ来るかわからないが、来れば最善を尽くすだろう。",
+   "box": [
+    49,
+    51,
+    1417,
+    101
+   ],
+   "targets": [
+    {
+     "start": 17,
+     "end": 23,
+     "surface": "最善を尽くす",
+     "headword": "最善を尽くす"
+    },
+    {
+     "start": 7,
+     "end": 12,
+     "surface": "わからない",
+     "headword": "わからない"
+    }
+   ]
+  }
+ ]
+}

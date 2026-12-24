@@ -1,0 +1,35 @@
+{
+ "id": "syn-0213-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 韲 font=notosans-regular size=56 fg=#f1f1f1 bg=#0f0f0f scale=1.1",
+ "lines": [
+  {
+   "text": "粉韲",
+   "box": [
+    51,
+    43,
+    170,
+    101
+   ],
+   "hard": [
+    "韲"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "粉韲",
+     "headword": "粉韲"
+    }
+   ]
+  }
+ ]
+}

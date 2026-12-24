@@ -1,0 +1,33 @@
+{
+ "id": "syn-0365-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "word",
+  "dim",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-bold size=36 fg=#7c7c7c bg=#1e1e1e scale=1.01",
+ "lines": [
+  {
+   "text": "架設",
+   "box": [
+    58,
+    47,
+    129,
+    83
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "架設",
+     "headword": "架設"
+    }
+   ]
+  }
+ ]
+}

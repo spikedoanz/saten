@@ -1,0 +1,37 @@
+{
+ "id": "syn-0102-rare-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "rare-word",
+  "dim",
+  "scaled",
+  "rare-kanji",
+  "kokuji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 燵 font=notosans-medium size=42 fg=#666666 bg=#f8f8f8 scale=0.9",
+ "lines": [
+  {
+   "text": "掘火燵",
+   "box": [
+    48,
+    42,
+    159,
+    78
+   ],
+   "hard": [
+    "燵"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "掘火燵",
+     "headword": "掘火燵"
+    }
+   ]
+  }
+ ]
+}

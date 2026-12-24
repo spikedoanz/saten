@@ -1,0 +1,38 @@
+{
+ "id": "syn-0287-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-bold size=56 fg=#555555 bg=#ffffff scale=0.87",
+ "lines": [
+  {
+   "text": "地球は球の形をしている。",
+   "box": [
+    43,
+    56,
+    593,
+    102
+   ],
+   "targets": [
+    {
+     "start": 7,
+     "end": 11,
+     "surface": "している",
+     "headword": "している"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "地球",
+     "headword": "地球"
+    }
+   ]
+  }
+ ]
+}

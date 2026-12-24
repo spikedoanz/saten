@@ -1,0 +1,30 @@
+{
+ "id": "syn-0316-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "sentence"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=56 fg=#e8eaed bg=#000000 scale=1.0",
+ "lines": [
+  {
+   "text": "その音で目覚めた。",
+   "box": [
+    40,
+    51,
+    500,
+    103
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "その",
+     "headword": "その"
+    }
+   ]
+  }
+ ]
+}

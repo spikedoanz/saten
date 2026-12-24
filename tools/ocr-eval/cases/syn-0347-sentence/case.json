@@ -1,0 +1,37 @@
+{
+ "id": "syn-0347-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "sentence",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-bold size=56 fg=#5f6368 bg=#fafafa scale=1.1",
+ "lines": [
+  {
+   "text": "私達は先日英語の先生をたずねた。",
+   "box": [
+    27,
+    42,
+    969,
+    101
+   ],
+   "targets": [
+    {
+     "start": 11,
+     "end": 15,
+     "surface": "たずねた",
+     "headword": "たずねた"
+    },
+    {
+     "start": 3,
+     "end": 5,
+     "surface": "先日",
+     "headword": "先日"
+    }
+   ]
+  }
+ ]
+}

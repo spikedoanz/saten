@@ -1,0 +1,32 @@
+{
+ "id": "syn-0368-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "word",
+  "dim",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-light size=48 fg=#9aa0a6 bg=#1e1e1e scale=1.07",
+ "lines": [
+  {
+   "text": "細る",
+   "box": [
+    28,
+    51,
+    121,
+    98
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "細る",
+     "headword": "細る"
+    }
+   ]
+  }
+ ]
+}

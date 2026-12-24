@@ -1,0 +1,36 @@
+{
+ "id": "syn-0139-rare-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "rare-word",
+  "jpeg",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 粏 font=sourcehanserif-regular size=56 fg=#111111 bg=#f8f8f8 scale=1.0",
+ "lines": [
+  {
+   "text": "隣の糂粏味噌",
+   "box": [
+    43,
+    45,
+    374,
+    97
+   ],
+   "hard": [
+    "糂",
+    "粏"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 6,
+     "surface": "隣の糂粏味噌",
+     "headword": "隣の糂粏味噌"
+    }
+   ]
+  }
+ ]
+}

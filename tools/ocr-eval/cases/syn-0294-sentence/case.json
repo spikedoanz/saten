@@ -1,0 +1,37 @@
+{
+ "id": "syn-0294-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "sentence",
+  "jpeg"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=sourcehanserif-regular size=48 fg=#333333 bg=#f8f8f8 scale=1.0",
+ "lines": [
+  {
+   "text": "そしてテリーテイトに私の最初の手紙を書き始めた。",
+   "box": [
+    64,
+    42,
+    1176,
+    88
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "そして",
+     "headword": "そして"
+    },
+    {
+     "start": 12,
+     "end": 14,
+     "surface": "最初",
+     "headword": "最初"
+    }
+   ]
+  }
+ ]
+}

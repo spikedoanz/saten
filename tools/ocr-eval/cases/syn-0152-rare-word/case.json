@@ -1,0 +1,35 @@
+{
+ "id": "syn-0152-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 艪 font=notosans-regular size=48 fg=#a0a0a0 bg=#121212 scale=0.93",
+ "lines": [
+  {
+   "text": "艪",
+   "box": [
+    33,
+    54,
+    75,
+    97
+   ],
+   "hard": [
+    "艪"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 1,
+     "surface": "艪",
+     "headword": "艪"
+    }
+   ]
+  }
+ ]
+}

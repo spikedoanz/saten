@@ -1,0 +1,37 @@
+{
+ "id": "syn-0187-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "dim",
+  "jpeg",
+  "rare-kanji",
+  "kokuji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 躾 font=notosans-regular size=48 fg=#9aa0a6 bg=#1e1e1e scale=1.0",
+ "lines": [
+  {
+   "text": "不躾",
+   "box": [
+    40,
+    38,
+    133,
+    84
+   ],
+   "hard": [
+    "躾"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "不躾",
+     "headword": "不躾"
+    }
+   ]
+  }
+ ]
+}

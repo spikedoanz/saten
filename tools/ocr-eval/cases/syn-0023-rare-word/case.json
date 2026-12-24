@@ -1,0 +1,37 @@
+{
+ "id": "syn-0023-rare-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "rare-word",
+  "dim",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 卆 font=notosans-light size=32 fg=#999999 bg=#ffffff scale=0.91",
+ "lines": [
+  {
+   "text": "卆寿",
+   "box": [
+    45,
+    33,
+    101,
+    60
+   ],
+   "hard": [
+    "卆"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "卆寿",
+     "headword": "卆寿"
+    }
+   ]
+  }
+ ]
+}

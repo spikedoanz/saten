@@ -1,0 +1,36 @@
+{
+ "id": "syn-0181-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "dim",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 豼 font=notosans-light size=36 fg=#7c7c7c bg=#1e1e1e scale=1.03",
+ "lines": [
+  {
+   "text": "豼貅",
+   "box": [
+    45,
+    61,
+    118,
+    96
+   ],
+   "hard": [
+    "豼"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "豼貅",
+     "headword": "豼貅"
+    }
+   ]
+  }
+ ]
+}

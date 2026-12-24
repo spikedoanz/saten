@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+ * Gaten
+ * Copyright (C) 2026 Anurag Raut
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ -->
+
+<resources>
+
+    <!-- Add to Anki -->
+    <string name="anki_add">Add to Anki</string>
+    <string name="anki_added">Added</string>
+    <string name="anki_duplicate">Already in Anki</string>
+    <string name="anki_checking">Checking Anki</string>
+    <string name="anki_adding">Adding</string>
+    <string name="anki_deck">Anki deck</string>
+    <!-- The deck row in the sheet's footer is a control: it names the change it opens. -->
+    <string name="anki_deck_change">Change deck</string>
+    <string name="anki_deck_cancel">Close the deck list</string>
+    <string name="anki_deck_empty">AnkiDroid has no decks to choose</string>
+    <string name="anki_deck_retry">Try again</string>
+    <string name="anki_not_installed">Install AnkiDroid to add cards</string>
+    <string name="anki_error_permission">Anki denied access</string>
+    <string name="anki_error_deck">Could not create the deck</string>
+    <string name="anki_error_model">Could not create the note type</string>
+    <string name="anki_error_failed">Could not add the word</string>
+    <string name="anki_error_remove">Could not remove the word from Anki</string>
+    <string name="anki_error_remove_changed">Nothing was removed because Anki changed; try again.</string>
+    <string name="anki_error_configuration">Check the note type in Anki cards</string>
+    <string name="anki_error_empty_first_field">The first Anki field is empty. Check field mappings in Anki cards.</string>
+    <string name="anki_settings_title">Anki</string>
+    <string name="anki_settings_summary">Choose a deck, map note fields, and customize your cards.</string>
+    <string name="anki_settings_open">Customize cards</string>
+    <string name="anki_settings_back">Back</string>
+    <string name="anki_settings_save">Save</string>
+    <string name="anki_settings_saved">Anki settings saved</string>
+    <string name="anki_settings_not_installed">Install AnkiDroid to add cards. You can configure Gaten cards here first.</string>
+    <string name="anki_settings_permission">Allow AnkiDroid access to choose existing decks and note types and add cards directly. Without access, Add to Anki is unavailable; grant access here.</string>
+    <string name="anki_settings_connect">Allow AnkiDroid access</string>
+    <string name="anki_settings_refresh">Refresh from AnkiDroid</string>
+    <string name="anki_settings_load_failed">Could not read AnkiDroid. Open AnkiDroid, then try Refresh.</string>
+    <string name="anki_settings_loading">Reading AnkiDroid</string>
+    <string name="anki_settings_deck">Deck</string>
+    <string name="anki_settings_deck_help">Enter a deck name, or choose an existing deck. A new deck is created on your next export.</string>
+    <string name="anki_settings_choose_deck">Choose existing deck</string>
+    <string name="anki_settings_tags">Tags</string>
+    <string name="anki_settings_tags_help">Separate tags with spaces. Leave empty for no tags.</string>
+    <string name="anki_settings_note_type">Note type</string>
+    <string name="anki_settings_managed">Gaten cards (customizable)</string>
+    <string name="anki_settings_unavailable_model">Saved note type (unavailable)</string>
+    <string name="anki_settings_mapping_help">Choose what fills each Anki field. Map Expression to at least one field. Duplicates are checked using the first field across this note type, in all decks. Choose the note type again to reload changed fields.</string>
+    <string name="anki_settings_existing_help">This note type keeps its own templates and styling from AnkiDroid. Cloze note types require cloze text and are not supported.</string>
+    <string name="anki_settings_expression">Expression</string>
+    <string name="anki_settings_reading">Reading</string>
+    <string name="anki_settings_meaning">Meaning and part of speech</string>
+    <string name="anki_settings_empty">Leave empty</string>
+    <string name="anki_settings_templates">Edit front, back, and styling</string>
+    <string name="anki_settings_template_help">Use {{Expression}}, {{Reading}}, and {{Meaning}} in HTML. {{FrontSide}} repeats the front on the back. Conditional sections such as {{#Reading}}…{{/Reading}} are supported. {{Meaning}} carries the word’s glosses and part of speech. New layouts apply to future exports; existing cards keep their note type. Duplicates are checked within the active note type.</string>
+    <string name="anki_settings_front">Front (HTML)</string>
+    <string name="anki_settings_back_template">Back (HTML)</string>
+    <string name="anki_settings_css">Styling (CSS)</string>
+    <string name="anki_settings_reset_templates">Restore default layout</string>
+    <string name="anki_settings_invalid_deck">Enter a deck name of up to 200 characters, without empty :: sections or control characters.</string>
+    <string name="anki_settings_invalid_tags">Use tags without control characters (up to 1,000 characters in total).</string>
+    <string name="anki_settings_invalid_front">Enter a valid front template using supported fields (up to 32,000 characters).</string>
+    <string name="anki_settings_invalid_back">Enter a valid back template using supported fields (up to 32,000 characters).</string>
+    <string name="anki_settings_invalid_css">Styling must be at most 32,000 characters and contain no null characters.</string>
+    <string name="anki_settings_invalid_mapping">Map Expression to a field and fill the first field. Reload the note type if its fields have changed.</string>
+</resources>

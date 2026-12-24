@@ -1,0 +1,37 @@
+{
+ "id": "syn-0337-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "sentence",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=36 fg=#111111 bg=#f8f8f8 scale=0.95",
+ "lines": [
+  {
+   "text": "彼女はそんなに急いで行く必要はなかったのに。",
+   "box": [
+    48,
+    40,
+    778,
+    72
+   ],
+   "targets": [
+    {
+     "start": 3,
+     "end": 7,
+     "surface": "そんなに",
+     "headword": "そんなに"
+    },
+    {
+     "start": 15,
+     "end": 19,
+     "surface": "なかった",
+     "headword": "なかった"
+    }
+   ]
+  }
+ ]
+}

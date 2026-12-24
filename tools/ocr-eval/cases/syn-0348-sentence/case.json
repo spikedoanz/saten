@@ -1,0 +1,38 @@
+{
+ "id": "syn-0348-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "sentence",
+  "dim",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=36 fg=#909090 bg=#0f0f0f scale=0.91",
+ "lines": [
+  {
+   "text": "私は君が来るのを当然だと思っていた。",
+   "box": [
+    50,
+    47,
+    619,
+    78
+   ],
+   "targets": [
+    {
+     "start": 4,
+     "end": 6,
+     "surface": "来る",
+     "headword": "来る"
+    },
+    {
+     "start": 8,
+     "end": 10,
+     "surface": "当然",
+     "headword": "当然"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "syn-0336-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-regular size=36 fg=#aaaaaa bg=#000000 scale=0.98",
+ "lines": [
+  {
+   "text": "ここは快適な部屋だ。",
+   "box": [
+    60,
+    56,
+    385,
+    90
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "ここ",
+     "headword": "ここ"
+    },
+    {
+     "start": 6,
+     "end": 8,
+     "surface": "部屋",
+     "headword": "部屋"
+    }
+   ]
+  }
+ ]
+}

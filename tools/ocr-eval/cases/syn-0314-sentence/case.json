@@ -1,0 +1,37 @@
+{
+ "id": "syn-0314-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "sentence",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=sourcehanserif-regular size=28 fg=#ffffff bg=#000000 scale=1.04",
+ "lines": [
+  {
+   "text": "聴衆は主に学生からなっていた。",
+   "box": [
+    28,
+    50,
+    442,
+    77
+   ],
+   "targets": [
+    {
+     "start": 9,
+     "end": 14,
+     "surface": "なっていた",
+     "headword": "なっていた"
+    },
+    {
+     "start": 7,
+     "end": 9,
+     "surface": "から",
+     "headword": "から"
+    }
+   ]
+  }
+ ]
+}

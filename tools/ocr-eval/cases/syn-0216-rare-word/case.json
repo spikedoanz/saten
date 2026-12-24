@@ -1,0 +1,35 @@
+{
+ "id": "syn-0216-rare-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "rare-word",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 顬 font=notosans-medium size=56 fg=#5f6368 bg=#fafafa scale=0.99",
+ "lines": [
+  {
+   "text": "顳顬",
+   "box": [
+    34,
+    69,
+    142,
+    119
+   ],
+   "hard": [
+    "顬"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "顳顬",
+     "headword": "顳顬"
+    }
+   ]
+  }
+ ]
+}

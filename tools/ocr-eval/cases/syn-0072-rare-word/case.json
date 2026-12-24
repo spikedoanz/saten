@@ -1,0 +1,37 @@
+{
+ "id": "syn-0072-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "dim",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 梻 font=notosans-medium size=56 fg=#7c7c7c bg=#1e1e1e scale=1.09",
+ "lines": [
+  {
+   "text": "谷地梻",
+   "box": [
+    38,
+    49,
+    217,
+    108
+   ],
+   "hard": [
+    "梻"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "谷地梻",
+     "headword": "谷地梻"
+    }
+   ]
+  }
+ ]
+}

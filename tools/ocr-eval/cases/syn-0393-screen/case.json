@@ -1,0 +1,34 @@
+{
+ "id": "syn-0393-screen",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "screen",
+  "dim",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notosans-light size=34 fg=#7c7c7c bg=#1e1e1e scale=1.01",
+ "lines": [
+  {
+   "text": "彼が黒板に書くことはすべてノートに写した。",
+   "box": [
+    31,
+    45,
+    723,
+    78
+   ]
+  },
+  {
+   "text": "しゃべらずに聞きなさい。",
+   "box": [
+    38,
+    101,
+    418,
+    132
+   ]
+  }
+ ]
+}

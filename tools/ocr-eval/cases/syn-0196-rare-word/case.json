@@ -1,0 +1,36 @@
+{
+ "id": "syn-0196-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "rare-word",
+  "dim",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 迯 font=notoserif-regular size=56 fg=#9aa0a6 bg=#1e1e1e scale=1.14",
+ "lines": [
+  {
+   "text": "迯げる",
+   "box": [
+    63,
+    58,
+    240,
+    117
+   ],
+   "hard": [
+    "迯"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "迯げる",
+     "headword": "迯げる"
+    }
+   ]
+  }
+ ]
+}

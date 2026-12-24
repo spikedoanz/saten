@@ -1,0 +1,34 @@
+{
+ "id": "syn-0399-screen",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "screen",
+  "dim",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notoserif-regular size=34 fg=#909090 bg=#0f0f0f scale=1.06",
+ "lines": [
+  {
+   "text": "後ろにいる人のためにもっと大きな声で話して下さい。",
+   "box": [
+    36,
+    46,
+    915,
+    80
+   ]
+  },
+  {
+   "text": "母はいつ帰宅するのでしょうか。",
+   "box": [
+    36,
+    106,
+    553,
+    140
+   ]
+  }
+ ]
+}

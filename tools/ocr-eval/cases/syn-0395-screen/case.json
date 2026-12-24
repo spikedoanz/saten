@@ -1,0 +1,33 @@
+{
+ "id": "syn-0395-screen",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "screen",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notosans-light size=34 fg=#dddddd bg=#121212 scale=0.99",
+ "lines": [
+  {
+   "text": "そのことはお聞きになったかもしれない。その儀式は",
+   "box": [
+    50,
+    49,
+    852,
+    81
+   ]
+  },
+  {
+   "text": "明日催される。",
+   "box": [
+    50,
+    102,
+    261,
+    134
+   ]
+  }
+ ]
+}

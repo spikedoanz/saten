@@ -1,0 +1,36 @@
+{
+ "id": "syn-0183-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "rare-word",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 踈 font=sourcehanserif-regular size=42 fg=#e0e0e0 bg=#1e1e1e scale=0.97",
+ "lines": [
+  {
+   "text": "踈雨",
+   "box": [
+    29,
+    49,
+    108,
+    88
+   ],
+   "hard": [
+    "踈"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "踈雨",
+     "headword": "踈雨"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "syn-0328-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "sentence",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=56 fg=#000000 bg=#ffffff scale=0.93",
+ "lines": [
+  {
+   "text": "株は新高値を付けた。",
+   "box": [
+    51,
+    61,
+    537,
+    110
+   ],
+   "targets": [
+    {
+     "start": 3,
+     "end": 5,
+     "surface": "高値",
+     "headword": "高値"
+    }
+   ]
+  }
+ ]
+}

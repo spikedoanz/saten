@@ -1,0 +1,38 @@
+{
+ "id": "syn-0322-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "dim",
+  "jpeg"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=28 fg=#9aa0a6 bg=#1e1e1e scale=1.0",
+ "lines": [
+  {
+   "text": "家から会社までどれくらい時間がかかりますか。",
+   "box": [
+    41,
+    45,
+    637,
+    73
+   ],
+   "targets": [
+    {
+     "start": 7,
+     "end": 12,
+     "surface": "どれくらい",
+     "headword": "どれくらい"
+    },
+    {
+     "start": 1,
+     "end": 3,
+     "surface": "から",
+     "headword": "から"
+    }
+   ]
+  }
+ ]
+}

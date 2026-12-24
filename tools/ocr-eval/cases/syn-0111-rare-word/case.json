@@ -1,0 +1,36 @@
+{
+ "id": "syn-0111-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "rare-word",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 皶 font=sourcehanserif-regular size=28 fg=#f1f1f1 bg=#0f0f0f scale=0.96",
+ "lines": [
+  {
+   "text": "酒皶",
+   "box": [
+    58,
+    37,
+    110,
+    63
+   ],
+   "hard": [
+    "皶"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "酒皶",
+     "headword": "酒皶"
+    }
+   ]
+  }
+ ]
+}

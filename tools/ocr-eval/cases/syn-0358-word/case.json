@@ -1,0 +1,30 @@
+{
+ "id": "syn-0358-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "word"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-light size=56 fg=#222222 bg=#fafafa scale=1.0",
+ "lines": [
+  {
+   "text": "所有",
+   "box": [
+    52,
+    61,
+    159,
+    113
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "所有",
+     "headword": "所有"
+    }
+   ]
+  }
+ ]
+}

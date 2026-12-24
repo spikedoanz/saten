@@ -1,0 +1,38 @@
+{
+ "id": "syn-0340-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=36 fg=#e0e0e0 bg=#1e1e1e scale=0.96",
+ "lines": [
+  {
+   "text": "彼はいつも我を通そうとする。",
+   "box": [
+    44,
+    45,
+    506,
+    79
+   ],
+   "targets": [
+    {
+     "start": 2,
+     "end": 5,
+     "surface": "いつも",
+     "headword": "いつも"
+    },
+    {
+     "start": 10,
+     "end": 13,
+     "surface": "とする",
+     "headword": "とする"
+    }
+   ]
+  }
+ ]
+}

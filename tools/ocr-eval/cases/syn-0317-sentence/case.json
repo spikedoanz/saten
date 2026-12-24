@@ -1,0 +1,38 @@
+{
+ "id": "syn-0317-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=sourcehanserif-regular size=42 fg=#e8eaed bg=#000000 scale=0.93",
+ "lines": [
+  {
+   "text": "この丸薬は心臓に効く。",
+   "box": [
+    33,
+    51,
+    427,
+    88
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "この",
+     "headword": "この"
+    },
+    {
+     "start": 5,
+     "end": 7,
+     "surface": "心臓",
+     "headword": "心臓"
+    }
+   ]
+  }
+ ]
+}

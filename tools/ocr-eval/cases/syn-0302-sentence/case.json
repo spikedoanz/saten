@@ -1,0 +1,38 @@
+{
+ "id": "syn-0302-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-regular size=48 fg=#dddddd bg=#121212 scale=0.99",
+ "lines": [
+  {
+   "text": "その事故はある十字路で起こった。",
+   "box": [
+    47,
+    54,
+    769,
+    100
+   ],
+   "targets": [
+    {
+     "start": 7,
+     "end": 10,
+     "surface": "十字路",
+     "headword": "十字路"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "その",
+     "headword": "その"
+    }
+   ]
+  }
+ ]
+}

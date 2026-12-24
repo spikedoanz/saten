@@ -1,0 +1,31 @@
+{
+ "id": "syn-0372-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "word",
+  "jpeg"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=sourcehanserif-regular size=56 fg=#a0a0a0 bg=#121212 scale=1.0",
+ "lines": [
+  {
+   "text": "正規",
+   "box": [
+    51,
+    51,
+    159,
+    103
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "正規",
+     "headword": "正規"
+    }
+   ]
+  }
+ ]
+}

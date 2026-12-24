@@ -1,0 +1,30 @@
+{
+ "id": "syn-0388-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "word"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=28 fg=#dddddd bg=#121212 scale=1.0",
+ "lines": [
+  {
+   "text": "刈り入れ",
+   "box": [
+    51,
+    53,
+    161,
+    80
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 4,
+     "surface": "刈り入れ",
+     "headword": "刈り入れ"
+    }
+   ]
+  }
+ ]
+}

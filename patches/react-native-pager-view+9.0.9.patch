@@ -1,0 +1,73 @@
+diff --git a/node_modules/react-native-pager-view/android/build.gradle b/node_modules/react-native-pager-view/android/build.gradle
+index 97b626c..250538f 100644
+--- a/node_modules/react-native-pager-view/android/build.gradle
++++ b/node_modules/react-native-pager-view/android/build.gradle
+@@ -64,6 +64,9 @@ dependencies {
+   implementation "androidx.compose.foundation:foundation:$composeVersion"
+   implementation "androidx.compose.runtime:runtime:$composeVersion"
+   implementation "androidx.compose.ui:ui:$composeVersion"
++  // BringIntoViewModifierNode (see PageBringIntoViewBoundary in ComposePagerView.kt)
++  // first shipped in ui 1.9; a higher composeVersion still wins resolution.
++  implementation "androidx.compose.ui:ui:1.9.0"
+   // Needed for ComposeViewLifecycleOwner (see ComposePagerView.kt), which
+   // gives the ComposeView a self-owned Lifecycle instead of the ambient one.
+   implementation "androidx.lifecycle:lifecycle-runtime-ktx:$lifecycleVersion"
+diff --git a/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/ComposePagerView.kt b/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/ComposePagerView.kt
+index 814b7df..d632628 100644
+--- a/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/ComposePagerView.kt
++++ b/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/ComposePagerView.kt
+@@ -23,8 +23,11 @@ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.snapshotFlow
+ import androidx.compose.foundation.layout.fillMaxSize
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.layout.LayoutCoordinates
++import androidx.compose.ui.node.ModifierNodeElement
+ import androidx.compose.ui.platform.ComposeView
+ import androidx.compose.ui.platform.ViewCompositionStrategy
++import androidx.compose.ui.relocation.BringIntoViewModifierNode
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.viewinterop.AndroidView
+ import androidx.lifecycle.Lifecycle
+@@ -612,7 +615,7 @@ class ComposePagerView(context: Context) : FrameLayout(context) {
+   @Composable
+   private fun PageHost(child: View) {
+     AndroidView(
+-      modifier = Modifier.fillMaxSize(),
++      modifier = Modifier.fillMaxSize().then(PageBringIntoViewBoundary),
+       factory = { context ->
+         FrameLayout(context).apply {
+           layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
+@@ -684,6 +687,33 @@ class ComposePagerView(context: Context) : FrameLayout(context) {
+   }
+ }
+ 
++// Keeps a page from moving the pager: tabs change only by a user swipe, a tab press, or
++// setCurrentItem. View.requestRectangleOnScreen (fired, for instance, when an EditText
++// gains focus or moves its cursor) walks up every parent, and the AndroidView holding the
++// page turns it into a Compose bring-into-view request. The pager's scrollable answers
++// those even with userScrollEnabled = false, so a rect reported beside the page scrolled
++// the pager to the neighbouring page and selected it. Placed on each page, this node is
++// the nearest bring-into-view parent of the page's view, and it drops the request there.
++// Nothing between the page and the pager scrolls, and the platform walk still reaches the
++// pager's ancestors (scroll containers, the window's IME pan) on its own, so this matches
++// v8, where ViewPager2's LayoutManager refused child rectangle requests.
++private object PageBringIntoViewBoundary : ModifierNodeElement<PageBringIntoViewBoundaryNode>() {
++  override fun create() = PageBringIntoViewBoundaryNode()
++
++  override fun update(node: PageBringIntoViewBoundaryNode) = Unit
++
++  override fun hashCode(): Int = System.identityHashCode(this)
++
++  override fun equals(other: Any?): Boolean = other === this
++}
++
++private class PageBringIntoViewBoundaryNode : Modifier.Node(), BringIntoViewModifierNode {
++  override suspend fun bringIntoView(
++    childCoordinates: LayoutCoordinates,
++    boundsProvider: () -> androidx.compose.ui.geometry.Rect?
++  ) = Unit
++}
++
+ // A stable Lifecycle that follows the currently attached host through
+ // CREATED/STARTED/RESUMED, but only moves to DESTROYED when destroy() is
+ // called explicitly. This lets it survive react-native-screens replacing the

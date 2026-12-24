@@ -1,0 +1,35 @@
+{
+ "id": "syn-0029-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "rare-word",
+  "jpeg",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 呟 font=sourcehanserif-regular size=42 fg=#e0e0e0 bg=#1e1e1e scale=1.0",
+ "lines": [
+  {
+   "text": "呟く",
+   "box": [
+    44,
+    63,
+    111,
+    103
+   ],
+   "hard": [
+    "呟"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "呟く",
+     "headword": "呟く"
+    }
+   ]
+  }
+ ]
+}

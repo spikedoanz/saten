@@ -1,0 +1,36 @@
+{
+ "id": "syn-0117-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "dim",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 磠 font=notosans-regular size=36 fg=#6e6e6e bg=#000000 scale=1.1",
+ "lines": [
+  {
+   "text": "磠砂",
+   "box": [
+    35,
+    46,
+    113,
+    84
+   ],
+   "hard": [
+    "磠"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "磠砂",
+     "headword": "磠砂"
+    }
+   ]
+  }
+ ]
+}

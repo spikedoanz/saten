@@ -1,0 +1,33 @@
+{
+ "id": "syn-0384-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "word",
+  "dim",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=32 fg=#9aa0a6 bg=#1e1e1e scale=1.04",
+ "lines": [
+  {
+   "text": "震動",
+   "box": [
+    46,
+    43,
+    110,
+    75
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "震動",
+     "headword": "震動"
+    }
+   ]
+  }
+ ]
+}

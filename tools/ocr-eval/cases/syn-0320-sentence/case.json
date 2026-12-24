@@ -1,0 +1,38 @@
+{
+ "id": "syn-0320-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-light size=42 fg=#e0e0e0 bg=#1e1e1e scale=0.98",
+ "lines": [
+  {
+   "text": "彼はその家を買うかどうか決める前によく調べた。",
+   "box": [
+    40,
+    47,
+    959,
+    86
+   ],
+   "targets": [
+    {
+     "start": 8,
+     "end": 12,
+     "surface": "かどうか",
+     "headword": "かどうか"
+    },
+    {
+     "start": 12,
+     "end": 15,
+     "surface": "決める",
+     "headword": "決める"
+    }
+   ]
+  }
+ ]
+}

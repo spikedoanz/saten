@@ -1,0 +1,36 @@
+{
+ "id": "syn-0168-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "rare-word",
+  "dim",
+  "jpeg",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 蟐 font=notoserif-regular size=36 fg=#7c7c7c bg=#1e1e1e scale=1.0",
+ "lines": [
+  {
+   "text": "蟐螂",
+   "box": [
+    42,
+    37,
+    112,
+    71
+   ],
+   "hard": [
+    "蟐"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "蟐螂",
+     "headword": "蟐螂"
+    }
+   ]
+  }
+ ]
+}

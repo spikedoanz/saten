@@ -1,0 +1,36 @@
+{
+ "id": "syn-0149-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "dim",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 腅 font=notosans-regular size=56 fg=#8a8a8a bg=#000000 scale=1.05",
+ "lines": [
+  {
+   "text": "餅腅",
+   "box": [
+    48,
+    51,
+    162,
+    107
+   ],
+   "hard": [
+    "腅"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "餅腅",
+     "headword": "餅腅"
+    }
+   ]
+  }
+ ]
+}

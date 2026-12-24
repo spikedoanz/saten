@@ -1,0 +1,31 @@
+{
+ "id": "syn-0352-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "word",
+  "dim"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=32 fg=#999999 bg=#ffffff scale=1.0",
+ "lines": [
+  {
+   "text": "不毛",
+   "box": [
+    44,
+    49,
+    106,
+    80
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "不毛",
+     "headword": "不毛"
+    }
+   ]
+  }
+ ]
+}

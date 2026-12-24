@@ -1,0 +1,36 @@
+{
+ "id": "syn-0219-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 顰 font=notosans-regular size=32 fg=#a0a0a0 bg=#121212 scale=0.87",
+ "lines": [
+  {
+   "text": "顰蹙",
+   "box": [
+    36,
+    51,
+    90,
+    78
+   ],
+   "hard": [
+    "顰"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "顰蹙",
+     "headword": "顰蹙"
+    }
+   ]
+  }
+ ]
+}

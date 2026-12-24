@@ -1,0 +1,38 @@
+{
+ "id": "syn-0334-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-light size=48 fg=#333333 bg=#f8f8f8 scale=0.99",
+ "lines": [
+  {
+   "text": "彼女の涙が、何があったのかを物語っていました。",
+   "box": [
+    49,
+    59,
+    1103,
+    105
+   ],
+   "targets": [
+    {
+     "start": 8,
+     "end": 11,
+     "surface": "あった",
+     "headword": "あった"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "彼女",
+     "headword": "彼女"
+    }
+   ]
+  }
+ ]
+}

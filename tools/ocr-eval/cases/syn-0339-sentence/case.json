@@ -1,0 +1,37 @@
+{
+ "id": "syn-0339-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "jpeg"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=42 fg=#e0e0e0 bg=#1e1e1e scale=1.0",
+ "lines": [
+  {
+   "text": "東京にお住まいですか。",
+   "box": [
+    36,
+    49,
+    467,
+    89
+   ],
+   "targets": [
+    {
+     "start": 4,
+     "end": 7,
+     "surface": "住まい",
+     "headword": "住まい"
+    },
+    {
+     "start": 7,
+     "end": 10,
+     "surface": "ですか",
+     "headword": "ですか"
+    }
+   ]
+  }
+ ]
+}

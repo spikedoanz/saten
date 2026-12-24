@@ -1,0 +1,36 @@
+{
+ "id": "syn-0163-rare-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "rare-sentence",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 薔 font=notoserif-regular size=32 fg=#e8eaed bg=#000000 scale=0.89",
+ "lines": [
+  {
+   "text": "庭には薔薇の花が香っている。",
+   "box": [
+    36,
+    31,
+    415,
+    58
+   ],
+   "hard": [
+    "薔"
+   ],
+   "targets": [
+    {
+     "start": 3,
+     "end": 5,
+     "surface": "薔薇",
+     "headword": "薔薇"
+    }
+   ]
+  }
+ ]
+}

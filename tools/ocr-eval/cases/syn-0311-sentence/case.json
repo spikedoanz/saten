@@ -1,0 +1,38 @@
+{
+ "id": "syn-0311-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "sentence",
+  "dim",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=42 fg=#777777 bg=#ffffff scale=0.88",
+ "lines": [
+  {
+   "text": "他人の迷惑にならないように静かに仕事をしなさい。",
+   "box": [
+    29,
+    53,
+    894,
+    88
+   ],
+   "targets": [
+    {
+     "start": 5,
+     "end": 10,
+     "surface": "にならない",
+     "headword": "にならない"
+    },
+    {
+     "start": 10,
+     "end": 13,
+     "surface": "ように",
+     "headword": "ように"
+    }
+   ]
+  }
+ ]
+}

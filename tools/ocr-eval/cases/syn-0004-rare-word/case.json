@@ -1,0 +1,35 @@
+{
+ "id": "syn-0004-rare-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "rare-word",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 乄 font=notosans-regular size=48 fg=#5f6368 bg=#fafafa scale=1.08",
+ "lines": [
+  {
+   "text": "乄切り",
+   "box": [
+    46,
+    48,
+    188,
+    96
+   ],
+   "hard": [
+    "乄"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "乄切り",
+     "headword": "乄切り"
+    }
+   ]
+  }
+ ]
+}

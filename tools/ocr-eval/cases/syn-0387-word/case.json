@@ -1,0 +1,30 @@
+{
+ "id": "syn-0387-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "word"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=28 fg=#222222 bg=#fafafa scale=1.0",
+ "lines": [
+  {
+   "text": "中核",
+   "box": [
+    37,
+    49,
+    90,
+    77
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "中核",
+     "headword": "中核"
+    }
+   ]
+  }
+ ]
+}

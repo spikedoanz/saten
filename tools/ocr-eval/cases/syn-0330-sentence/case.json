@@ -1,0 +1,37 @@
+{
+ "id": "syn-0330-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "sentence",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=sourcehanserif-regular size=42 fg=#aaaaaa bg=#000000 scale=0.87",
+ "lines": [
+  {
+   "text": "無事だった乗客はほとんどいなかった。",
+   "box": [
+    43,
+    43,
+    673,
+    78
+   ],
+   "targets": [
+    {
+     "start": 12,
+     "end": 17,
+     "surface": "いなかった",
+     "headword": "いなかった"
+    },
+    {
+     "start": 8,
+     "end": 12,
+     "surface": "ほとんど",
+     "headword": "ほとんど"
+    }
+   ]
+  }
+ ]
+}

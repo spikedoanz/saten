@@ -1,0 +1,35 @@
+{
+ "id": "syn-0015-rare-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-sentence",
+  "rare-kanji",
+  "kokuji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 凧 font=notosans-regular size=48 fg=#dddddd bg=#121212 scale=1.0",
+ "lines": [
+  {
+   "text": "凧揚げをしよう。",
+   "box": [
+    56,
+    54,
+    404,
+    100
+   ],
+   "hard": [
+    "凧"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "凧揚げ",
+     "headword": "凧揚げ"
+    }
+   ]
+  }
+ ]
+}

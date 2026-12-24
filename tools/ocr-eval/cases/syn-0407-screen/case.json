@@ -1,0 +1,23 @@
+{
+ "id": "syn-0407-screen",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "screen",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notosans-medium size=38 fg=#5f6368 bg=#fafafa scale=1.01",
+ "lines": [
+  {
+   "text": "今は忙しいですか。夜が更けるにつれて寒くなった。",
+   "box": [
+    62,
+    112,
+    955,
+    150
+   ]
+  }
+ ]
+}

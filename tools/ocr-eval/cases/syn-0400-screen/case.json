@@ -1,0 +1,47 @@
+{
+ "id": "syn-0400-screen",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "screen",
+  "jpeg",
+  "scaled",
+  "rare-kanji",
+  "kokuji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notosans-bold size=44 fg=#111111 bg=#f8f8f8 scale=1.02",
+ "lines": [
+  {
+   "text": "我々は敵の不意をついた。彼はそ",
+   "box": [
+    39,
+    40,
+    707,
+    85
+   ]
+  },
+  {
+   "text": "の出来事を重大視した。今日の朝",
+   "box": [
+    41,
+    108,
+    709,
+    152
+   ]
+  },
+  {
+   "text": "飯は鯵のひらきと味噌汁だった。",
+   "box": [
+    38,
+    178,
+    684,
+    221
+   ],
+   "hard": [
+    "鯵"
+   ]
+  }
+ ]
+}

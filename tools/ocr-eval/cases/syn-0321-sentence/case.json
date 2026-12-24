@@ -1,0 +1,38 @@
+{
+ "id": "syn-0321-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "sentence",
+  "dim",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=sourcehanserif-regular size=36 fg=#6e6e6e bg=#000000 scale=0.98",
+ "lines": [
+  {
+   "text": "でも名前くらいは知っている。",
+   "box": [
+    54,
+    48,
+    524,
+    82
+   ],
+   "targets": [
+    {
+     "start": 4,
+     "end": 7,
+     "surface": "くらい",
+     "headword": "くらい"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "でも",
+     "headword": "でも"
+    }
+   ]
+  }
+ ]
+}

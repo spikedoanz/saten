@@ -1,0 +1,31 @@
+{
+ "id": "syn-0381-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "word",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=48 fg=#ffffff bg=#000000 scale=0.91",
+ "lines": [
+  {
+   "text": "断定",
+   "box": [
+    48,
+    54,
+    130,
+    96
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "断定",
+     "headword": "断定"
+    }
+   ]
+  }
+ ]
+}

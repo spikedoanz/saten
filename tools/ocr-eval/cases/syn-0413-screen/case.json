@@ -1,0 +1,42 @@
+{
+ "id": "syn-0413-screen",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "screen",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notosans-light size=44 fg=#a0a0a0 bg=#121212 scale=0.85",
+ "lines": [
+  {
+   "text": "要点を絞って、決定を下しましょう。",
+   "box": [
+    22,
+    112,
+    628,
+    148
+   ]
+  },
+  {
+   "text": "我々はいつか世界をより良い場所",
+   "box": [
+    22,
+    171,
+    582,
+    206
+   ]
+  },
+  {
+   "text": "にするだろう。",
+   "box": [
+    26,
+    232,
+    254,
+    264
+   ]
+  }
+ ]
+}

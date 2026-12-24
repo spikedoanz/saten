@@ -1,0 +1,36 @@
+{
+ "id": "syn-0173-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 裄 font=notosans-medium size=42 fg=#f1f1f1 bg=#0f0f0f scale=1.11",
+ "lines": [
+  {
+   "text": "裄",
+   "box": [
+    56,
+    51,
+    100,
+    96
+   ],
+   "hard": [
+    "裄"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 1,
+     "surface": "裄",
+     "headword": "裄"
+    }
+   ]
+  }
+ ]
+}

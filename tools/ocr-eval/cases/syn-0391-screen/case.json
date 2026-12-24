@@ -1,0 +1,64 @@
+{
+ "id": "syn-0391-screen",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "screen",
+  "scaled",
+  "rare-kanji",
+  "kokuji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notosans-medium size=50 fg=#dddddd bg=#121212 scale=0.99",
+ "lines": [
+  {
+   "text": "週末に泳ぎにいきませんか。彼",
+   "box": [
+    34,
+    61,
+    721,
+    109
+   ]
+  },
+  {
+   "text": "らは子供の育てかたと躾けかた",
+   "box": [
+    41,
+    137,
+    721,
+    184
+   ],
+   "hard": [
+    "躾"
+   ]
+  },
+  {
+   "text": "ではお互いに意見が合わなかっ",
+   "box": [
+    37,
+    212,
+    718,
+    259
+   ]
+  },
+  {
+   "text": "た。すぐにこっちへ誰かよこし",
+   "box": [
+    38,
+    287,
+    713,
+    334
+   ]
+  },
+  {
+   "text": "てくれ。",
+   "box": [
+    37,
+    364,
+    198,
+    409
+   ]
+  }
+ ]
+}

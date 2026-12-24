@@ -1,0 +1,37 @@
+{
+ "id": "syn-0343-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "sentence",
+  "jpeg"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=sourcehanserif-regular size=56 fg=#e8eaed bg=#000000 scale=1.0",
+ "lines": [
+  {
+   "text": "彼女はクラスの名誉だ。",
+   "box": [
+    39,
+    47,
+    613,
+    99
+   ],
+   "targets": [
+    {
+     "start": 3,
+     "end": 6,
+     "surface": "クラス",
+     "headword": "クラス"
+    },
+    {
+     "start": 7,
+     "end": 9,
+     "surface": "名誉",
+     "headword": "名誉"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "syn-0403-screen",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "screen",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notoserif-regular size=50 fg=#aaaaaa bg=#000000 scale=0.86",
+ "lines": [
+  {
+   "text": "王を得た麒麟もまた寿命を持たない生き",
+   "box": [
+    38,
+    30,
+    800,
+    71
+   ],
+   "hard": [
+    "麒"
+   ]
+  },
+  {
+   "text": "物だが、この病ばかりは治癒の方法がな",
+   "box": [
+    38,
+    103,
+    803,
+    143
+   ]
+  },
+  {
+   "text": "い。雨がふるといけないから窓を閉めた。",
+   "box": [
+    39,
+    175,
+    821,
+    215
+   ]
+  },
+  {
+   "text": "仕方なかったんだ。",
+   "box": [
+    38,
+    247,
+    392,
+    287
+   ]
+  }
+ ]
+}

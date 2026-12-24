@@ -1,0 +1,37 @@
+{
+ "id": "syn-0286-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "jpeg"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-bold size=32 fg=#a0a0a0 bg=#121212 scale=1.0",
+ "lines": [
+  {
+   "text": "私はあなたの助言に従って行動するつもりです。",
+   "box": [
+    52,
+    45,
+    729,
+    77
+   ],
+   "targets": [
+    {
+     "start": 9,
+     "end": 12,
+     "surface": "従って",
+     "headword": "従って"
+    },
+    {
+     "start": 16,
+     "end": 19,
+     "surface": "つもり",
+     "headword": "つもり"
+    }
+   ]
+  }
+ ]
+}

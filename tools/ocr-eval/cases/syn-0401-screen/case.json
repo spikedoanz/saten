@@ -1,0 +1,33 @@
+{
+ "id": "syn-0401-screen",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "screen",
+  "dim",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notosans-bold size=38 fg=#999999 bg=#ffffff scale=1.03",
+ "lines": [
+  {
+   "text": "ひょっとして彼女と会ったの？あいつ酔うと人",
+   "box": [
+    34,
+    117,
+    848,
+    156
+   ]
+  },
+  {
+   "text": "が変わるから一緒に飲みたくないんだよ。",
+   "box": [
+    33,
+    174,
+    747,
+    213
+   ]
+  }
+ ]
+}

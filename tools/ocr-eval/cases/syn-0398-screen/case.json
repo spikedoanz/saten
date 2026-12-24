@@ -1,0 +1,40 @@
+{
+ "id": "syn-0398-screen",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "screen"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notoserif-regular size=44 fg=#e0e0e0 bg=#1e1e1e scale=1.0",
+ "lines": [
+  {
+   "text": "たとえ君が大いに努力しても、それをなしとげ",
+   "box": [
+    35,
+    131,
+    954,
+    173
+   ]
+  },
+  {
+   "text": "ることはできないでしょう。彼は手で目から日",
+   "box": [
+    38,
+    213,
+    948,
+    255
+   ]
+  },
+  {
+   "text": "差しをさえぎった。",
+   "box": [
+    33,
+    295,
+    397,
+    337
+   ]
+  }
+ ]
+}

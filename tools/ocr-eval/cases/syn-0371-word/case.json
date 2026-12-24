@@ -1,0 +1,33 @@
+{
+ "id": "syn-0371-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "word",
+  "dim",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=32 fg=#666666 bg=#f8f8f8 scale=0.89",
+ "lines": [
+  {
+   "text": "駆ける",
+   "box": [
+    32,
+    49,
+    111,
+    75
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "駆ける",
+     "headword": "駆ける"
+    }
+   ]
+  }
+ ]
+}

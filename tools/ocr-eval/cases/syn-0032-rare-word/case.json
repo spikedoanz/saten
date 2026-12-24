@@ -1,0 +1,36 @@
+{
+ "id": "syn-0032-rare-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "rare-word",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 唎 font=notosans-bold size=36 fg=#5f6368 bg=#fafafa scale=0.92",
+ "lines": [
+  {
+   "text": "唎酒",
+   "box": [
+    39,
+    49,
+    103,
+    81
+   ],
+   "hard": [
+    "唎"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "唎酒",
+     "headword": "唎酒"
+    }
+   ]
+  }
+ ]
+}

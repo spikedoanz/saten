@@ -1,0 +1,32 @@
+{
+ "id": "syn-0382-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "word",
+  "dim",
+  "jpeg"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-regular size=28 fg=#7c7c7c bg=#1e1e1e scale=1.0",
+ "lines": [
+  {
+   "text": "下等",
+   "box": [
+    40,
+    30,
+    94,
+    58
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "下等",
+     "headword": "下等"
+    }
+   ]
+  }
+ ]
+}

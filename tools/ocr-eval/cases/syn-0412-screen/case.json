@@ -1,0 +1,45 @@
+{
+ "id": "syn-0412-screen",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "screen",
+  "dim",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=sourcehanserif-regular size=50 fg=#666666 bg=#f8f8f8 scale=1.0",
+ "lines": [
+  {
+   "text": "彼女は憂鬱だった。日本の主要作物は米",
+   "box": [
+    36,
+    126,
+    933,
+    174
+   ],
+   "hard": [
+    "鬱"
+   ]
+  },
+  {
+   "text": "である。彼女は演説の中で第２次世界大",
+   "box": [
+    37,
+    219,
+    933,
+    267
+   ]
+  },
+  {
+   "text": "戦に言及した。",
+   "box": [
+    36,
+    313,
+    350,
+    360
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "syn-0356-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "word",
+  "dim",
+  "jpeg"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=56 fg=#666666 bg=#f8f8f8 scale=1.0",
+ "lines": [
+  {
+   "text": "日曜",
+   "box": [
+    36,
+    42,
+    135,
+    93
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "日曜",
+     "headword": "日曜"
+    }
+   ]
+  }
+ ]
+}

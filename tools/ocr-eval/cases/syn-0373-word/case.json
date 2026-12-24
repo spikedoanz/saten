@@ -1,0 +1,31 @@
+{
+ "id": "syn-0373-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "word",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-regular size=28 fg=#dddddd bg=#121212 scale=0.91",
+ "lines": [
+  {
+   "text": "小舟",
+   "box": [
+    37,
+    37,
+    86,
+    62
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "小舟",
+     "headword": "小舟"
+    }
+   ]
+  }
+ ]
+}

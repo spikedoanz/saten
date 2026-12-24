@@ -1,0 +1,16 @@
+{
+  "id": "real-youtube-dark-001",
+  "tags": ["real", "screenshot", "dark-mode", "youtube", "rare-kanji", "kokuji"],
+  "source": "Phone screenshot (1272x1028) of a dark-mode YouTube comment, supplied by the app owner.",
+  "notes": "Known failure: ML Kit reads 躾 as 残; PP-OCRv6 medium cannot output 躾 (not in its 18,708-char dict). Boxes were measured from pixel rows and padded ~5px. Line 3 ends the sentence on the next line.",
+  "lines": [
+    {"text": "たおちゃんは本当に育ちが良いんだろうな…", "box": [168, 236, 1132, 298],
+     "targets": [{"start": 9, "end": 11, "surface": "育ち", "headword": "育ち"}]},
+    {"text": "子供の頃から躾けられてないとこうはならな", "box": [167, 323, 1150, 382], "hard": ["躾"],
+     "targets": [{"start": 6, "end": 11, "surface": "躾けられて", "headword": "躾ける"}]},
+    {"text": "い気がする…親御さんも素敵な方なんだろう", "box": [169, 406, 1123, 467],
+     "targets": [{"start": 6, "end": 10, "surface": "親御さん", "headword": "親御さん"},
+                 {"start": 11, "end": 13, "surface": "素敵", "headword": "素敵"}]},
+    {"text": "な", "box": [168, 493, 220, 550]}
+  ]
+}

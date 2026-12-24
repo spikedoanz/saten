@@ -1,0 +1,37 @@
+{
+ "id": "syn-0288-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "jpeg"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-light size=56 fg=#b0b0b0 bg=#0f0f0f scale=1.0",
+ "lines": [
+  {
+   "text": "食事の前にお飲物はいかがですか。",
+   "box": [
+    56,
+    60,
+    911,
+    112
+   ],
+   "targets": [
+    {
+     "start": 12,
+     "end": 15,
+     "surface": "ですか",
+     "headword": "ですか"
+    },
+    {
+     "start": 9,
+     "end": 12,
+     "surface": "いかが",
+     "headword": "いかが"
+    }
+   ]
+  }
+ ]
+}

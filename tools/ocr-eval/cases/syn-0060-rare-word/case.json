@@ -1,0 +1,35 @@
+{
+ "id": "syn-0060-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "dim",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 悋 font=notosans-light size=32 fg=#9aa0a6 bg=#1e1e1e scale=1.0",
+ "lines": [
+  {
+   "text": "悋嗇",
+   "box": [
+    28,
+    39,
+    89,
+    69
+   ],
+   "hard": [
+    "悋"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "悋嗇",
+     "headword": "悋嗇"
+    }
+   ]
+  }
+ ]
+}

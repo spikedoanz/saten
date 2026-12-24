@@ -1,0 +1,35 @@
+{
+ "id": "syn-0182-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 賍 font=notosans-regular size=36 fg=#b0b0b0 bg=#0f0f0f scale=0.88",
+ "lines": [
+  {
+   "text": "賍品",
+   "box": [
+    23,
+    40,
+    83,
+    70
+   ],
+   "hard": [
+    "賍"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "賍品",
+     "headword": "賍品"
+    }
+   ]
+  }
+ ]
+}

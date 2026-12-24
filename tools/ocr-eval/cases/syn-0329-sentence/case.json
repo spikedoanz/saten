@@ -1,0 +1,38 @@
+{
+ "id": "syn-0329-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=48 fg=#aaaaaa bg=#000000 scale=1.14",
+ "lines": [
+  {
+   "text": "この山道を登ると美しい湖に出る。",
+   "box": [
+    51,
+    64,
+    876,
+    116
+   ],
+   "targets": [
+    {
+     "start": 8,
+     "end": 11,
+     "surface": "美しい",
+     "headword": "美しい"
+    },
+    {
+     "start": 2,
+     "end": 4,
+     "surface": "山道",
+     "headword": "山道"
+    }
+   ]
+  }
+ ]
+}

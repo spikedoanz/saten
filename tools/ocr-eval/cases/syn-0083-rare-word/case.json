@@ -1,0 +1,36 @@
+{
+ "id": "syn-0083-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "dim",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 槵 font=notosans-medium size=42 fg=#6e6e6e bg=#000000 scale=0.96",
+ "lines": [
+  {
+   "text": "木槵子",
+   "box": [
+    50,
+    34,
+    168,
+    72
+   ],
+   "hard": [
+    "槵"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "木槵子",
+     "headword": "木槵子"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "syn-0214-rare-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "rare-word",
+  "dim",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 顖 font=sourcehanserif-regular size=36 fg=#777777 bg=#ffffff scale=1.0",
+ "lines": [
+  {
+   "text": "顖門",
+   "box": [
+    42,
+    54,
+    111,
+    88
+   ],
+   "hard": [
+    "顖"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "顖門",
+     "headword": "顖門"
+    }
+   ]
+  }
+ ]
+}

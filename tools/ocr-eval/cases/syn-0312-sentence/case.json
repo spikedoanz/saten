@@ -1,0 +1,37 @@
+{
+ "id": "syn-0312-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "sentence",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=sourcehanserif-regular size=36 fg=#5f6368 bg=#fafafa scale=0.86",
+ "lines": [
+  {
+   "text": "ご一緒にお茶を飲みませんか。",
+   "box": [
+    33,
+    42,
+    438,
+    71
+   ],
+   "targets": [
+    {
+     "start": 1,
+     "end": 4,
+     "surface": "一緒に",
+     "headword": "一緒に"
+    },
+    {
+     "start": 4,
+     "end": 6,
+     "surface": "お茶",
+     "headword": "お茶"
+    }
+   ]
+  }
+ ]
+}

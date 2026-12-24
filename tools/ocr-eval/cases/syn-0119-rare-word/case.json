@@ -1,0 +1,36 @@
+{
+ "id": "syn-0119-rare-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "rare-word",
+  "dim",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 穐 font=notosans-light size=42 fg=#777777 bg=#ffffff scale=0.97",
+ "lines": [
+  {
+   "text": "千穐楽",
+   "box": [
+    27,
+    60,
+    145,
+    99
+   ],
+   "hard": [
+    "穐"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "千穐楽",
+     "headword": "千穐楽"
+    }
+   ]
+  }
+ ]
+}

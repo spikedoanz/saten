@@ -1,0 +1,32 @@
+{
+ "id": "syn-0414-screen",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "screen",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notoserif-regular size=30 fg=#f1f1f1 bg=#0f0f0f scale=1.06",
+ "lines": [
+  {
+   "text": "来週ヨーロッパへ行くつもりなんです。水素と酸素が結合し",
+   "box": [
+    29,
+    44,
+    878,
+    74
+   ]
+  },
+  {
+   "text": "て水になるのです。",
+   "box": [
+    30,
+    93,
+    290,
+    123
+   ]
+  }
+ ]
+}

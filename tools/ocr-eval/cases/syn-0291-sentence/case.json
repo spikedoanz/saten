@@ -1,0 +1,33 @@
+{
+ "id": "syn-0291-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "sentence",
+  "dim",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=56 fg=#666666 bg=#f8f8f8 scale=1.04",
+ "lines": [
+  {
+   "text": "彼の息子は町で迷った。",
+   "box": [
+    32,
+    50,
+    637,
+    106
+   ],
+   "targets": [
+    {
+     "start": 2,
+     "end": 4,
+     "surface": "息子",
+     "headword": "息子"
+    }
+   ]
+  }
+ ]
+}

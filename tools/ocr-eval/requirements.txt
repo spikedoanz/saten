@@ -1,0 +1,7 @@
+numpy
+pillow
+fonttools
+onnxruntime
+rapidfuzz
+manga-ocr
+pytesseract

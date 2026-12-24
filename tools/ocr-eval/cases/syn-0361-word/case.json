@@ -1,0 +1,32 @@
+{
+ "id": "syn-0361-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "word",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-light size=48 fg=#a0a0a0 bg=#121212 scale=1.1",
+ "lines": [
+  {
+   "text": "分割払い",
+   "box": [
+    41,
+    56,
+    247,
+    107
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 4,
+     "surface": "分割払い",
+     "headword": "分割払い"
+    }
+   ]
+  }
+ ]
+}

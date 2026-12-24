@@ -1,0 +1,32 @@
+{
+ "id": "syn-0369-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "word",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=56 fg=#ffffff bg=#000000 scale=0.92",
+ "lines": [
+  {
+   "text": "学友",
+   "box": [
+    37,
+    47,
+    137,
+    95
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "学友",
+     "headword": "学友"
+    }
+   ]
+  }
+ ]
+}

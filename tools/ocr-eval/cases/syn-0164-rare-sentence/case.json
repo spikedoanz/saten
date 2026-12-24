@@ -1,0 +1,37 @@
+{
+ "id": "syn-0164-rare-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "rare-sentence",
+  "dim",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 薔 font=notosans-regular size=32 fg=#666666 bg=#f8f8f8 scale=0.87",
+ "lines": [
+  {
+   "text": "彼女は薔薇を栽培した。",
+   "box": [
+    35,
+    50,
+    323,
+    77
+   ],
+   "hard": [
+    "薔"
+   ],
+   "targets": [
+    {
+     "start": 3,
+     "end": 5,
+     "surface": "薔薇",
+     "headword": "薔薇"
+    }
+   ]
+  }
+ ]
+}

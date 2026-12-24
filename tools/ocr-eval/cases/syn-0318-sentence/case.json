@@ -1,0 +1,38 @@
+{
+ "id": "syn-0318-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=56 fg=#222222 bg=#fafafa scale=1.15",
+ "lines": [
+  {
+   "text": "父親は私の友人についてまで口に出した。",
+   "box": [
+    30,
+    70,
+    1205,
+    132
+   ],
+   "targets": [
+    {
+     "start": 7,
+     "end": 11,
+     "surface": "について",
+     "headword": "について"
+    },
+    {
+     "start": 11,
+     "end": 13,
+     "surface": "まで",
+     "headword": "まで"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "syn-0313-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-regular size=28 fg=#b0b0b0 bg=#0f0f0f scale=1.04",
+ "lines": [
+  {
+   "text": "多くの入党者があった。",
+   "box": [
+    54,
+    31,
+    354,
+    60
+   ],
+   "targets": [
+    {
+     "start": 7,
+     "end": 10,
+     "surface": "あった",
+     "headword": "あった"
+    },
+    {
+     "start": 3,
+     "end": 5,
+     "surface": "入党",
+     "headword": "入党"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "syn-0319-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "dim",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-bold size=48 fg=#7c7c7c bg=#1e1e1e scale=1.04",
+ "lines": [
+  {
+   "text": "イギリス人はアメリカに植民地を樹立した。",
+   "box": [
+    51,
+    37,
+    1011,
+    86
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 5,
+     "surface": "イギリス人",
+     "headword": "イギリス人"
+    },
+    {
+     "start": 6,
+     "end": 10,
+     "surface": "アメリカ",
+     "headword": "アメリカ"
+    }
+   ]
+  }
+ ]
+}

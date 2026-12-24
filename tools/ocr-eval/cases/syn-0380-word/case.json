@@ -1,0 +1,32 @@
+{
+ "id": "syn-0380-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "word",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=32 fg=#aaaaaa bg=#000000 scale=1.01",
+ "lines": [
+  {
+   "text": "日時",
+   "box": [
+    35,
+    55,
+    94,
+    86
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "日時",
+     "headword": "日時"
+    }
+   ]
+  }
+ ]
+}

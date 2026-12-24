@@ -1,0 +1,31 @@
+{
+ "id": "syn-0357-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "word",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=sourcehanserif-regular size=48 fg=#b0b0b0 bg=#0f0f0f scale=1.13",
+ "lines": [
+  {
+   "text": "愚か",
+   "box": [
+    35,
+    42,
+    137,
+    90
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "愚か",
+     "headword": "愚か"
+    }
+   ]
+  }
+ ]
+}

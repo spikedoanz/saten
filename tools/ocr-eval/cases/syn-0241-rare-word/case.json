@@ -1,0 +1,36 @@
+{
+ "id": "syn-0241-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "rare-word",
+  "jpeg",
+  "rare-kanji",
+  "kokuji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 鯵 font=sourcehanserif-regular size=28 fg=#ffffff bg=#000000 scale=1.0",
+ "lines": [
+  {
+   "text": "室鯵",
+   "box": [
+    55,
+    39,
+    109,
+    65
+   ],
+   "hard": [
+    "鯵"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "室鯵",
+     "headword": "室鯵"
+    }
+   ]
+  }
+ ]
+}

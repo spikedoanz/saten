@@ -1,0 +1,32 @@
+{
+ "id": "syn-0351-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "word",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=32 fg=#000000 bg=#ffffff scale=1.08",
+ "lines": [
+  {
+   "text": "復旧",
+   "box": [
+    38,
+    64,
+    103,
+    97
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "復旧",
+     "headword": "復旧"
+    }
+   ]
+  }
+ ]
+}

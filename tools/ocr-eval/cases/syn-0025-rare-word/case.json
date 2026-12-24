@@ -1,0 +1,36 @@
+{
+ "id": "syn-0025-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "rare-word",
+  "dim",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 厶 font=sourcehanserif-regular size=48 fg=#7c7c7c bg=#1e1e1e scale=0.96",
+ "lines": [
+  {
+   "text": "厶います",
+   "box": [
+    39,
+    63,
+    218,
+    104
+   ],
+   "hard": [
+    "厶"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 4,
+     "surface": "厶います",
+     "headword": "厶います"
+    }
+   ]
+  }
+ ]
+}

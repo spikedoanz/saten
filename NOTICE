@@ -1,0 +1,117 @@
+Gaten — third-party notices
+==============================
+
+Gaten is licensed under the GNU General Public License v3.0 or later (see LICENSE). It is an
+independent project derived from CircleToSearch by AKS-Labs.
+
+CircleToSearch (upstream)
+-------------------------
+Copyright (C) 2025 AKS-Labs
+Licence: GNU GPL v3.0
+https://github.com/AKS-Labs/CircleToSearch
+
+JMdict / JMnedict (dictionary data)
+-----------------------------------
+© Electronic Dictionary Research and Development Group (EDRDG)
+Licence: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://www.edrdg.org/
+https://www.edrdg.org/jmdict/j_jmdict.html
+https://www.edrdg.org/enamdict/enamdict_doc.html
+https://creativecommons.org/licenses/by-sa/4.0/
+
+jmdict-simplified (JSON release used to build the asset)
+--------------------------------------------------------
+By scriptin, packaging the EDRDG data above.
+https://github.com/scriptin/jmdict-simplified
+
+Tanaka Corpus (example sentences)
+---------------------------------
+© Electronic Dictionary Research and Development Group (EDRDG)
+Licence: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://www.edrdg.org/wiki/index.php/Tanaka_Corpus
+https://creativecommons.org/licenses/by-sa/4.0/
+Bundled with the app as an offline SQLite asset and read with no network.
+
+ML Kit Text Recognition (Japanese)
+----------------------------------
+© Google LLC
+Licence: Google ML Kit terms of service
+https://developers.google.com/ml-kit/terms
+Bundled and used on-device: it finds the lines and their boxes and is the default recognizer; its
+reading of a line is also what the optional engine falls back to.
+
+PP-OCRv6 Medium (optional text recognition)
+------------------------------------------
+PP-OCRv6_medium_rec, by PaddlePaddle, modified by Gaten.
+Licence: Apache License 2.0
+Base weights: https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_rec_safetensors
+(revision 024cad6a831de75c2c3c26e711ba8c4a82ccd24b)
+Statement of changes: Gaten extended the model's output layer with 249 kanji that appear in JMdict
+but not in the original dictionary, fine-tuned it on synthetic Japanese screen text, and exported
+it to ONNX. Published as the Gaten GitHub release ocr-model-ppocrv6-medium-ja-v1, whose
+MODEL_CARD.md records the training data (public-domain Aozora Bunko text, JMdict words — EDRDG,
+CC BY-SA 4.0 — and SIL Open Font License fonts used only to render training images) and the
+evaluation.
+
+ppocrv6_dict.txt, from PaddlePaddle/PaddleOCR (the recognizer's character dictionary), with the
+249 kanji above appended by Gaten.
+Licence: Apache License 2.0
+https://github.com/PaddlePaddle/PaddleOCR
+(revision b03f46425e8ff4442b268ce449e3eef758146cd4)
+
+Not bundled, and not downloaded by Gaten: on a Google Play install the files arrive through Gaten's
+`ppocr` fast-follow asset pack, which Play fetches and verifies; an install Google Play did not make
+has no copy of them. The Apache License 2.0 text is bundled at
+assets/licenses/PP-OCRv6-Apache-2.0.txt.
+
+Play Asset Delivery (asset-pack client)
+---------------------------------------
+© Google LLC, `com.google.android.play:asset-delivery`
+Licence: Play Core software development kit terms of service
+https://developer.android.com/guide/playcore
+Ships with the app and is used to read the `ppocr` asset pack when Google Play delivered it; inert
+where no pack exists.
+
+ONNX Runtime (inference engine)
+-------------------------------
+Copyright (c) Microsoft Corporation
+Licence: MIT
+https://onnxruntime.ai/
+
+IBM Plex Sans JP (bundled typeface)
+-----------------------------------
+Copyright (c) 2017 IBM Corp. with Reserved Font Name "Plex"
+Licence: SIL Open Font License 1.1 (bundled in assets/licenses/IBMPlexSansJP-OFL.txt)
+https://github.com/IBM/plex
+Four weights (400/500/600/700) from google/fonts, drawing every Latin and Japanese string in the app.
+
+Poppins SemiBold (tab-heading outlines)
+---------------------------------------
+The Analytics and Settings headings draw the letters the approved Gaten wordmark does not carry
+(A, S, l, y, i, c, s, g) from Poppins SemiBold outlines, scaled and stroked to the wordmark's metrics
+by docs/pr-evidence/tab-heading-typography/build-glyphs.py. No Poppins font file is bundled.
+Copyright 2020 The Poppins Project Authors
+Licence: SIL Open Font License 1.1 (bundled in assets/licenses/Poppins-OFL.txt)
+https://github.com/google/fonts/tree/main/ofl/poppins
+
+wanakana-kt (romaji to kana in the search box)
+---------------------------------------------
+Copyright (c) 2021 Matthieu Esnault
+Licence: MIT (bundled in assets/licenses/wanakana-MIT.txt)
+https://github.com/esnaultdev/wanakana-kt
+A Kotlin port of WanaKana, itself MIT licensed.
+
+Feedback sound cues
+-------------------
+The files app/src/main/res/raw/feedback_answer_right.ogg, feedback_answer_wrong.ogg,
+feedback_rate_again.ogg, feedback_rate_hard.ogg, feedback_rate_good.ogg,
+feedback_rate_easy.ogg and feedback_match.ogg were generated with ElevenLabs Sound Effects
+(model elevenlabs-sound-effects-v2) from text prompts on 2026-11-14, then trimmed and
+level-matched for Gaten.
+
+Kuromoji (kuromoji-ipadic 0.9.0)
+--------------------------------
+Copyright (c) 2010-2015 Atilika Inc.
+Licence: Apache License 2.0
+https://github.com/atilika/kuromoji
+Bundled with the IPADIC dictionary (NAIST / Nara Institute of Science and Technology) for on-device Japanese morphological analysis and contextual furigana readings.

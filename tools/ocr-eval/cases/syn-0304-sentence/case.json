@@ -1,0 +1,38 @@
+{
+ "id": "syn-0304-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=28 fg=#202124 bg=#ffffff scale=0.94",
+ "lines": [
+  {
+   "text": "彼はその問題に答える必要がある。",
+   "box": [
+    24,
+    32,
+    427,
+    58
+   ],
+   "targets": [
+    {
+     "start": 7,
+     "end": 10,
+     "surface": "答える",
+     "headword": "答える"
+    },
+    {
+     "start": 4,
+     "end": 6,
+     "surface": "問題",
+     "headword": "問題"
+    }
+   ]
+  }
+ ]
+}

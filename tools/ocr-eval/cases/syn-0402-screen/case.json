@@ -1,0 +1,31 @@
+{
+ "id": "syn-0402-screen",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "screen"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=sourcehanserif-regular size=30 fg=#e8eaed bg=#000000 scale=1.0",
+ "lines": [
+  {
+   "text": "ボールは地面の上を私に向かってころがった。なんと残念なことだろ",
+   "box": [
+    52,
+    86,
+    974,
+    115
+   ]
+  },
+  {
+   "text": "う。",
+   "box": [
+    55,
+    142,
+    89,
+    169
+   ]
+  }
+ ]
+}

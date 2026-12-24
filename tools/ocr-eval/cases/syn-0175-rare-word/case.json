@@ -1,0 +1,36 @@
+{
+ "id": "syn-0175-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "rare-word",
+  "dim",
+  "jpeg",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 襀 font=notoserif-regular size=48 fg=#909090 bg=#0f0f0f scale=1.0",
+ "lines": [
+  {
+   "text": "襀翅",
+   "box": [
+    28,
+    40,
+    122,
+    85
+   ],
+   "hard": [
+    "襀"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "襀翅",
+     "headword": "襀翅"
+    }
+   ]
+  }
+ ]
+}

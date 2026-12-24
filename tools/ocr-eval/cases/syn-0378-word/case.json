@@ -1,0 +1,31 @@
+{
+ "id": "syn-0378-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "word",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=sourcehanserif-regular size=36 fg=#aaaaaa bg=#000000 scale=1.03",
+ "lines": [
+  {
+   "text": "最盛期",
+   "box": [
+    47,
+    49,
+    156,
+    84
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "最盛期",
+     "headword": "最盛期"
+    }
+   ]
+  }
+ ]
+}

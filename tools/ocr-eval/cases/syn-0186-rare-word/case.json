@@ -1,0 +1,35 @@
+{
+ "id": "syn-0186-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "rare-word",
+  "rare-kanji",
+  "kokuji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 躾 font=notoserif-regular size=28 fg=#e0e0e0 bg=#1e1e1e scale=1.0",
+ "lines": [
+  {
+   "text": "躾け",
+   "box": [
+    30,
+    59,
+    83,
+    85
+   ],
+   "hard": [
+    "躾"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "躾け",
+     "headword": "躾け"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "syn-0341-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "sentence",
+  "dim",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-regular size=32 fg=#777777 bg=#ffffff scale=0.86",
+ "lines": [
+  {
+   "text": "君の家は私の家の３倍大きい。",
+   "box": [
+    25,
+    33,
+    390,
+    59
+   ],
+   "targets": [
+    {
+     "start": 10,
+     "end": 13,
+     "surface": "大きい",
+     "headword": "大きい"
+    }
+   ]
+  }
+ ]
+}

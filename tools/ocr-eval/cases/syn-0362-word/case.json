@@ -1,0 +1,31 @@
+{
+ "id": "syn-0362-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "word",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-bold size=36 fg=#f1f1f1 bg=#0f0f0f scale=0.91",
+ "lines": [
+  {
+   "text": "祝儀",
+   "box": [
+    28,
+    32,
+    92,
+    64
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "祝儀",
+     "headword": "祝儀"
+    }
+   ]
+  }
+ ]
+}

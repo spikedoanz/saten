@@ -1,0 +1,39 @@
+{
+ "id": "syn-0306-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "sentence",
+  "dim",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-bold size=48 fg=#777777 bg=#ffffff scale=0.98",
+ "lines": [
+  {
+   "text": "ジョン、パーティーを楽しんでください。",
+   "box": [
+    38,
+    45,
+    887,
+    90
+   ],
+   "targets": [
+    {
+     "start": 4,
+     "end": 9,
+     "surface": "パーティー",
+     "headword": "パーティー"
+    },
+    {
+     "start": 14,
+     "end": 18,
+     "surface": "ください",
+     "headword": "ください"
+    }
+   ]
+  }
+ ]
+}

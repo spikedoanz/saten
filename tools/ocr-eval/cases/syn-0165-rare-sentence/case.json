@@ -1,0 +1,36 @@
+{
+ "id": "syn-0165-rare-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "rare-sentence",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 薔 font=notosans-regular size=28 fg=#5f6368 bg=#fafafa scale=0.95",
+ "lines": [
+  {
+   "text": "この薔薇は美しい。",
+   "box": [
+    60,
+    44,
+    278,
+    70
+   ],
+   "hard": [
+    "薔"
+   ],
+   "targets": [
+    {
+     "start": 2,
+     "end": 4,
+     "surface": "薔薇",
+     "headword": "薔薇"
+    }
+   ]
+  }
+ ]
+}

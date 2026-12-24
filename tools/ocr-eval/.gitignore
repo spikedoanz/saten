@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+# local, regenerable larger sets (python -m ocr_eval.generate --out cases_large ...)
+cases_large/
+.phone-staging/

@@ -1,0 +1,33 @@
+{
+ "id": "syn-0408-screen",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "screen",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notoserif-regular size=34 fg=#ffffff bg=#000000 scale=1.07",
+ "lines": [
+  {
+   "text": "このブラウスは好きですか。彼は他人を楽しくさせる",
+   "box": [
+    62,
+    53,
+    922,
+    87
+   ]
+  },
+  {
+   "text": "才能を持っている。",
+   "box": [
+    56,
+    107,
+    358,
+    143
+   ]
+  }
+ ]
+}

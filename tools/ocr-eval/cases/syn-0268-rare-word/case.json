@@ -1,0 +1,35 @@
+{
+ "id": "syn-0268-rare-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "rare-word",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 麒 font=notosans-light size=32 fg=#555555 bg=#ffffff scale=1.13",
+ "lines": [
+  {
+   "text": "麒麟",
+   "box": [
+    44,
+    44,
+    114,
+    78
+   ],
+   "hard": [
+    "麒"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "麒麟",
+     "headword": "麒麟"
+    }
+   ]
+  }
+ ]
+}

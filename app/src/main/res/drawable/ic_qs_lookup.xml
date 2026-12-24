@@ -1,0 +1,23 @@
+<!--
+ * Gaten
+ * Copyright (C) 2026 Anurag Raut
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ -->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- The app mark for the Quick Settings tile, the capture notification and
+         the floating bubble: the same G as the launcher icon, at 0.1856 of the
+         source square, its stroke box centred on (12, 12) with a far corner
+         10.5 from the centre of the 12dp half-grid. Single colour, filled by
+         the system tint. -->
+    <path
+        android:pathData="M17.85,6.15 L11.35,6.15 C7.64,6.15 5.78,8.38 5.78,11.91 C5.78,15.8 8.01,17.85 11.72,17.85 L18.22,17.85 L18.22,13.02 L13.95,13.02"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.78"
+        android:strokeLineCap="square"
+        android:strokeLineJoin="miter"/>
+</vector>

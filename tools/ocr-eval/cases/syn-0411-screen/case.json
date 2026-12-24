@@ -1,0 +1,32 @@
+{
+ "id": "syn-0411-screen",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "screen",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notosans-light size=30 fg=#222222 bg=#fafafa scale=0.92",
+ "lines": [
+  {
+   "text": "私たちはその報道は嘘だと思った。放課後にはクラ",
+   "box": [
+    23,
+    31,
+    653,
+    57
+   ]
+  },
+  {
+   "text": "ブ活動があります。",
+   "box": [
+    26,
+    72,
+    249,
+    97
+   ]
+  }
+ ]
+}

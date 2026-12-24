@@ -1,0 +1,37 @@
+{
+ "id": "syn-0309-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "sentence",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-regular size=28 fg=#222222 bg=#fafafa scale=1.09",
+ "lines": [
+  {
+   "text": "わしのメガネはどこにいったんだ？",
+   "box": [
+    30,
+    51,
+    507,
+    79
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "わしの",
+     "headword": "わしの"
+    },
+    {
+     "start": 10,
+     "end": 13,
+     "surface": "いった",
+     "headword": "いった"
+    }
+   ]
+  }
+ ]
+}

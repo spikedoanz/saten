@@ -1,0 +1,32 @@
+{
+ "id": "syn-0375-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "word",
+  "dim",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-light size=36 fg=#666666 bg=#f8f8f8 scale=0.86",
+ "lines": [
+  {
+   "text": "書類",
+   "box": [
+    33,
+    41,
+    92,
+    70
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "書類",
+     "headword": "書類"
+    }
+   ]
+  }
+ ]
+}

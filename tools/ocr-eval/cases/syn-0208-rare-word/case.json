@@ -1,0 +1,36 @@
+{
+ "id": "syn-0208-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "rare-word",
+  "dim",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 閊 font=sourcehanserif-regular size=42 fg=#909090 bg=#0f0f0f scale=0.85",
+ "lines": [
+  {
+   "text": "差閊",
+   "box": [
+    49,
+    38,
+    118,
+    72
+   ],
+   "hard": [
+    "閊"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "差閊",
+     "headword": "差閊"
+    }
+   ]
+  }
+ ]
+}

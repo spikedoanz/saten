@@ -1,0 +1,32 @@
+{
+ "id": "syn-0364-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "word",
+  "dim",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-bold size=56 fg=#9aa0a6 bg=#1e1e1e scale=1.1",
+ "lines": [
+  {
+   "text": "解決",
+   "box": [
+    59,
+    56,
+    180,
+    116
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "解決",
+     "headword": "解決"
+    }
+   ]
+  }
+ ]
+}

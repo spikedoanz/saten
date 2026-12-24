@@ -1,0 +1,28 @@
+{
+ "id": "syn-0217-rare-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "rare-sentence",
+  "dim",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 顰 font=notosans-regular size=48 fg=#666666 bg=#f8f8f8 scale=1.05",
+ "lines": [
+  {
+   "text": "彼女は犬を見ると顔を顰めた。",
+   "box": [
+    52,
+    66,
+    726,
+    115
+   ],
+   "hard": [
+    "顰"
+   ]
+  }
+ ]
+}

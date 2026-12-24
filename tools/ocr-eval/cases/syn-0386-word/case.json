@@ -1,0 +1,33 @@
+{
+ "id": "syn-0386-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "word",
+  "dim",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=sourcehanserif-regular size=56 fg=#777777 bg=#ffffff scale=1.09",
+ "lines": [
+  {
+   "text": "診療所",
+   "box": [
+    28,
+    49,
+    208,
+    106
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 3,
+     "surface": "診療所",
+     "headword": "診療所"
+    }
+   ]
+  }
+ ]
+}

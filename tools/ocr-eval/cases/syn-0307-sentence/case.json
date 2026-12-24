@@ -1,0 +1,38 @@
+{
+ "id": "syn-0307-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-regular size=32 fg=#111111 bg=#f8f8f8 scale=0.87",
+ "lines": [
+  {
+   "text": "列車が橋の上を走っているのを見てごらん。",
+   "box": [
+    33,
+    28,
+    566,
+    55
+   ],
+   "targets": [
+    {
+     "start": 16,
+     "end": 19,
+     "surface": "ごらん",
+     "headword": "ごらん"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "列車",
+     "headword": "列車"
+    }
+   ]
+  }
+ ]
+}

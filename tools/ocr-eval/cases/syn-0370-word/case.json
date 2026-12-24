@@ -1,0 +1,31 @@
+{
+ "id": "syn-0370-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "word",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-bold size=56 fg=#f1f1f1 bg=#0f0f0f scale=1.1",
+ "lines": [
+  {
+   "text": "頻発",
+   "box": [
+    64,
+    71,
+    185,
+    130
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "頻発",
+     "headword": "頻発"
+    }
+   ]
+  }
+ ]
+}

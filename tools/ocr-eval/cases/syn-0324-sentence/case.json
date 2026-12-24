@@ -1,0 +1,37 @@
+{
+ "id": "syn-0324-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "sentence",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=28 fg=#e0e0e0 bg=#1e1e1e scale=0.91",
+ "lines": [
+  {
+   "text": "彼はドアの取っ手を左手で回した。",
+   "box": [
+    50,
+    33,
+    440,
+    57
+   ],
+   "targets": [
+    {
+     "start": 5,
+     "end": 8,
+     "surface": "取っ手",
+     "headword": "取っ手"
+    },
+    {
+     "start": 9,
+     "end": 11,
+     "surface": "左手",
+     "headword": "左手"
+    }
+   ]
+  }
+ ]
+}

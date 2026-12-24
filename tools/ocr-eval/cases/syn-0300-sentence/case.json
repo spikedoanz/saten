@@ -1,0 +1,38 @@
+{
+ "id": "syn-0300-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=42 fg=#222222 bg=#fafafa scale=0.98",
+ "lines": [
+  {
+   "text": "子供を危険な場所へ行かせてはなりません。",
+   "box": [
+    44,
+    53,
+    843,
+    92
+   ],
+   "targets": [
+    {
+     "start": 14,
+     "end": 19,
+     "surface": "なりません",
+     "headword": "なりません"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "子供",
+     "headword": "子供"
+    }
+   ]
+  }
+ ]
+}

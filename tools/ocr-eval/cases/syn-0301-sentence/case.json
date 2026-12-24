@@ -1,0 +1,38 @@
+{
+ "id": "syn-0301-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-bold size=28 fg=#ffffff bg=#000000 scale=1.14",
+ "lines": [
+  {
+   "text": "冬にあの山に登るのは狂気の沙汰だ。",
+   "box": [
+    65,
+    64,
+    584,
+    96
+   ],
+   "targets": [
+    {
+     "start": 10,
+     "end": 15,
+     "surface": "狂気の沙汰",
+     "headword": "狂気の沙汰"
+    },
+    {
+     "start": 2,
+     "end": 4,
+     "surface": "あの",
+     "headword": "あの"
+    }
+   ]
+  }
+ ]
+}

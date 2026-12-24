@@ -1,0 +1,38 @@
+{
+ "id": "syn-0290-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-bold size=32 fg=#dddddd bg=#121212 scale=1.07",
+ "lines": [
+  {
+   "text": "花、元気ないわね。水をやりたいんだけど、水差しない？",
+   "box": [
+    28,
+    34,
+    905,
+    68
+   ],
+   "targets": [
+    {
+     "start": 20,
+     "end": 23,
+     "surface": "水差し",
+     "headword": "水差し"
+    },
+    {
+     "start": 4,
+     "end": 6,
+     "surface": "ない",
+     "headword": "ない"
+    }
+   ]
+  }
+ ]
+}

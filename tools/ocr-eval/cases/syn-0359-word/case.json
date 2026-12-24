@@ -1,0 +1,31 @@
+{
+ "id": "syn-0359-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "word",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=32 fg=#5f6368 bg=#fafafa scale=1.03",
+ "lines": [
+  {
+   "text": "厨房",
+   "box": [
+    27,
+    55,
+    91,
+    86
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "厨房",
+     "headword": "厨房"
+    }
+   ]
+  }
+ ]
+}

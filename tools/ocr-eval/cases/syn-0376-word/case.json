@@ -1,0 +1,32 @@
+{
+ "id": "syn-0376-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "word",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-light size=28 fg=#dddddd bg=#121212 scale=1.08",
+ "lines": [
+  {
+   "text": "花園",
+   "box": [
+    50,
+    52,
+    107,
+    81
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "花園",
+     "headword": "花園"
+    }
+   ]
+  }
+ ]
+}

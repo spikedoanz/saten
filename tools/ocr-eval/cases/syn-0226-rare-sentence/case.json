@@ -1,0 +1,35 @@
+{
+ "id": "syn-0226-rare-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "rare-sentence",
+  "jpeg",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 鬱 font=notosans-light size=42 fg=#5f6368 bg=#fafafa scale=1.0",
+ "lines": [
+  {
+   "text": "彼女は憂鬱だった。",
+   "box": [
+    56,
+    43,
+    405,
+    83
+   ],
+   "hard": [
+    "鬱"
+   ],
+   "targets": [
+    {
+     "start": 3,
+     "end": 5,
+     "surface": "憂鬱",
+     "headword": "憂鬱"
+    }
+   ]
+  }
+ ]
+}

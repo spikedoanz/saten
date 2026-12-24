@@ -1,0 +1,30 @@
+{
+ "id": "syn-0390-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "word"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=32 fg=#aaaaaa bg=#000000 scale=1.0",
+ "lines": [
+  {
+   "text": "下手くそ",
+   "box": [
+    56,
+    34,
+    179,
+    64
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 4,
+     "surface": "下手くそ",
+     "headword": "下手くそ"
+    }
+   ]
+  }
+ ]
+}

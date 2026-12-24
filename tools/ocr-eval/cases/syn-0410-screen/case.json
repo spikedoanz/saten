@@ -1,0 +1,32 @@
+{
+ "id": "syn-0410-screen",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "screen",
+  "dim"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notosans-medium size=30 fg=#9aa0a6 bg=#1e1e1e scale=1.0",
+ "lines": [
+  {
+   "text": "私はこの大学に入って初めて彼女と知り合いになった。ニュー",
+   "box": [
+    35,
+    30,
+    870,
+    60
+   ]
+  },
+  {
+   "text": "ヨークは世界の大都市の一つだ。",
+   "box": [
+    38,
+    82,
+    464,
+    112
+   ]
+  }
+ ]
+}

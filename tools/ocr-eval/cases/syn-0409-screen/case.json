@@ -1,0 +1,46 @@
+{
+ "id": "syn-0409-screen",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "screen",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=sourcehanserif-regular size=44 fg=#222222 bg=#fafafa scale=0.96",
+ "lines": [
+  {
+   "text": "彼女は犬を見ると顔を顰めた。あ",
+   "box": [
+    25,
+    36,
+    655,
+    76
+   ],
+   "hard": [
+    "顰"
+   ]
+  },
+  {
+   "text": "んないい男そうそういないぞ！！",
+   "box": [
+    27,
+    114,
+    641,
+    152
+   ]
+  },
+  {
+   "text": "道路は雨でぬれていた。",
+   "box": [
+    25,
+    188,
+    461,
+    228
+   ]
+  }
+ ]
+}

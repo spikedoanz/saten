@@ -1,0 +1,36 @@
+{
+ "id": "syn-0080-rare-word",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "rare-word",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 楲 font=notoserif-regular size=48 fg=#000000 bg=#ffffff scale=1.01",
+ "lines": [
+  {
+   "text": "楲殿",
+   "box": [
+    54,
+    65,
+    148,
+    112
+   ],
+   "hard": [
+    "楲"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "楲殿",
+     "headword": "楲殿"
+    }
+   ]
+  }
+ ]
+}

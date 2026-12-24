@@ -1,0 +1,38 @@
+{
+ "id": "syn-0017-rare-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "rare-sentence",
+  "dim",
+  "jpeg",
+  "scaled",
+  "rare-kanji",
+  "kokuji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 凧 font=sourcehanserif-regular size=36 fg=#666666 bg=#f8f8f8 scale=1.09",
+ "lines": [
+  {
+   "text": "彼は凧上げがうまい。",
+   "box": [
+    37,
+    51,
+    401,
+    88
+   ],
+   "hard": [
+    "凧"
+   ],
+   "targets": [
+    {
+     "start": 2,
+     "end": 5,
+     "surface": "凧上げ",
+     "headword": "凧上げ"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "syn-0227-rare-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-sentence",
+  "jpeg",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 鬱 font=notosans-light size=56 fg=#a0a0a0 bg=#121212 scale=1.0",
+ "lines": [
+  {
+   "text": "月曜日はいつも憂鬱だ。",
+   "box": [
+    33,
+    57,
+    608,
+    109
+   ],
+   "hard": [
+    "鬱"
+   ],
+   "targets": [
+    {
+     "start": 7,
+     "end": 9,
+     "surface": "憂鬱",
+     "headword": "憂鬱"
+    }
+   ]
+  }
+ ]
+}

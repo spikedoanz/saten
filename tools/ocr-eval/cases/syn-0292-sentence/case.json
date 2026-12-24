@@ -1,0 +1,37 @@
+{
+ "id": "syn-0292-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "serif",
+  "sentence",
+  "jpeg"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=sourcehanserif-regular size=28 fg=#222222 bg=#fafafa scale=1.0",
+ "lines": [
+  {
+   "text": "夜になり、さらに悪いことには雨が降り始めた。",
+   "box": [
+    28,
+    51,
+    624,
+    77
+   ],
+   "targets": [
+    {
+     "start": 5,
+     "end": 13,
+     "surface": "さらに悪いことに",
+     "headword": "さらに悪いことに"
+    },
+    {
+     "start": 1,
+     "end": 4,
+     "surface": "になり",
+     "headword": "になり"
+    }
+   ]
+  }
+ ]
+}

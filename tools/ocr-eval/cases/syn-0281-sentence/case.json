@@ -1,0 +1,39 @@
+{
+ "id": "syn-0281-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "dim",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-medium size=28 fg=#6e6e6e bg=#000000 scale=0.94",
+ "lines": [
+  {
+   "text": "私にはその意味がいまだに曖昧だ。",
+   "box": [
+    29,
+    38,
+    433,
+    64
+   ],
+   "targets": [
+    {
+     "start": 8,
+     "end": 12,
+     "surface": "いまだに",
+     "headword": "いまだに"
+    },
+    {
+     "start": 1,
+     "end": 3,
+     "surface": "には",
+     "headword": "には"
+    }
+   ]
+  }
+ ]
+}

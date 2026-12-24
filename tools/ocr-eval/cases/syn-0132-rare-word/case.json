@@ -1,0 +1,37 @@
+{
+ "id": "syn-0132-rare-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "rare-word",
+  "dim",
+  "jpeg",
+  "scaled",
+  "rare-kanji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 簶 font=notosans-medium size=42 fg=#909090 bg=#0f0f0f scale=0.88",
+ "lines": [
+  {
+   "text": "胡簶",
+   "box": [
+    38,
+    37,
+    109,
+    72
+   ],
+   "hard": [
+    "簶"
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "胡簶",
+     "headword": "胡簶"
+    }
+   ]
+  }
+ ]
+}

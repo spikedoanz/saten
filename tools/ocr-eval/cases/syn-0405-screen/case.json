@@ -1,0 +1,33 @@
+{
+ "id": "syn-0405-screen",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "screen",
+  "dim",
+  "jpeg"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "wrapped paragraph font=notosans-medium size=34 fg=#8a8a8a bg=#000000 scale=1.0",
+ "lines": [
+  {
+   "text": "人類が飢餓から解放されるのは、まだ先のことだ。そ",
+   "box": [
+    43,
+    37,
+    853,
+    71
+   ]
+  },
+  {
+   "text": "の事実は古い文献のいくつかに見出される。",
+   "box": [
+    44,
+    98,
+    700,
+    132
+   ]
+  }
+ ]
+}

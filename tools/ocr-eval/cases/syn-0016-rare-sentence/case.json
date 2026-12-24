@@ -1,0 +1,29 @@
+{
+ "id": "syn-0016-rare-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "rare-sentence",
+  "dim",
+  "jpeg",
+  "rare-kanji",
+  "kokuji"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "rare 凧 font=notosans-bold size=56 fg=#666666 bg=#f8f8f8 scale=1.0",
+ "lines": [
+  {
+   "text": "トムは凧に糸を付けた。",
+   "box": [
+    60,
+    38,
+    623,
+    92
+   ],
+   "hard": [
+    "凧"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,540 @@
+{"type": "header", "model": "tesseract_jpn", "version": "tesseract-5.5.3", "started_utc": "2026-12-02T05:26:36+00:00", "app_commit": "d04e4f22f0", "case_set_hash": "62b8ac34b0d87940", "n_cases": 415, "host": "arch", "modes": ["full", "line"], "cannot_output": []}
+{"type": "line", "case": "real-youtube-dark-001", "mode": "line", "i": 0, "pred": "た お ち ゃ ん は 本 当 に 育 ち が 良 い ん だ ろ う な ‥", "ms": 207.51}
+{"type": "line", "case": "real-youtube-dark-001", "mode": "line", "i": 1, "pred": "子 供 の 頃 か ら 躾 け ら れ て な い と こ う は な ら な", "ms": 211.31}
+{"type": "line", "case": "real-youtube-dark-001", "mode": "line", "i": 2, "pred": "い 気 が す る ‥ 親 御 さ ん も 素 敵 な 方 な ん だ ろ う", "ms": 207.44}
+{"type": "line", "case": "real-youtube-dark-001", "mode": "line", "i": 3, "pred": "な", "ms": 153.6}
+{"type": "line", "case": "real-youtube-dark-001", "mode": "full", "i": 0, "pred": "」_たおちゃんは本当に育ちが良いんだろうな.。", "ms": 110.6025}
+{"type": "line", "case": "real-youtube-dark-001", "mode": "full", "i": 1, "pred": "子供の頃から躾けられてないとこうはならな", "ms": 110.6025}
+{"type": "line", "case": "real-youtube-dark-001", "mode": "full", "i": 2, "pred": "い気がする‥覚御さんも素敵な方なんだろう", "ms": 110.6025}
+{"type": "line", "case": "real-youtube-dark-001", "mode": "full", "i": 3, "pred": "な", "ms": 110.6025}
+{"type": "full_case", "case": "real-youtube-dark-001", "pred_lines": 9, "ms": 442.41}
+{"type": "line", "case": "syn-0001-rare-word", "mode": "line", "i": 0, "pred": "衿", "ms": 161.55}
+{"type": "line", "case": "syn-0002-rare-word", "mode": "line", "i": 0, "pred": "世", "ms": 157.68}
+{"type": "line", "case": "syn-0003-rare-word", "mode": "line", "i": 0, "pred": "丿 、", "ms": 157.54}
+{"type": "line", "case": "syn-0004-rare-word", "mode": "line", "i": 0, "pred": "メ 切 り", "ms": 160.73}
+{"type": "line", "case": "syn-0005-rare-word", "mode": "line", "i": 0, "pred": "似", "ms": 157.95}
+{"type": "line", "case": "syn-0006-rare-word", "mode": "line", "i": 0, "pred": "伴", "ms": 160.16}
+{"type": "line", "case": "syn-0007-rare-word", "mode": "line", "i": 0, "pred": "便 俊", "ms": 158.14}
+{"type": "line", "case": "syn-0008-rare-word", "mode": "line", "i": 0, "pred": "侭", "ms": 155.65}
+{"type": "line", "case": "syn-0009-rare-word", "mode": "line", "i": 0, "pred": "俗", "ms": 157.81}
+{"type": "line", "case": "syn-0010-rare-word", "mode": "line", "i": 0, "pred": "借", "ms": 158.34}
+{"type": "line", "case": "syn-0011-rare-word", "mode": "line", "i": 0, "pred": "偕 取", "ms": 160.0}
+{"type": "line", "case": "syn-0012-rare-word", "mode": "line", "i": 0, "pred": "つ 冠", "ms": 162.92}
+{"type": "line", "case": "syn-0013-rare-word", "mode": "line", "i": 0, "pred": "侵 冠", "ms": 154.1}
+{"type": "line", "case": "syn-0014-rare-word", "mode": "line", "i": 0, "pred": "嵩 眞", "ms": 158.46}
+{"type": "line", "case": "syn-0015-rare-sentence", "mode": "line", "i": 0, "pred": "処 揚 げ を し よ う 。", "ms": 171.86}
+{"type": "line", "case": "syn-0016-rare-sentence", "mode": "line", "i": 0, "pred": "ト ム は 凧 に 糸 を 付 け た 。", "ms": 173.63}
+{"type": "line", "case": "syn-0017-rare-sentence", "mode": "line", "i": 0, "pred": "彼 は 凧 上 げ が う ま い 。", "ms": 170.72}
+{"type": "line", "case": "syn-0018-rare-word", "mode": "line", "i": 0, "pred": "凪", "ms": 160.49}
+{"type": "line", "case": "syn-0019-rare-word", "mode": "line", "i": 0, "pred": "国", "ms": 157.07}
+{"type": "line", "case": "syn-0020-rare-word", "mode": "line", "i": 0, "pred": "剱", "ms": 154.92}
+{"type": "line", "case": "syn-0021-rare-word", "mode": "line", "i": 0, "pred": "に 構 え", "ms": 157.55}
+{"type": "line", "case": "syn-0022-rare-word", "mode": "line", "i": 0, "pred": "什", "ms": 159.19}
+{"type": "line", "case": "syn-0023-rare-word", "mode": "line", "i": 0, "pred": "李 寿", "ms": 157.18}
+{"type": "line", "case": "syn-0024-rare-word", "mode": "line", "i": 0, "pred": "H", "ms": 155.64}
+{"type": "line", "case": "syn-0025-rare-word", "mode": "line", "i": 0, "pred": "ム い ま す", "ms": 172.31}
+{"type": "line", "case": "syn-0026-rare-word", "mode": "line", "i": 0, "pred": "右", "ms": 160.87}
+{"type": "line", "case": "syn-0027-rare-word", "mode": "line", "i": 0, "pred": "阿 和", "ms": 160.76}
+{"type": "line", "case": "syn-0028-rare-word", "mode": "line", "i": 0, "pred": "呟 き", "ms": 159.31}
+{"type": "line", "case": "syn-0029-rare-word", "mode": "line", "i": 0, "pred": "呟 く", "ms": 162.03}
+{"type": "line", "case": "syn-0030-rare-word", "mode": "line", "i": 0, "pred": "呟 き 斉", "ms": 165.71}
+{"type": "line", "case": "syn-0031-rare-word", "mode": "line", "i": 0, "pred": "叱 呼", "ms": 161.26}
+{"type": "line", "case": "syn-0032-rare-word", "mode": "line", "i": 0, "pred": "喇 酒", "ms": 166.63}
+{"type": "line", "case": "syn-0033-rare-word", "mode": "line", "i": 0, "pred": "喋 み 合 い", "ms": 172.83}
+{"type": "line", "case": "syn-0034-rare-word", "mode": "line", "i": 0, "pred": "嘱 つ", "ms": 158.75}
+{"type": "line", "case": "syn-0035-rare-word", "mode": "line", "i": 0, "pred": "囁", "ms": 151.39}
+{"type": "line", "case": "syn-0036-rare-word", "mode": "line", "i": 0, "pred": "嘆", "ms": 153.28}
+{"type": "line", "case": "syn-0037-rare-word", "mode": "line", "i": 0, "pred": "創 啓", "ms": 158.33}
+{"type": "line", "case": "syn-0038-rare-word", "mode": "line", "i": 0, "pred": "地 葱", "ms": 163.28}
+{"type": "line", "case": "syn-0039-rare-word", "mode": "line", "i": 0, "pred": "埼", "ms": 157.22}
+{"type": "line", "case": "syn-0040-rare-word", "mode": "line", "i": 0, "pred": "塊", "ms": 158.14}
+{"type": "line", "case": "syn-0041-rare-word", "mode": "line", "i": 0, "pred": "墳 嚢 鈍", "ms": 169.38}
+{"type": "line", "case": "syn-0042-rare-word", "mode": "line", "i": 0, "pred": "報", "ms": 155.3}
+{"type": "line", "case": "syn-0043-rare-word", "mode": "line", "i": 0, "pred": "夢", "ms": 153.01}
+{"type": "line", "case": "syn-0044-rare-word", "mode": "line", "i": 0, "pred": "針", "ms": 159.84}
+{"type": "line", "case": "syn-0045-rare-word", "mode": "line", "i": 0, "pred": "嫡", "ms": 166.74}
+{"type": "line", "case": "syn-0046-rare-word", "mode": "line", "i": 0, "pred": "に 進", "ms": 159.48}
+{"type": "line", "case": "syn-0047-rare-word", "mode": "line", "i": 0, "pred": "ご 部", "ms": 160.81}
+{"type": "line", "case": "syn-0048-rare-word", "mode": "line", "i": 0, "pred": "嵯 い", "ms": 157.6}
+{"type": "line", "case": "syn-0049-rare-word", "mode": "line", "i": 0, "pred": "屏 風", "ms": 163.72}
+{"type": "line", "case": "syn-0050-rare-word", "mode": "line", "i": 0, "pred": "山 顧", "ms": 159.99}
+{"type": "line", "case": "syn-0051-rare-word", "mode": "line", "i": 0, "pred": "區", "ms": 164.57}
+{"type": "line", "case": "syn-0052-rare-word", "mode": "line", "i": 0, "pred": "ん 織", "ms": 163.7}
+{"type": "line", "case": "syn-0053-rare-word", "mode": "line", "i": 0, "pred": "弐", "ms": 154.8}
+{"type": "line", "case": "syn-0054-rare-word", "mode": "line", "i": 0, "pred": "B", "ms": 155.98}
+{"type": "line", "case": "syn-0055-rare-word", "mode": "line", "i": 0, "pred": "弓 彌", "ms": 160.88}
+{"type": "line", "case": "syn-0056-rare-word", "mode": "line", "i": 0, "pred": "一 頭", "ms": 156.59}
+{"type": "line", "case": "syn-0057-rare-word", "mode": "line", "i": 0, "pred": "径 徊", "ms": 155.82}
+{"type": "line", "case": "syn-0058-rare-word", "mode": "line", "i": 0, "pred": "怜", "ms": 157.29}
+{"type": "line", "case": "syn-0059-rare-word", "mode": "line", "i": 0, "pred": "怨 え る", "ms": 164.89}
+{"type": "line", "case": "syn-0060-rare-word", "mode": "line", "i": 0, "pred": "惣 膏", "ms": 156.33}
+{"type": "line", "case": "syn-0061-rare-word", "mode": "line", "i": 0, "pred": "無 想", "ms": 163.93}
+{"type": "line", "case": "syn-0062-rare-word", "mode": "line", "i": 0, "pred": "憚 然", "ms": 166.14}
+{"type": "line", "case": "syn-0063-rare-word", "mode": "line", "i": 0, "pred": "愚 っ か", "ms": 166.48}
+{"type": "line", "case": "syn-0064-rare-word", "mode": "line", "i": 0, "pred": "択", "ms": 154.65}
+{"type": "line", "case": "syn-0065-rare-word", "mode": "line", "i": 0, "pred": "拐", "ms": 158.75}
+{"type": "line", "case": "syn-0066-rare-word", "mode": "line", "i": 0, "pred": "拷 る", "ms": 159.73}
+{"type": "line", "case": "syn-0067-rare-word", "mode": "line", "i": 0, "pred": "操 手", "ms": 157.34}
+{"type": "line", "case": "syn-0068-rare-word", "mode": "line", "i": 0, "pred": "ソ", "ms": 159.42}
+{"type": "line", "case": "syn-0069-rare-word", "mode": "line", "i": 0, "pred": "意 気 軒 春", "ms": 160.91}
+{"type": "line", "case": "syn-0070-rare-word", "mode": "line", "i": 0, "pred": "桂", "ms": 152.49}
+{"type": "line", "case": "syn-0071-rare-word", "mode": "line", "i": 0, "pred": "団", "ms": 153.68}
+{"type": "line", "case": "syn-0072-rare-word", "mode": "line", "i": 0, "pred": "谷 地 様", "ms": 165.41}
+{"type": "line", "case": "syn-0073-rare-word", "mode": "line", "i": 0, "pred": "楕", "ms": 170.74}
+{"type": "line", "case": "syn-0074-rare-word", "mode": "line", "i": 0, "pred": "曲 梁", "ms": 164.88}
+{"type": "line", "case": "syn-0075-rare-word", "mode": "line", "i": 0, "pred": "桐", "ms": 154.92}
+{"type": "line", "case": "syn-0076-rare-word", "mode": "line", "i": 0, "pred": "椛", "ms": 160.45}
+{"type": "line", "case": "syn-0077-rare-word", "mode": "line", "i": 0, "pred": "巡", "ms": 153.74}
+{"type": "line", "case": "syn-0078-rare-word", "mode": "line", "i": 0, "pred": "槃", "ms": 153.06}
+{"type": "line", "case": "syn-0079-rare-word", "mode": "line", "i": 0, "pred": "楳", "ms": 153.24}
+{"type": "line", "case": "syn-0080-rare-word", "mode": "line", "i": 0, "pred": "概 殿", "ms": 154.76}
+{"type": "line", "case": "syn-0081-rare-word", "mode": "line", "i": 0, "pred": "槻", "ms": 157.4}
+{"type": "line", "case": "syn-0082-rare-word", "mode": "line", "i": 0, "pred": "楊 の 木", "ms": 161.6}
+{"type": "line", "case": "syn-0083-rare-word", "mode": "line", "i": 0, "pred": "木 槙 子", "ms": 165.15}
+{"type": "line", "case": "syn-0084-rare-word", "mode": "line", "i": 0, "pred": "欄", "ms": 159.92}
+{"type": "line", "case": "syn-0085-rare-word", "mode": "line", "i": 0, "pred": "標", "ms": 156.67}
+{"type": "line", "case": "syn-0086-rare-word", "mode": "line", "i": 0, "pred": "榊", "ms": 158.76}
+{"type": "line", "case": "syn-0087-rare-word", "mode": "line", "i": 0, "pred": "ー′〟、", "ms": 156.83}
+{"type": "line", "case": "syn-0088-rare-word", "mode": "line", "i": 0, "pred": "", "ms": 154.55}
+{"type": "line", "case": "syn-0089-rare-word", "mode": "line", "i": 0, "pred": "欄 柄", "ms": 158.2}
+{"type": "line", "case": "syn-0090-rare-word", "mode": "line", "i": 0, "pred": "欝", "ms": 152.16}
+{"type": "line", "case": "syn-0091-rare-word", "mode": "line", "i": 0, "pred": "殲 滅", "ms": 159.5}
+{"type": "line", "case": "syn-0092-rare-word", "mode": "line", "i": 0, "pred": "雄 る", "ms": 164.37}
+{"type": "line", "case": "syn-0093-rare-word", "mode": "line", "i": 0, "pred": "草 授 り", "ms": 156.93}
+{"type": "line", "case": "syn-0094-rare-word", "mode": "line", "i": 0, "pred": "冒 浣", "ms": 156.33}
+{"type": "line", "case": "syn-0095-rare-word", "mode": "line", "i": 0, "pred": "浄 湘", "ms": 160.57}
+{"type": "line", "case": "syn-0096-rare-word", "mode": "line", "i": 0, "pred": "活 浮", "ms": 164.84}
+{"type": "line", "case": "syn-0097-rare-word", "mode": "line", "i": 0, "pred": "漏 車", "ms": 155.98}
+{"type": "line", "case": "syn-0098-rare-word", "mode": "line", "i": 0, "pred": "潜 む", "ms": 168.02}
+{"type": "line", "case": "syn-0099-rare-word", "mode": "line", "i": 0, "pred": "砲 煩", "ms": 154.92}
+{"type": "line", "case": "syn-0100-rare-word", "mode": "line", "i": 0, "pred": "旭 煙", "ms": 165.5}
+{"type": "line", "case": "syn-0101-rare-word", "mode": "line", "i": 0, "pred": "火 煙", "ms": 159.9}
+{"type": "line", "case": "syn-0102-rare-word", "mode": "line", "i": 0, "pred": "掘 火 煙", "ms": 161.51}
+{"type": "line", "case": "syn-0103-rare-word", "mode": "line", "i": 0, "pred": "猫", "ms": 161.27}
+{"type": "line", "case": "syn-0104-rare-word", "mode": "line", "i": 0, "pred": "胡 猿", "ms": 161.88}
+{"type": "line", "case": "syn-0105-rare-word", "mode": "line", "i": 0, "pred": "厳 飲", "ms": 162.13}
+{"type": "line", "case": "syn-0106-rare-word", "mode": "line", "i": 0, "pred": "託 !", "ms": 165.78}
+{"type": "line", "case": "syn-0107-rare-word", "mode": "line", "i": 0, "pred": "坂", "ms": 166.16}
+{"type": "line", "case": "syn-0108-rare-word", "mode": "line", "i": 0, "pred": "療 見", "ms": 162.58}
+{"type": "line", "case": "syn-0109-rare-word", "mode": "line", "i": 0, "pred": "レ A④", "ms": 158.93}
+{"type": "line", "case": "syn-0110-rare-word", "mode": "line", "i": 0, "pred": "自 茨", "ms": 169.49}
+{"type": "line", "case": "syn-0111-rare-word", "mode": "line", "i": 0, "pred": "酒 鼓", "ms": 163.21}
+{"type": "line", "case": "syn-0112-rare-word", "mode": "line", "i": 0, "pred": "輻", "ms": 171.95}
+{"type": "line", "case": "syn-0113-rare-word", "mode": "line", "i": 0, "pred": "研", "ms": 164.99}
+{"type": "line", "case": "syn-0114-rare-word", "mode": "line", "i": 0, "pred": "硬", "ms": 163.75}
+{"type": "line", "case": "syn-0115-rare-word", "mode": "line", "i": 0, "pred": "碑", "ms": 158.94}
+{"type": "line", "case": "syn-0116-rare-word", "mode": "line", "i": 0, "pred": "磯 礁", "ms": 158.99}
+{"type": "line", "case": "syn-0117-rare-word", "mode": "line", "i": 0, "pred": "砲 砂", "ms": 165.48}
+{"type": "line", "case": "syn-0118-rare-word", "mode": "line", "i": 0, "pred": "磁 取 慮 島", "ms": 168.22}
+{"type": "line", "case": "syn-0119-rare-word", "mode": "line", "i": 0, "pred": "千 稽 楽", "ms": 161.81}
+{"type": "line", "case": "syn-0120-rare-word", "mode": "line", "i": 0, "pred": "立千", "ms": 159.69}
+{"type": "line", "case": "syn-0121-rare-word", "mode": "line", "i": 0, "pred": "尭", "ms": 155.09}
+{"type": "line", "case": "syn-0122-rare-word", "mode": "line", "i": 0, "pred": "AN", "ms": 157.72}
+{"type": "line", "case": "syn-0123-rare-word", "mode": "line", "i": 0, "pred": "術", "ms": 158.1}
+{"type": "line", "case": "syn-0124-rare-word", "mode": "line", "i": 0, "pred": "筐 体", "ms": 156.11}
+{"type": "line", "case": "syn-0125-rare-word", "mode": "line", "i": 0, "pred": "笛 青", "ms": 162.17}
+{"type": "line", "case": "syn-0126-rare-word", "mode": "line", "i": 0, "pred": "節 篠", "ms": 157.37}
+{"type": "line", "case": "syn-0127-rare-word", "mode": "line", "i": 0, "pred": "箱 め る", "ms": 158.62}
+{"type": "line", "case": "syn-0128-rare-word", "mode": "line", "i": 0, "pred": "篠", "ms": 155.83}
+{"type": "line", "case": "syn-0129-rare-word", "mode": "line", "i": 0, "pred": "簿", "ms": 158.0}
+{"type": "line", "case": "syn-0130-rare-word", "mode": "line", "i": 0, "pred": "彫", "ms": 157.42}
+{"type": "line", "case": "syn-0131-rare-word", "mode": "line", "i": 0, "pred": "篠", "ms": 158.1}
+{"type": "line", "case": "syn-0132-rare-word", "mode": "line", "i": 0, "pred": "胡 繚", "ms": 159.68}
+{"type": "line", "case": "syn-0133-rare-word", "mode": "line", "i": 0, "pred": "鐵", "ms": 159.8}
+{"type": "line", "case": "syn-0134-rare-word", "mode": "line", "i": 0, "pred": "", "ms": 152.08}
+{"type": "line", "case": "syn-0135-rare-word", "mode": "line", "i": 0, "pred": "捧", "ms": 153.59}
+{"type": "line", "case": "syn-0136-rare-word", "mode": "line", "i": 0, "pred": "", "ms": 156.03}
+{"type": "line", "case": "syn-0137-rare-word", "mode": "line", "i": 0, "pred": "物", "ms": 159.13}
+{"type": "line", "case": "syn-0138-rare-word", "mode": "line", "i": 0, "pred": "杜", "ms": 167.64}
+{"type": "line", "case": "syn-0139-rare-word", "mode": "line", "i": 0, "pred": "隣 の 糧 粋 味 噌", "ms": 164.43}
+{"type": "line", "case": "syn-0140-rare-word", "mode": "line", "i": 0, "pred": "粗", "ms": 162.48}
+{"type": "line", "case": "syn-0141-rare-word", "mode": "line", "i": 0, "pred": "糧 汰", "ms": 155.28}
+{"type": "line", "case": "syn-0142-rare-word", "mode": "line", "i": 0, "pred": "糖 餅", "ms": 162.18}
+{"type": "line", "case": "syn-0143-rare-word", "mode": "line", "i": 0, "pred": "締", "ms": 161.85}
+{"type": "line", "case": "syn-0144-rare-word", "mode": "line", "i": 0, "pred": "手 蔓 縺", "ms": 160.41}
+{"type": "line", "case": "syn-0145-rare-word", "mode": "line", "i": 0, "pred": "縺 れ", "ms": 153.48}
+{"type": "line", "case": "syn-0146-rare-word", "mode": "line", "i": 0, "pred": "縺 れ る", "ms": 159.71}
+{"type": "line", "case": "syn-0147-rare-word", "mode": "line", "i": 0, "pred": "羊 美", "ms": 154.05}
+{"type": "line", "case": "syn-0148-rare-word", "mode": "line", "i": 0, "pred": "聞 り", "ms": 155.66}
+{"type": "line", "case": "syn-0149-rare-word", "mode": "line", "i": 0, "pred": "餅 腐", "ms": 161.5}
+{"type": "line", "case": "syn-0150-rare-word", "mode": "line", "i": 0, "pred": "脛", "ms": 155.4}
+{"type": "line", "case": "syn-0151-rare-word", "mode": "line", "i": 0, "pred": "・〕", "ms": 154.31}
+{"type": "line", "case": "syn-0152-rare-word", "mode": "line", "i": 0, "pred": "舟魯", "ms": 185.5}
+{"type": "line", "case": "syn-0153-rare-word", "mode": "line", "i": 0, "pred": "市", "ms": 156.83}
+{"type": "line", "case": "syn-0154-rare-word", "mode": "line", "i": 0, "pred": "莫 荒", "ms": 154.39}
+{"type": "line", "case": "syn-0155-rare-word", "mode": "line", "i": 0, "pred": "延", "ms": 164.14}
+{"type": "line", "case": "syn-0156-rare-word", "mode": "line", "i": 0, "pred": "①", "ms": 158.49}
+{"type": "line", "case": "syn-0157-rare-word", "mode": "line", "i": 0, "pred": "葉 耳", "ms": 161.7}
+{"type": "line", "case": "syn-0158-rare-word", "mode": "line", "i": 0, "pred": "②", "ms": 155.32}
+{"type": "line", "case": "syn-0159-rare-word", "mode": "line", "i": 0, "pred": "表 送", "ms": 162.7}
+{"type": "line", "case": "syn-0160-rare-word", "mode": "line", "i": 0, "pred": "菓", "ms": 150.68}
+{"type": "line", "case": "syn-0161-rare-word", "mode": "line", "i": 0, "pred": "萌", "ms": 160.37}
+{"type": "line", "case": "syn-0162-rare-word", "mode": "line", "i": 0, "pred": "小 葭 葦", "ms": 160.27}
+{"type": "line", "case": "syn-0163-rare-sentence", "mode": "line", "i": 0, "pred": "庭 に は 蕃 薇 の 花 が 香 っ て い る 。", "ms": 181.89}
+{"type": "line", "case": "syn-0164-rare-sentence", "mode": "line", "i": 0, "pred": "彼 女 は 薔 薇 を 栽 培 し た 。", "ms": 162.91}
+{"type": "line", "case": "syn-0165-rare-sentence", "mode": "line", "i": 0, "pred": "こ の 蕾 薇 は 美 し い 。", "ms": 162.22}
+{"type": "line", "case": "syn-0166-rare-word", "mode": "line", "i": 0, "pred": "金 蚕", "ms": 164.87}
+{"type": "line", "case": "syn-0167-rare-word", "mode": "line", "i": 0, "pred": "蛉", "ms": 161.89}
+{"type": "line", "case": "syn-0168-rare-word", "mode": "line", "i": 0, "pred": "蝉 蝕", "ms": 158.39}
+{"type": "line", "case": "syn-0169-rare-word", "mode": "line", "i": 0, "pred": "姜 蜻", "ms": 154.46}
+{"type": "line", "case": "syn-0170-rare-word", "mode": "line", "i": 0, "pred": "蜷", "ms": 159.79}
+{"type": "line", "case": "syn-0171-rare-word", "mode": "line", "i": 0, "pred": "露", "ms": 157.57}
+{"type": "line", "case": "syn-0172-rare-word", "mode": "line", "i": 0, "pred": "祢 宜", "ms": 158.06}
+{"type": "line", "case": "syn-0173-rare-word", "mode": "line", "i": 0, "pred": "神", "ms": 156.52}
+{"type": "line", "case": "syn-0174-rare-word", "mode": "line", "i": 0, "pred": "褐", "ms": 153.05}
+{"type": "line", "case": "syn-0175-rare-word", "mode": "line", "i": 0, "pred": "禎 翅", "ms": 163.62}
+{"type": "line", "case": "syn-0176-rare-word", "mode": "line", "i": 0, "pred": "裳", "ms": 158.8}
+{"type": "line", "case": "syn-0177-rare-word", "mode": "line", "i": 0, "pred": "霧 束", "ms": 158.88}
+{"type": "line", "case": "syn-0178-rare-word", "mode": "line", "i": 0, "pred": "諒 調", "ms": 162.75}
+{"type": "line", "case": "syn-0179-rare-word", "mode": "line", "i": 0, "pred": "諜 わ る", "ms": 157.77}
+{"type": "line", "case": "syn-0180-rare-word", "mode": "line", "i": 0, "pred": "征", "ms": 157.49}
+{"type": "line", "case": "syn-0181-rare-word", "mode": "line", "i": 0, "pred": "元 耕", "ms": 170.17}
+{"type": "line", "case": "syn-0182-rare-word", "mode": "line", "i": 0, "pred": "貴 品", "ms": 155.8}
+{"type": "line", "case": "syn-0183-rare-word", "mode": "line", "i": 0, "pred": "焉 雨", "ms": 160.98}
+{"type": "line", "case": "syn-0184-rare-word", "mode": "line", "i": 0, "pred": "魎 す", "ms": 156.73}
+{"type": "line", "case": "syn-0185-rare-word", "mode": "line", "i": 0, "pred": "彬", "ms": 155.21}
+{"type": "line", "case": "syn-0186-rare-word", "mode": "line", "i": 0, "pred": "躾 け", "ms": 158.43}
+{"type": "line", "case": "syn-0187-rare-word", "mode": "line", "i": 0, "pred": "不 躾", "ms": 163.63}
+{"type": "line", "case": "syn-0188-rare-word", "mode": "line", "i": 0, "pred": "躾", "ms": 164.91}
+{"type": "line", "case": "syn-0189-rare-sentence", "mode": "line", "i": 0, "pred": "難 て 幽 霊 は 濃 い 霧 の 中 に 消 え た 。", "ms": 191.18}
+{"type": "line", "case": "syn-0190-rare-word", "mode": "line", "i": 0, "pred": "輻", "ms": 152.49}
+{"type": "line", "case": "syn-0191-rare-word", "mode": "line", "i": 0, "pred": "建", "ms": 155.28}
+{"type": "line", "case": "syn-0192-rare-word", "mode": "line", "i": 0, "pred": "る", "ms": 157.96}
+{"type": "line", "case": "syn-0193-rare-word", "mode": "line", "i": 0, "pred": "地 辻", "ms": 154.32}
+{"type": "line", "case": "syn-0194-rare-word", "mode": "line", "i": 0, "pred": "り", "ms": 155.98}
+{"type": "line", "case": "syn-0195-rare-word", "mode": "line", "i": 0, "pred": "途 ⑧", "ms": 157.6}
+{"type": "line", "case": "syn-0196-rare-word", "mode": "line", "i": 0, "pred": "迎 げ る", "ms": 165.23}
+{"type": "line", "case": "syn-0197-rare-word", "mode": "line", "i": 0, "pred": "透 巡", "ms": 152.19}
+{"type": "line", "case": "syn-0198-rare-word", "mode": "line", "i": 0, "pred": "逃 り", "ms": 157.41}
+{"type": "line", "case": "syn-0199-rare-word", "mode": "line", "i": 0, "pred": "遺", "ms": 156.72}
+{"type": "line", "case": "syn-0200-rare-word", "mode": "line", "i": 0, "pred": "適", "ms": 156.75}
+{"type": "line", "case": "syn-0201-rare-word", "mode": "line", "i": 0, "pred": "遺 る", "ms": 154.19}
+{"type": "line", "case": "syn-0202-rare-word", "mode": "line", "i": 0, "pred": "飲", "ms": 152.32}
+{"type": "line", "case": "syn-0203-rare-word", "mode": "line", "i": 0, "pred": "酸 い", "ms": 158.08}
+{"type": "line", "case": "syn-0204-rare-word", "mode": "line", "i": 0, "pred": "鋳 る", "ms": 164.43}
+{"type": "line", "case": "syn-0205-rare-word", "mode": "line", "i": 0, "pred": "錫", "ms": 161.55}
+{"type": "line", "case": "syn-0206-rare-word", "mode": "line", "i": 0, "pred": "鎮", "ms": 164.51}
+{"type": "line", "case": "syn-0207-rare-word", "mode": "line", "i": 0, "pred": "鎮", "ms": 164.13}
+{"type": "line", "case": "syn-0208-rare-word", "mode": "line", "i": 0, "pred": "差 閘", "ms": 169.01}
+{"type": "line", "case": "syn-0209-rare-word", "mode": "line", "i": 0, "pred": "乙", "ms": 156.37}
+{"type": "line", "case": "syn-0210-rare-word", "mode": "line", "i": 0, "pred": "鞠 輿", "ms": 162.99}
+{"type": "line", "case": "syn-0211-rare-word", "mode": "line", "i": 0, "pred": "雛", "ms": 162.31}
+{"type": "line", "case": "syn-0212-rare-word", "mode": "line", "i": 0, "pred": "箱", "ms": 156.59}
+{"type": "line", "case": "syn-0213-rare-word", "mode": "line", "i": 0, "pred": "粉 基", "ms": 162.53}
+{"type": "line", "case": "syn-0214-rare-word", "mode": "line", "i": 0, "pred": "頼 門", "ms": 157.87}
+{"type": "line", "case": "syn-0215-rare-word", "mode": "line", "i": 0, "pred": "顔 覆", "ms": 156.07}
+{"type": "line", "case": "syn-0216-rare-word", "mode": "line", "i": 0, "pred": "顕 顕", "ms": 164.64}
+{"type": "line", "case": "syn-0217-rare-sentence", "mode": "line", "i": 0, "pred": "彼 女 は 犬 を 見 る と 顔 を 響 め た 。", "ms": 175.54}
+{"type": "line", "case": "syn-0218-rare-word", "mode": "line", "i": 0, "pred": "鏑", "ms": 163.94}
+{"type": "line", "case": "syn-0219-rare-word", "mode": "line", "i": 0, "pred": "蝉 恐", "ms": 160.42}
+{"type": "line", "case": "syn-0220-rare-word", "mode": "line", "i": 0, "pred": "愛", "ms": 155.0}
+{"type": "line", "case": "syn-0221-rare-word", "mode": "line", "i": 0, "pred": "館 餅", "ms": 154.95}
+{"type": "line", "case": "syn-0222-rare-word", "mode": "line", "i": 0, "pred": "館 飽", "ms": 159.68}
+{"type": "line", "case": "syn-0223-rare-word", "mode": "line", "i": 0, "pred": "四 六 騒 優 体", "ms": 162.93}
+{"type": "line", "case": "syn-0224-rare-word", "mode": "line", "i": 0, "pred": "楽 筆", "ms": 159.26}
+{"type": "line", "case": "syn-0225-rare-word", "mode": "line", "i": 0, "pred": "罵", "ms": 164.35}
+{"type": "line", "case": "syn-0226-rare-sentence", "mode": "line", "i": 0, "pred": "彼 女 は 憂 鬱 だ っ た 。", "ms": 170.98}
+{"type": "line", "case": "syn-0227-rare-sentence", "mode": "line", "i": 0, "pred": "月 曜 日 は い つ も 憂 鬱 だ 。", "ms": 184.76}
+{"type": "line", "case": "syn-0228-rare-sentence", "mode": "line", "i": 0, "pred": "今 日 は 憂 鬱 な 気 分 だ 。", "ms": 170.74}
+{"type": "line", "case": "syn-0229-rare-word", "mode": "line", "i": 0, "pred": "飯", "ms": 154.96}
+{"type": "line", "case": "syn-0230-rare-word", "mode": "line", "i": 0, "pred": "却", "ms": 155.86}
+{"type": "line", "case": "syn-0231-rare-word", "mode": "line", "i": 0, "pred": "鮮", "ms": 156.13}
+{"type": "line", "case": "syn-0232-rare-word", "mode": "line", "i": 0, "pred": "鯨 鯖", "ms": 157.44}
+{"type": "line", "case": "syn-0233-rare-word", "mode": "line", "i": 0, "pred": "鯨", "ms": 154.24}
+{"type": "line", "case": "syn-0234-rare-word", "mode": "line", "i": 0, "pred": "鮭", "ms": 155.67}
+{"type": "line", "case": "syn-0235-rare-word", "mode": "line", "i": 0, "pred": "鯨", "ms": 152.27}
+{"type": "line", "case": "syn-0236-rare-word", "mode": "line", "i": 0, "pred": "鱒", "ms": 153.55}
+{"type": "line", "case": "syn-0237-rare-word", "mode": "line", "i": 0, "pred": "鯨", "ms": 158.93}
+{"type": "line", "case": "syn-0238-rare-word", "mode": "line", "i": 0, "pred": "鯨", "ms": 160.97}
+{"type": "line", "case": "syn-0239-rare-word", "mode": "line", "i": 0, "pred": "鯛", "ms": 157.98}
+{"type": "line", "case": "syn-0240-rare-sentence", "mode": "line", "i": 0, "pred": "今 日 の 朝 飯 は 鯵 の ひ ら さ き と 味 噌 汁 だ っ た 。", "ms": 195.34}
+{"type": "line", "case": "syn-0241-rare-word", "mode": "line", "i": 0, "pred": "室 鯵", "ms": 158.95}
+{"type": "line", "case": "syn-0242-rare-word", "mode": "line", "i": 0, "pred": "鯵", "ms": 153.63}
+{"type": "line", "case": "syn-0243-rare-word", "mode": "line", "i": 0, "pred": "鯖", "ms": 160.42}
+{"type": "line", "case": "syn-0244-rare-word", "mode": "line", "i": 0, "pred": "鯖", "ms": 158.75}
+{"type": "line", "case": "syn-0245-rare-word", "mode": "line", "i": 0, "pred": "鯛", "ms": 163.41}
+{"type": "line", "case": "syn-0246-rare-word", "mode": "line", "i": 0, "pred": "餓", "ms": 158.33}
+{"type": "line", "case": "syn-0247-rare-word", "mode": "line", "i": 0, "pred": "鯛", "ms": 152.02}
+{"type": "line", "case": "syn-0248-rare-word", "mode": "line", "i": 0, "pred": "鯖", "ms": 163.6}
+{"type": "line", "case": "syn-0249-rare-word", "mode": "line", "i": 0, "pred": "鰯", "ms": 162.98}
+{"type": "line", "case": "syn-0250-rare-word", "mode": "line", "i": 0, "pred": "鯉", "ms": 163.85}
+{"type": "line", "case": "syn-0251-rare-word", "mode": "line", "i": 0, "pred": "鰹", "ms": 154.2}
+{"type": "line", "case": "syn-0252-rare-word", "mode": "line", "i": 0, "pred": "沖 鮭", "ms": 155.28}
+{"type": "line", "case": "syn-0253-rare-word", "mode": "line", "i": 0, "pred": "鱈 鰹", "ms": 156.16}
+{"type": "line", "case": "syn-0254-rare-word", "mode": "line", "i": 0, "pred": "鰐", "ms": 159.84}
+{"type": "line", "case": "syn-0255-rare-word", "mode": "line", "i": 0, "pred": "", "ms": 156.62}
+{"type": "line", "case": "syn-0256-rare-word", "mode": "line", "i": 0, "pred": "鰐 鰹", "ms": 164.21}
+{"type": "line", "case": "syn-0257-rare-word", "mode": "line", "i": 0, "pred": "鰭", "ms": 153.13}
+{"type": "line", "case": "syn-0258-rare-word", "mode": "line", "i": 0, "pred": "鴬", "ms": 154.48}
+{"type": "line", "case": "syn-0259-rare-word", "mode": "line", "i": 0, "pred": "衝", "ms": 151.43}
+{"type": "line", "case": "syn-0260-rare-word", "mode": "line", "i": 0, "pred": "鵠", "ms": 160.1}
+{"type": "line", "case": "syn-0261-rare-word", "mode": "line", "i": 0, "pred": "鵠", "ms": 158.22}
+{"type": "line", "case": "syn-0262-rare-word", "mode": "line", "i": 0, "pred": "鵜", "ms": 156.67}
+{"type": "line", "case": "syn-0263-rare-word", "mode": "line", "i": 0, "pred": "鵜", "ms": 155.19}
+{"type": "line", "case": "syn-0264-rare-word", "mode": "line", "i": 0, "pred": "鶏", "ms": 154.67}
+{"type": "line", "case": "syn-0265-rare-word", "mode": "line", "i": 0, "pred": "鶴", "ms": 156.4}
+{"type": "line", "case": "syn-0266-rare-word", "mode": "line", "i": 0, "pred": "白 鶯", "ms": 160.62}
+{"type": "line", "case": "syn-0267-rare-word", "mode": "line", "i": 0, "pred": "木 麒 麟", "ms": 162.15}
+{"type": "line", "case": "syn-0268-rare-word", "mode": "line", "i": 0, "pred": "麒 麟", "ms": 156.3}
+{"type": "line", "case": "syn-0269-rare-word", "mode": "line", "i": 0, "pred": "麒 麟 児", "ms": 167.16}
+{"type": "line", "case": "syn-0270-rare-word", "mode": "line", "i": 0, "pred": "雪", "ms": 168.33}
+{"type": "line", "case": "syn-0271-rare-word", "mode": "line", "i": 0, "pred": "劉", "ms": 159.29}
+{"type": "line", "case": "syn-0272-rare-word", "mode": "line", "i": 0, "pred": "截", "ms": 162.55}
+{"type": "line", "case": "syn-0273-rare-word", "mode": "line", "i": 0, "pred": "鉄", "ms": 165.02}
+{"type": "line", "case": "syn-0274-rare-word", "mode": "line", "i": 0, "pred": "胡 径", "ms": 165.38}
+{"type": "line", "case": "syn-0275-rare-word", "mode": "line", "i": 0, "pred": "騨 鼠", "ms": 161.47}
+{"type": "line", "case": "syn-0276-rare-word", "mode": "line", "i": 0, "pred": "類 醇", "ms": 160.9}
+{"type": "line", "case": "syn-0277-rare-word", "mode": "line", "i": 0, "pred": "言 行 魍 醇", "ms": 158.77}
+{"type": "line", "case": "syn-0278-rare-word", "mode": "line", "i": 0, "pred": "馬 糞 塚", "ms": 173.16}
+{"type": "line", "case": "syn-0279-rare-word", "mode": "line", "i": 0, "pred": "崎", "ms": 167.57}
+{"type": "line", "case": "syn-0280-rare-word", "mode": "line", "i": 0, "pred": "上 華", "ms": 165.82}
+{"type": "line", "case": "syn-0281-sentence", "mode": "line", "i": 0, "pred": "私 に は そ の 意 味 が い ま だ に 暖 昧 だ 。", "ms": 191.47}
+{"type": "line", "case": "syn-0282-sentence", "mode": "line", "i": 0, "pred": "ひ と り で 行 く の が 怖 い ん だ 。", "ms": 161.45}
+{"type": "line", "case": "syn-0283-sentence", "mode": "line", "i": 0, "pred": "計 画 は 雨 で ぜ ん ぜ ん だ め に な っ た 。", "ms": 187.94}
+{"type": "line", "case": "syn-0284-sentence", "mode": "line", "i": 0, "pred": "そ の 少 年 は 学 校 の 活 動 に つ い て い く こ と が で き な か っ た 。", "ms": 207.45}
+{"type": "line", "case": "syn-0285-sentence", "mode": "line", "i": 0, "pred": "何 が そ の 机 の 上 に あ り ま す か 。", "ms": 188.47}
+{"type": "line", "case": "syn-0286-sentence", "mode": "line", "i": 0, "pred": "私 は あ な た の 助 言 に 従 っ て 行 動 す る つ も り で す 。", "ms": 206.49}
+{"type": "line", "case": "syn-0287-sentence", "mode": "line", "i": 0, "pred": "地 球 は 球 の 形 を し て い る 。", "ms": 178.31}
+{"type": "line", "case": "syn-0288-sentence", "mode": "line", "i": 0, "pred": "食 事 の 前 に お 飲 物 は い か が で す か 。", "ms": 209.07}
+{"type": "line", "case": "syn-0289-sentence", "mode": "line", "i": 0, "pred": "外 相 は 、 戦 争 は 避 け ら れ な い と 言 っ た 。", "ms": 189.41}
+{"type": "line", "case": "syn-0290-sentence", "mode": "line", "i": 0, "pred": "花 、 元 気 な い わ ね 。 水 を や り た い ん だ け ど 、 水 差 し な い ?", "ms": 226.65}
+{"type": "line", "case": "syn-0291-sentence", "mode": "line", "i": 0, "pred": "彼 の 息 子 は 町 で 迷 っ た 。", "ms": 180.57}
+{"type": "line", "case": "syn-0292-sentence", "mode": "line", "i": 0, "pred": "夜 に な り 、 さ ら に 悪 い こ と に は 雨 が 降 り 始 め た 。", "ms": 177.49}
+{"type": "line", "case": "syn-0293-sentence", "mode": "line", "i": 0, "pred": "彼 が い つ 来 る か わ か ら な い が 、 来 れ ば 最 善 を 尽 く す だ ろ う 。", "ms": 224.83}
+{"type": "line", "case": "syn-0294-sentence", "mode": "line", "i": 0, "pred": "そ し て テ リ ー テ イ ィ ト に 私 の 最 初 の 手 紙 を 書 き 始 め た 。", "ms": 196.66}
+{"type": "line", "case": "syn-0295-sentence", "mode": "line", "i": 0, "pred": "彼 ら は 形 だ け の 挨 拶 を し た 。", "ms": 186.24}
+{"type": "line", "case": "syn-0296-sentence", "mode": "line", "i": 0, "pred": "彼 女 は 私 に 対 す る 態 度 が い つ も と 違 っ て い た 。", "ms": 190.23}
+{"type": "line", "case": "syn-0297-sentence", "mode": "line", "i": 0, "pred": "そ れ は い っ た い 何 な ん だ ろ う 。", "ms": 196.65}
+{"type": "line", "case": "syn-0298-sentence", "mode": "line", "i": 0, "pred": "こ れ は 何 と 美 し い 花 で し ょ う 。", "ms": 198.18}
+{"type": "line", "case": "syn-0299-sentence", "mode": "line", "i": 0, "pred": "数 枚 の 古 い 硬 貨 の 入 っ た 壷 を 見 つ け た 。", "ms": 180.1}
+{"type": "line", "case": "syn-0300-sentence", "mode": "line", "i": 0, "pred": "子 供 を 危 険 な 場 所 へ 行 か せ て は な り ま せ ん 。", "ms": 199.85}
+{"type": "line", "case": "syn-0301-sentence", "mode": "line", "i": 0, "pred": "冬 に あ の 山 に 登 る の は 狂 気 の 沙 汰 だ 。", "ms": 199.41}
+{"type": "line", "case": "syn-0302-sentence", "mode": "line", "i": 0, "pred": "そ の 事 故 は あ る 十 字 路 で 起 こ っ た 。", "ms": 201.99}
+{"type": "line", "case": "syn-0303-sentence", "mode": "line", "i": 0, "pred": "そ の 店 は 劇 場 の 真 ん 前 に あ り ま ず 。", "ms": 186.13}
+{"type": "line", "case": "syn-0304-sentence", "mode": "line", "i": 0, "pred": "彼 は そ の 問 題 に 答 え る 必 要 が あ る 。", "ms": 174.1}
+{"type": "line", "case": "syn-0305-sentence", "mode": "line", "i": 0, "pred": "私 は そ の 若 者 に 荷 物 を 運 ん で も ら っ た 。", "ms": 196.17}
+{"type": "line", "case": "syn-0306-sentence", "mode": "line", "i": 0, "pred": "ジ ョ ン 、 パ ー テ ィ ー を 楽 し ん で く だ さ い 。", "ms": 182.25}
+{"type": "line", "case": "syn-0307-sentence", "mode": "line", "i": 0, "pred": "列 車 が 橋 の 上 を 走 っ て い る の を 見 て ご ら ん 。", "ms": 176.41}
+{"type": "line", "case": "syn-0308-sentence", "mode": "line", "i": 0, "pred": "新 し い 客 は ホ テ ル の 宿 帳 に 登 録 せ ね ば な ら な い 。", "ms": 177.25}
+{"type": "line", "case": "syn-0309-sentence", "mode": "line", "i": 0, "pred": "わ し の メ ガ ネ は ど こ に い っ た ん だ ?", "ms": 172.36}
+{"type": "line", "case": "syn-0310-sentence", "mode": "line", "i": 0, "pred": "彼 は 全 力 で そ の 箱 を 持 ち 上 げ よ う と し た 。", "ms": 177.22}
+{"type": "line", "case": "syn-0311-sentence", "mode": "line", "i": 0, "pred": "他 人 の 迷 惑 に な ら な い よ う に 静 か に 仕 事 を し な さ い 。", "ms": 191.7}
+{"type": "line", "case": "syn-0312-sentence", "mode": "line", "i": 0, "pred": "ご 一 緒 に お 茶 を 飲 み ま せ ん か 。", "ms": 174.23}
+{"type": "line", "case": "syn-0313-sentence", "mode": "line", "i": 0, "pred": "多 く の 入 党 者 が あ っ た 。", "ms": 186.32}
+{"type": "line", "case": "syn-0314-sentence", "mode": "line", "i": 0, "pred": "聴 衆 は 主 に 学 生 か ら な っ て い た 。", "ms": 180.82}
+{"type": "line", "case": "syn-0315-sentence", "mode": "line", "i": 0, "pred": "私 は あ さ は か に も 彼 が 私 を 助 け て く れ る ん だ な あ と 思 っ た 。", "ms": 192.86}
+{"type": "line", "case": "syn-0316-sentence", "mode": "line", "i": 0, "pred": "そ の 音 で 目 覚 め た 。", "ms": 188.58}
+{"type": "line", "case": "syn-0317-sentence", "mode": "line", "i": 0, "pred": "こ の 丸 薬 は 心 臓 に 効 く 。", "ms": 186.62}
+{"type": "line", "case": "syn-0318-sentence", "mode": "line", "i": 0, "pred": "父 親 は 私 の 友 人 に つ い て ま で 口 に 出 し た 。", "ms": 202.13}
+{"type": "line", "case": "syn-0319-sentence", "mode": "line", "i": 0, "pred": "イ ギ リ ス 人 は ア メ リ カ に 植 民 地 を 樹 立 し た 。", "ms": 209.52}
+{"type": "line", "case": "syn-0320-sentence", "mode": "line", "i": 0, "pred": "彼 は そ の 家 を 買 う か ど う か 決 め る 前 に よ く 調 べ た 。", "ms": 217.6}
+{"type": "line", "case": "syn-0321-sentence", "mode": "line", "i": 0, "pred": "で も 名 前 く ら い は 知 っ て い る 。", "ms": 196.39}
+{"type": "line", "case": "syn-0322-sentence", "mode": "line", "i": 0, "pred": "家 か ら 会 社 ま で ど れ く ら い 時 間 が か か り ま す か 。", "ms": 197.32}
+{"type": "line", "case": "syn-0323-sentence", "mode": "line", "i": 0, "pred": "小 さ な 村 で 彼 の 幸 せ が 続 い た 。", "ms": 199.27}
+{"type": "line", "case": "syn-0324-sentence", "mode": "line", "i": 0, "pred": "彼 は ド ア の 取 っ 手 を 左 手 で 回 し た 。", "ms": 181.32}
+{"type": "line", "case": "syn-0325-sentence", "mode": "line", "i": 0, "pred": "こ の 辺 は よ く ご ぞ ん じ で す か 。", "ms": 183.89}
+{"type": "line", "case": "syn-0326-sentence", "mode": "line", "i": 0, "pred": "僕 は 彼 の よ う な 奴 を 尊 敬 し た く な い 。", "ms": 208.75}
+{"type": "line", "case": "syn-0327-sentence", "mode": "line", "i": 0, "pred": "こ こ へ は ど う や っ て 来 た の で す か 。", "ms": 206.8}
+{"type": "line", "case": "syn-0328-sentence", "mode": "line", "i": 0, "pred": "株 は 新 高 値 を 付 け た 。", "ms": 175.01}
+{"type": "line", "case": "syn-0329-sentence", "mode": "line", "i": 0, "pred": "こ の 山 道 を 登 る と 美 し い 湖 に 出 る 。", "ms": 210.7}
+{"type": "line", "case": "syn-0330-sentence", "mode": "line", "i": 0, "pred": "無 事 だ っ た 乗 客 は ほ と ん ど い な か っ た 。", "ms": 203.06}
+{"type": "line", "case": "syn-0331-sentence", "mode": "line", "i": 0, "pred": "彼 は 、 粘 土 で 優 雅 な 壷 を 形 作 っ た 。", "ms": 195.2}
+{"type": "line", "case": "syn-0332-sentence", "mode": "line", "i": 0, "pred": "彼 女 の 事 業 は 会 社 の 組 織 に な っ た 。", "ms": 206.31}
+{"type": "line", "case": "syn-0333-sentence", "mode": "line", "i": 0, "pred": "で も あ い に く の 雨 で 試 合 は 中 止 に な っ た 。", "ms": 224.21}
+{"type": "line", "case": "syn-0334-sentence", "mode": "line", "i": 0, "pred": "彼 女 の 涙 が 、 何 が あ っ た の か を 物 語 っ て い ま し た 。", "ms": 205.46}
+{"type": "line", "case": "syn-0335-sentence", "mode": "line", "i": 0, "pred": "ど こ で あ れ 道 路 を 横 切 る 時 に 右 左 を 見 る と い う の は い い こ と だ 。", "ms": 208.53}
+{"type": "line", "case": "syn-0336-sentence", "mode": "line", "i": 0, "pred": "こ こ は 快 適 な 部 屋 だ 。", "ms": 187.13}
+{"type": "line", "case": "syn-0337-sentence", "mode": "line", "i": 0, "pred": "彼 女 は そ ん な に 急 い で 行 く 必 要 は な か っ た の に 。", "ms": 198.61}
+{"type": "line", "case": "syn-0338-sentence", "mode": "line", "i": 0, "pred": "来 年 の 今 ご ろ ま で に は 日 本 の 有 名 な 場 所 を ほ と ん ど 訪 れ た こ と に な る だ ろ う 。", "ms": 240.87}
+{"type": "line", "case": "syn-0339-sentence", "mode": "line", "i": 0, "pred": "東 京 に お 住 ま い で す か 。", "ms": 200.48}
+{"type": "line", "case": "syn-0340-sentence", "mode": "line", "i": 0, "pred": "彼 は い つ も 我 を 通 そ う と す る 。", "ms": 203.17}
+{"type": "line", "case": "syn-0341-sentence", "mode": "line", "i": 0, "pred": "君 の 家 は 私 の 家 の ③ 倍 大 き い 。", "ms": 179.74}
+{"type": "line", "case": "syn-0342-sentence", "mode": "line", "i": 0, "pred": "で き る だ け 早 く あ る な た の 計 画 を 実 行 に 移 し な さ い 。", "ms": 206.47}
+{"type": "line", "case": "syn-0343-sentence", "mode": "line", "i": 0, "pred": "彼 女 は ク ラ ス の 名 誉 だ 。", "ms": 197.54}
+{"type": "line", "case": "syn-0344-sentence", "mode": "line", "i": 0, "pred": "私 が そ れ を 見 つ け た の は 全 く の 偶 然 で あ っ た 。", "ms": 208.19}
+{"type": "line", "case": "syn-0345-sentence", "mode": "line", "i": 0, "pred": "ー つ お 願 い を 聞 い て く れ ま せ ん か 。", "ms": 179.52}
+{"type": "line", "case": "syn-0346-sentence", "mode": "line", "i": 0, "pred": "彼 女 の 財 産 は 少 な い 。", "ms": 170.05}
+{"type": "line", "case": "syn-0347-sentence", "mode": "line", "i": 0, "pred": "私 達 は 先 日 英 語 の 先 生 を た ず ね た 。", "ms": 206.62}
+{"type": "line", "case": "syn-0348-sentence", "mode": "line", "i": 0, "pred": "私 は 君 が 来 る の を 当 然 だ と 思 っ て い た 。", "ms": 191.05}
+{"type": "line", "case": "syn-0349-sentence", "mode": "line", "i": 0, "pred": "彼 女 も ま た あ の 酪 書 を 買 っ た 。", "ms": 196.83}
+{"type": "line", "case": "syn-0350-sentence", "mode": "line", "i": 0, "pred": "そ の シ ョ ー は 今 夜 の 番 組 の 大 き な 呼 び 物 に な る 。", "ms": 208.55}
+{"type": "line", "case": "syn-0351-word", "mode": "line", "i": 0, "pred": "復 旧", "ms": 171.42}
+{"type": "line", "case": "syn-0352-word", "mode": "line", "i": 0, "pred": "不 毛", "ms": 171.6}
+{"type": "line", "case": "syn-0353-word", "mode": "line", "i": 0, "pred": "X 線", "ms": 172.87}
+{"type": "line", "case": "syn-0354-word", "mode": "line", "i": 0, "pred": "責 務", "ms": 168.85}
+{"type": "line", "case": "syn-0355-word", "mode": "line", "i": 0, "pred": "不 祥 事", "ms": 163.64}
+{"type": "line", "case": "syn-0356-word", "mode": "line", "i": 0, "pred": "日 曜", "ms": 165.89}
+{"type": "line", "case": "syn-0357-word", "mode": "line", "i": 0, "pred": "愚 か", "ms": 167.59}
+{"type": "line", "case": "syn-0358-word", "mode": "line", "i": 0, "pred": "所 有", "ms": 158.79}
+{"type": "line", "case": "syn-0359-word", "mode": "line", "i": 0, "pred": "厨 房", "ms": 161.32}
+{"type": "line", "case": "syn-0360-word", "mode": "line", "i": 0, "pred": "計 測", "ms": 157.71}
+{"type": "line", "case": "syn-0361-word", "mode": "line", "i": 0, "pred": "分 割 払 い", "ms": 168.45}
+{"type": "line", "case": "syn-0362-word", "mode": "line", "i": 0, "pred": "祝 儀", "ms": 169.36}
+{"type": "line", "case": "syn-0363-word", "mode": "line", "i": 0, "pred": "下 旬", "ms": 162.76}
+{"type": "line", "case": "syn-0364-word", "mode": "line", "i": 0, "pred": "解 決", "ms": 168.99}
+{"type": "line", "case": "syn-0365-word", "mode": "line", "i": 0, "pred": "架 設", "ms": 166.1}
+{"type": "line", "case": "syn-0366-word", "mode": "line", "i": 0, "pred": "而 会", "ms": 172.91}
+{"type": "line", "case": "syn-0367-word", "mode": "line", "i": 0, "pred": "属 す る", "ms": 170.17}
+{"type": "line", "case": "syn-0368-word", "mode": "line", "i": 0, "pred": "細 る", "ms": 169.55}
+{"type": "line", "case": "syn-0369-word", "mode": "line", "i": 0, "pred": "学 友", "ms": 170.86}
+{"type": "line", "case": "syn-0370-word", "mode": "line", "i": 0, "pred": "頻 発", "ms": 157.91}
+{"type": "line", "case": "syn-0371-word", "mode": "line", "i": 0, "pred": "駆 け る", "ms": 156.17}
+{"type": "line", "case": "syn-0372-word", "mode": "line", "i": 0, "pred": "正 規", "ms": 170.21}
+{"type": "line", "case": "syn-0373-word", "mode": "line", "i": 0, "pred": "小 舟", "ms": 170.48}
+{"type": "line", "case": "syn-0374-word", "mode": "line", "i": 0, "pred": "無 害", "ms": 170.17}
+{"type": "line", "case": "syn-0375-word", "mode": "line", "i": 0, "pred": "書 類", "ms": 160.2}
+{"type": "line", "case": "syn-0376-word", "mode": "line", "i": 0, "pred": "花 園", "ms": 159.23}
+{"type": "line", "case": "syn-0377-word", "mode": "line", "i": 0, "pred": "比 む", "ms": 176.29}
+{"type": "line", "case": "syn-0378-word", "mode": "line", "i": 0, "pred": "最 盛 期", "ms": 176.41}
+{"type": "line", "case": "syn-0379-word", "mode": "line", "i": 0, "pred": "書 家", "ms": 177.74}
+{"type": "line", "case": "syn-0380-word", "mode": "line", "i": 0, "pred": "日 時", "ms": 168.61}
+{"type": "line", "case": "syn-0381-word", "mode": "line", "i": 0, "pred": "断 定", "ms": 174.28}
+{"type": "line", "case": "syn-0382-word", "mode": "line", "i": 0, "pred": "下 等", "ms": 177.51}
+{"type": "line", "case": "syn-0383-word", "mode": "line", "i": 0, "pred": "濃 度", "ms": 173.79}
+{"type": "line", "case": "syn-0384-word", "mode": "line", "i": 0, "pred": "震 動", "ms": 178.65}
+{"type": "line", "case": "syn-0385-word", "mode": "line", "i": 0, "pred": "毒 薬", "ms": 166.93}
+{"type": "line", "case": "syn-0386-word", "mode": "line", "i": 0, "pred": "診 療 所", "ms": 178.55}
+{"type": "line", "case": "syn-0387-word", "mode": "line", "i": 0, "pred": "中 核", "ms": 176.9}
+{"type": "line", "case": "syn-0388-word", "mode": "line", "i": 0, "pred": "刈 り 入 れ", "ms": 174.77}
+{"type": "line", "case": "syn-0389-word", "mode": "line", "i": 0, "pred": "成 約", "ms": 166.48}
+{"type": "line", "case": "syn-0390-word", "mode": "line", "i": 0, "pred": "下 手 く そ", "ms": 168.33}
+{"type": "line", "case": "syn-0391-screen", "mode": "line", "i": 0, "pred": "週 末 に 泳 ぎ に い き ま せ ん か 。 彼", "ms": 213.67}
+{"type": "line", "case": "syn-0391-screen", "mode": "line", "i": 1, "pred": "ら は 子 供 の 育 て か た と 躾 け か た", "ms": 208.57}
+{"type": "line", "case": "syn-0391-screen", "mode": "line", "i": 2, "pred": "で は お 互 い に 意 見 が 合 わ な か っ", "ms": 197.06}
+{"type": "line", "case": "syn-0391-screen", "mode": "line", "i": 3, "pred": "た 。 す ぐ に こ っ ち へ 誰 か よ こ し", "ms": 197.2}
+{"type": "line", "case": "syn-0391-screen", "mode": "line", "i": 4, "pred": "て く れ 。", "ms": 176.32}
+{"type": "line", "case": "syn-0391-screen", "mode": "full", "i": 0, "pred": "週末に泳ぎにいきませんか。征", "ms": 63.568}
+{"type": "line", "case": "syn-0391-screen", "mode": "full", "i": 1, "pred": "らは子供の育てかたと躾けかた", "ms": 63.568}
+{"type": "line", "case": "syn-0391-screen", "mode": "full", "i": 2, "pred": "ではお互いに意見が合わなかっ", "ms": 63.568}
+{"type": "line", "case": "syn-0391-screen", "mode": "full", "i": 3, "pred": "た。すぐにこっちへ誰かよこし", "ms": 63.568}
+{"type": "line", "case": "syn-0391-screen", "mode": "full", "i": 4, "pred": "てくれ。", "ms": 63.568}
+{"type": "full_case", "case": "syn-0391-screen", "pred_lines": 5, "ms": 317.84}
+{"type": "line", "case": "syn-0392-screen", "mode": "line", "i": 0, "pred": "こ ん な 所 を 歩 き 回 ら な い ほ う が い い 。 こ の ス ー", "ms": 206.61}
+{"type": "line", "case": "syn-0392-screen", "mode": "line", "i": 1, "pred": "プ は ポ テ ポ テ し て ま す ね 。", "ms": 188.63}
+{"type": "line", "case": "syn-0392-screen", "mode": "full", "i": 0, "pred": "こんな所を歩き回らないほうがいい。このスー", "ms": 117.47}
+{"type": "line", "case": "syn-0392-screen", "mode": "full", "i": 1, "pred": "プはポテポテしてますね。", "ms": 117.47}
+{"type": "full_case", "case": "syn-0392-screen", "pred_lines": 2, "ms": 234.94}
+{"type": "line", "case": "syn-0393-screen", "mode": "line", "i": 0, "pred": "偶 か が 詣添 居 言 < ら a 一 に し e", "ms": 216.13}
+{"type": "line", "case": "syn-0393-screen", "mode": "line", "i": 1, "pred": "し ゃ べ ら ず に 聞 き な さ い 。", "ms": 188.79}
+{"type": "line", "case": "syn-0393-screen", "mode": "full", "i": 0, "pred": "健がか目沼居言<貝に⑤しe", "ms": 118.42}
+{"type": "line", "case": "syn-0393-screen", "mode": "full", "i": 1, "pred": "しゃべらずに聞きなさい。", "ms": 118.42}
+{"type": "full_case", "case": "syn-0393-screen", "pred_lines": 2, "ms": 236.84}
+{"type": "line", "case": "syn-0394-screen", "mode": "line", "i": 0, "pred": "凧 揚 げ を し よ う 。 そ の 新 作 映 画 の 前 評 判 は 非 常 に 好 ま し い も", "ms": 230.47}
+{"type": "line", "case": "syn-0394-screen", "mode": "line", "i": 1, "pred": "の で あ る 。 彼 女 は い わ ゆ る 野 球 後 家 だ 。", "ms": 190.23}
+{"type": "line", "case": "syn-0394-screen", "mode": "full", "i": 0, "pred": "凧揚げをしよう。その新作映画の前評判は非常に好ましいも", "ms": 128.19}
+{"type": "line", "case": "syn-0394-screen", "mode": "full", "i": 1, "pred": "のである。彼女はいわゆる野球後家だ。", "ms": 128.19}
+{"type": "full_case", "case": "syn-0394-screen", "pred_lines": 2, "ms": 256.38}
+{"type": "line", "case": "syn-0395-screen", "mode": "line", "i": 0, "pred": "そ の こ と は お 聞 き に な っ た か も し れ な い 。 そ の 儀 式 は", "ms": 213.66}
+{"type": "line", "case": "syn-0395-screen", "mode": "line", "i": 1, "pred": "明 日 催 さ れ る 。", "ms": 176.19}
+{"type": "line", "case": "syn-0395-screen", "mode": "full", "i": 0, "pred": "そのことはお聞きになったかもしれない。その儀式は", "ms": 121.26}
+{"type": "line", "case": "syn-0395-screen", "mode": "full", "i": 1, "pred": "明日催される。", "ms": 121.26}
+{"type": "full_case", "case": "syn-0395-screen", "pred_lines": 2, "ms": 242.52}
+{"type": "line", "case": "syn-0396-screen", "mode": "line", "i": 0, "pred": "予 約 席 は あ り ま す か 。 子 供 た ち は", "ms": 180.05}
+{"type": "line", "case": "syn-0396-screen", "mode": "line", "i": 1, "pred": "じ っ と は し て い ら れ な い 。", "ms": 177.57}
+{"type": "line", "case": "syn-0396-screen", "mode": "full", "i": 0, "pred": "予約席はありますか。子供たちは", "ms": 104.625}
+{"type": "line", "case": "syn-0396-screen", "mode": "full", "i": 1, "pred": "じっとはしていられない。", "ms": 104.625}
+{"type": "full_case", "case": "syn-0396-screen", "pred_lines": 3, "ms": 209.25}
+{"type": "line", "case": "syn-0397-screen", "mode": "line", "i": 0, "pred": "こ こ だ け の 話 で す が 、 彼 は 収 賄 で 首 に な っ", "ms": 209.24}
+{"type": "line", "case": "syn-0397-screen", "mode": "line", "i": 1, "pred": "た の で す 。 彼 を 非 難 す る こ と は で き な い 。", "ms": 216.23}
+{"type": "line", "case": "syn-0397-screen", "mode": "line", "i": 2, "pred": "雛 て 幽 霊 は 濃 い 霧 の 中 に 消 え た 。", "ms": 190.95}
+{"type": "line", "case": "syn-0397-screen", "mode": "full", "i": 0, "pred": "ここだけの話ですが、彼は収賄で首になっ", "ms": 98.69333333333333}
+{"type": "line", "case": "syn-0397-screen", "mode": "full", "i": 1, "pred": "たのです。彼を非難することはできない。", "ms": 98.69333333333333}
+{"type": "line", "case": "syn-0397-screen", "mode": "full", "i": 2, "pred": "雛て幽霊は濃い霧の中に消えた。", "ms": 98.69333333333333}
+{"type": "full_case", "case": "syn-0397-screen", "pred_lines": 3, "ms": 296.08}
+{"type": "line", "case": "syn-0398-screen", "mode": "line", "i": 0, "pred": "た と え 君 が 大 い に 努 力 し て も 、 そ れ を な し と び げ", "ms": 204.53}
+{"type": "line", "case": "syn-0398-screen", "mode": "line", "i": 1, "pred": "る こ と は で き な い で し ょ う 。 彼 は 手 で 目 か ら 日", "ms": 210.92}
+{"type": "line", "case": "syn-0398-screen", "mode": "line", "i": 2, "pred": "差 し を さ え ぎ っ た 。", "ms": 178.59}
+{"type": "line", "case": "syn-0398-screen", "mode": "full", "i": 0, "pred": "たとえ君が大いに努力しても、それをなしとげ", "ms": 105.44666666666666}
+{"type": "line", "case": "syn-0398-screen", "mode": "full", "i": 1, "pred": "ることはできないでしょう。彼は手で目から日", "ms": 105.44666666666666}
+{"type": "line", "case": "syn-0398-screen", "mode": "full", "i": 2, "pred": "差しをさえぎった。", "ms": 105.44666666666666}
+{"type": "full_case", "case": "syn-0398-screen", "pred_lines": 4, "ms": 316.34}
+{"type": "line", "case": "syn-0399-screen", "mode": "line", "i": 0, "pred": "後 ろ に い る 人 の た め に も っ と 大 き な 声 で 話 し て 下 さ い 。", "ms": 218.75}
+{"type": "line", "case": "syn-0399-screen", "mode": "line", "i": 1, "pred": "母 は い つ 帰 宅 す る の で し ょ う か 。", "ms": 201.13}
+{"type": "line", "case": "syn-0399-screen", "mode": "full", "i": 0, "pred": "後ろにいる人のためにもっと大きな声で話して下さい。", "ms": 126.22}
+{"type": "line", "case": "syn-0399-screen", "mode": "full", "i": 1, "pred": "母はいつ帰宅するのでしょうか。", "ms": 126.22}
+{"type": "full_case", "case": "syn-0399-screen", "pred_lines": 2, "ms": 252.44}
+{"type": "line", "case": "syn-0400-screen", "mode": "line", "i": 0, "pred": "我 々 は 敵 の 不 意 を つ い た 。 彼 は そ", "ms": 181.62}
+{"type": "line", "case": "syn-0400-screen", "mode": "line", "i": 1, "pred": "の 出 来 事 を 重 大 視 し た 。 今 日 の 朝", "ms": 182.37}
+{"type": "line", "case": "syn-0400-screen", "mode": "line", "i": 2, "pred": "飯 は 鯵 の ひ ら き と 味 噌 汁 だ っ た 。", "ms": 195.99}
+{"type": "line", "case": "syn-0400-screen", "mode": "full", "i": 0, "pred": "我々は敵の不意をついた。彼はそ", "ms": 79.15333333333334}
+{"type": "line", "case": "syn-0400-screen", "mode": "full", "i": 1, "pred": "の出来事を重大視した。今日の朝", "ms": 79.15333333333334}
+{"type": "line", "case": "syn-0400-screen", "mode": "full", "i": 2, "pred": "飯は鯵のひらきと味噌汁だった。", "ms": 79.15333333333334}
+{"type": "full_case", "case": "syn-0400-screen", "pred_lines": 3, "ms": 237.46}
+{"type": "line", "case": "syn-0401-screen", "mode": "line", "i": 0, "pred": "ひ よ っ と し て 彼 女 と 会 っ た の ? あ い つ 酔 う と 人", "ms": 187.43}
+{"type": "line", "case": "syn-0401-screen", "mode": "line", "i": 1, "pred": "が 変 わ る か ら 一 緒 に 飲 み た く な い ん だ よ 。", "ms": 194.61}
+{"type": "line", "case": "syn-0401-screen", "mode": "full", "i": 0, "pred": "ひょっとして彼女と会ったの?あいつ酔うと人", "ms": 104.76}
+{"type": "line", "case": "syn-0401-screen", "mode": "full", "i": 1, "pred": "が変わるから一緒に飲みたくないんだよ。", "ms": 104.76}
+{"type": "full_case", "case": "syn-0401-screen", "pred_lines": 3, "ms": 209.52}
+{"type": "line", "case": "syn-0402-screen", "mode": "line", "i": 0, "pred": "ボ ー ル は 地 面 の 上 を 私 に 向 か っ て こ ろ が っ た 。 な ん と 残 念 な こ と だ ろ", "ms": 225.82}
+{"type": "line", "case": "syn-0402-screen", "mode": "line", "i": 1, "pred": "う 。", "ms": 160.72}
+{"type": "line", "case": "syn-0402-screen", "mode": "full", "i": 0, "pred": "ボールは地面の上を私に向かってころがった。なんと残念なことだろ", "ms": 107.605}
+{"type": "line", "case": "syn-0402-screen", "mode": "full", "i": 1, "pred": "う。", "ms": 107.605}
+{"type": "full_case", "case": "syn-0402-screen", "pred_lines": 3, "ms": 215.21}
+{"type": "line", "case": "syn-0403-screen", "mode": "line", "i": 0, "pred": "王 を 得 た 麒 麟 も ま た 寿 命 を 持 た な い 生 き", "ms": 201.46}
+{"type": "line", "case": "syn-0403-screen", "mode": "line", "i": 1, "pred": "物 だ が 、 こ の 病 ば か り は 治 癒 の 方 法 が な", "ms": 203.42}
+{"type": "line", "case": "syn-0403-screen", "mode": "line", "i": 2, "pred": "い 。 雨 が ふ る と い け な い か ら 窓 を 閉 め た 。", "ms": 202.74}
+{"type": "line", "case": "syn-0403-screen", "mode": "line", "i": 3, "pred": "仕 方 な か っ た ん だ 。", "ms": 182.52}
+{"type": "line", "case": "syn-0403-screen", "mode": "full", "i": 0, "pred": "王を得た麒麟もまた寿命を持たない生き", "ms": 85.275}
+{"type": "line", "case": "syn-0403-screen", "mode": "full", "i": 1, "pred": "物だが、この病ばかりは治癒の方法がな", "ms": 85.275}
+{"type": "line", "case": "syn-0403-screen", "mode": "full", "i": 2, "pred": "い。雨がふるといけないから窓を閉めた。", "ms": 85.275}
+{"type": "line", "case": "syn-0403-screen", "mode": "full", "i": 3, "pred": "仕方なかったんだ。", "ms": 85.275}
+{"type": "full_case", "case": "syn-0403-screen", "pred_lines": 4, "ms": 341.1}
+{"type": "line", "case": "syn-0404-screen", "mode": "line", "i": 0, "pred": "私 は 彼 に 電 話 を し た が 、 話 中 だ っ た 。 彼", "ms": 183.81}
+{"type": "line", "case": "syn-0404-screen", "mode": "line", "i": 1, "pred": "女 は 遅 刻 の 言 い 訳 を し た 。", "ms": 181.82}
+{"type": "line", "case": "syn-0404-screen", "mode": "full", "i": 0, "pred": "私は彼に電話をしたが、話中だった。彼", "ms": 112.535}
+{"type": "line", "case": "syn-0404-screen", "mode": "full", "i": 1, "pred": "女は遅刻の言い訳をした。", "ms": 112.535}
+{"type": "full_case", "case": "syn-0404-screen", "pred_lines": 3, "ms": 225.07}
+{"type": "line", "case": "syn-0405-screen", "mode": "line", "i": 0, "pred": "人 類 が 飢 餓 か ら 解 放 さ れ る の は 、 ま だ 先 の こ と だ 。 そ", "ms": 226.63}
+{"type": "line", "case": "syn-0405-screen", "mode": "line", "i": 1, "pred": "の 事 実 は 古 い 文 献 の い く つ か に 見 出 さ れ る 。", "ms": 199.37}
+{"type": "line", "case": "syn-0405-screen", "mode": "full", "i": 0, "pred": "人類が飢餓から解放されるのは、まだ先のことだ。そ", "ms": 128.815}
+{"type": "line", "case": "syn-0405-screen", "mode": "full", "i": 1, "pred": "の事実は古い文献のいくつかに見出される。", "ms": 128.815}
+{"type": "full_case", "case": "syn-0405-screen", "pred_lines": 2, "ms": 257.63}
+{"type": "line", "case": "syn-0406-screen", "mode": "line", "i": 0, "pred": "こ の 葦 薇 は 美 し い 。 日 本 は 景 色 の 美 し さ で 有", "ms": 187.97}
+{"type": "line", "case": "syn-0406-screen", "mode": "line", "i": 1, "pred": "名 だ 。 概 し て 、 ス ー ジ ー は よ く で き る 学 生 で", "ms": 189.46}
+{"type": "line", "case": "syn-0406-screen", "mode": "line", "i": 2, "pred": "す 。", "ms": 157.35}
+{"type": "line", "case": "syn-0406-screen", "mode": "full", "i": 0, "pred": "この蕃薇は美しい。日本は景色の美しさで有", "ms": 76.67}
+{"type": "line", "case": "syn-0406-screen", "mode": "full", "i": 1, "pred": "名だ。概して、スージーはよくできる学生で", "ms": 76.67}
+{"type": "line", "case": "syn-0406-screen", "mode": "full", "i": 2, "pred": "す。", "ms": 76.67}
+{"type": "full_case", "case": "syn-0406-screen", "pred_lines": 3, "ms": 230.01}
+{"type": "line", "case": "syn-0407-screen", "mode": "line", "i": 0, "pred": "今 は 忙 し い で す か 。 夜 が 更 け る に つ れ て 寒 く な っ た 。", "ms": 191.83}
+{"type": "line", "case": "syn-0408-screen", "mode": "line", "i": 0, "pred": "こ の ブ ラ ウ ス は 好 き で す か 。 彼 は 他 人 を 楽 し く さ せ る", "ms": 226.12}
+{"type": "line", "case": "syn-0408-screen", "mode": "line", "i": 1, "pred": "才 能 を 持 っ て い る 。", "ms": 181.58}
+{"type": "line", "case": "syn-0408-screen", "mode": "full", "i": 0, "pred": "このブラウスは好きですか。彼は他人を楽しくさせる", "ms": 130.78}
+{"type": "line", "case": "syn-0408-screen", "mode": "full", "i": 1, "pred": "才能を持っている。", "ms": 130.78}
+{"type": "full_case", "case": "syn-0408-screen", "pred_lines": 2, "ms": 261.56}
+{"type": "line", "case": "syn-0409-screen", "mode": "line", "i": 0, "pred": "彼 女 は 犬 を 見 る と 顔 を 響 め た 。 あ", "ms": 190.79}
+{"type": "line", "case": "syn-0409-screen", "mode": "line", "i": 1, "pred": "ん な い い 男 そ う そ う い な い ぞ ! !", "ms": 181.88}
+{"type": "line", "case": "syn-0409-screen", "mode": "line", "i": 2, "pred": "道 路 は 雨 で ぬ れ て い た 。", "ms": 187.57}
+{"type": "line", "case": "syn-0409-screen", "mode": "full", "i": 0, "pred": "彼女は犬を見ると顔を響めた。あ", "ms": 80.70666666666666}
+{"type": "line", "case": "syn-0409-screen", "mode": "full", "i": 1, "pred": "んないい男そうそういないぞ!!", "ms": 80.70666666666666}
+{"type": "line", "case": "syn-0409-screen", "mode": "full", "i": 2, "pred": "道路は雨でぬれていた。", "ms": 80.70666666666666}
+{"type": "full_case", "case": "syn-0409-screen", "pred_lines": 3, "ms": 242.12}
+{"type": "line", "case": "syn-0410-screen", "mode": "line", "i": 0, "pred": "私 は こ の 大 学 に 入 っ て 初 め て 彼 女 と 知 り 合 い に な っ た 。 ニ ュ ー", "ms": 209.01}
+{"type": "line", "case": "syn-0410-screen", "mode": "line", "i": 1, "pred": "ヨ ー ク は 世 界 の 大 都 市 の ー つ だ 。", "ms": 189.68}
+{"type": "line", "case": "syn-0410-screen", "mode": "full", "i": 0, "pred": "私はこの大学に入って初めて彼女と知り合いになった。ニュー", "ms": 117.21}
+{"type": "line", "case": "syn-0410-screen", "mode": "full", "i": 1, "pred": "ヨークは世界の大都市のーつだ。", "ms": 117.21}
+{"type": "full_case", "case": "syn-0410-screen", "pred_lines": 2, "ms": 234.42}
+{"type": "line", "case": "syn-0411-screen", "mode": "line", "i": 0, "pred": "私 た ち は そ の 報 道 は 嘘 だ と 思 っ た 。 放 課 後 に は ク ラ", "ms": 188.2}
+{"type": "line", "case": "syn-0411-screen", "mode": "line", "i": 1, "pred": "ブ 活 動 が あ り ま す 。", "ms": 179.44}
+{"type": "line", "case": "syn-0411-screen", "mode": "full", "i": 0, "pred": "私たちはその報道は嘘だと思った。放課後にはクラ", "ms": 95.32}
+{"type": "line", "case": "syn-0411-screen", "mode": "full", "i": 1, "pred": "ブ活動があります。", "ms": 95.32}
+{"type": "full_case", "case": "syn-0411-screen", "pred_lines": 2, "ms": 190.64}
+{"type": "line", "case": "syn-0412-screen", "mode": "line", "i": 0, "pred": "彼 女 は 憂 鬱 だ っ た 。 日 本 の 主 要 作 物 は 米", "ms": 195.96}
+{"type": "line", "case": "syn-0412-screen", "mode": "line", "i": 1, "pred": "で あ る 。 彼 女 は 演 説 の 中 で 第 ② 次 世 界 大", "ms": 184.46}
+{"type": "line", "case": "syn-0412-screen", "mode": "line", "i": 2, "pred": "戦 に 言 及 し た 。", "ms": 186.41}
+{"type": "line", "case": "syn-0412-screen", "mode": "full", "i": 0, "pred": "彼女は憂鬱だった。日本の主要作物は米", "ms": 80.63333333333334}
+{"type": "line", "case": "syn-0412-screen", "mode": "full", "i": 1, "pred": "である。彼女は演説の中で第②次世界大", "ms": 80.63333333333334}
+{"type": "line", "case": "syn-0412-screen", "mode": "full", "i": 2, "pred": "戦に言及した。", "ms": 80.63333333333334}
+{"type": "full_case", "case": "syn-0412-screen", "pred_lines": 4, "ms": 241.9}
+{"type": "line", "case": "syn-0413-screen", "mode": "line", "i": 0, "pred": "要 点 を 絞 っ で 、 決 定 を 下 し ま し ょ う 。", "ms": 219.35}
+{"type": "line", "case": "syn-0413-screen", "mode": "line", "i": 1, "pred": "我 々 は い つ か 世 界 を よ り 良 い 場 所", "ms": 195.25}
+{"type": "line", "case": "syn-0413-screen", "mode": "line", "i": 2, "pred": "局 ⑤ ②⑧②⑤。", "ms": 170.96}
+{"type": "line", "case": "syn-0413-screen", "mode": "full", "i": 0, "pred": "要点を絞って、決定を下しましょう。", "ms": 86.25333333333333}
+{"type": "line", "case": "syn-0413-screen", "mode": "full", "i": 1, "pred": "我々はいつか世界をより良い場所", "ms": 86.25333333333333}
+{"type": "line", "case": "syn-0413-screen", "mode": "full", "i": 2, "pred": "⑨①00", "ms": 86.25333333333333}
+{"type": "full_case", "case": "syn-0413-screen", "pred_lines": 4, "ms": 258.76}
+{"type": "line", "case": "syn-0414-screen", "mode": "line", "i": 0, "pred": "来 週 ヨ ー ロ ッ パ へ 行 く つ も り な ん で す 。 水 素 と 酸 素 が 結 合 し", "ms": 205.17}
+{"type": "line", "case": "syn-0414-screen", "mode": "line", "i": 1, "pred": "て 水 に な る の で す 。", "ms": 207.34}
+{"type": "line", "case": "syn-0414-screen", "mode": "full", "i": 0, "pred": "来週ヨーロッパへ行くつもりなんです。水素と酸素が結合し", "ms": 113.68}
+{"type": "line", "case": "syn-0414-screen", "mode": "full", "i": 1, "pred": "て水になるのです。", "ms": 113.68}
+{"type": "full_case", "case": "syn-0414-screen", "pred_lines": 2, "ms": 227.36}

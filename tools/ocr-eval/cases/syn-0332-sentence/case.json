@@ -1,0 +1,39 @@
+{
+ "id": "syn-0332-sentence",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "sans",
+  "sentence",
+  "dim",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-regular size=56 fg=#7c7c7c bg=#1e1e1e scale=1.07",
+ "lines": [
+  {
+   "text": "彼女の事業は会社の組織になった。",
+   "box": [
+    49,
+    58,
+    966,
+    115
+   ],
+   "targets": [
+    {
+     "start": 11,
+     "end": 15,
+     "surface": "になった",
+     "headword": "になった"
+    },
+    {
+     "start": 9,
+     "end": 11,
+     "surface": "組織",
+     "headword": "組織"
+    }
+   ]
+  }
+ ]
+}

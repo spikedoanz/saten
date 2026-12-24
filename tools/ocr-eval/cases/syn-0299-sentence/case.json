@@ -1,0 +1,37 @@
+{
+ "id": "syn-0299-sentence",
+ "tags": [
+  "synthetic",
+  "light-mode",
+  "sans",
+  "sentence",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notosans-light size=42 fg=#5f6368 bg=#fafafa scale=0.91",
+ "lines": [
+  {
+   "text": "数枚の古い硬貨の入った壷を見つけた。",
+   "box": [
+    50,
+    31,
+    708,
+    67
+   ],
+   "targets": [
+    {
+     "start": 3,
+     "end": 5,
+     "surface": "古い",
+     "headword": "古い"
+    },
+    {
+     "start": 5,
+     "end": 7,
+     "surface": "硬貨",
+     "headword": "硬貨"
+    }
+   ]
+  }
+ ]
+}

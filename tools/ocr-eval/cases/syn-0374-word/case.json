@@ -1,0 +1,32 @@
+{
+ "id": "syn-0374-word",
+ "tags": [
+  "synthetic",
+  "dark-mode",
+  "serif",
+  "word",
+  "jpeg",
+  "scaled"
+ ],
+ "source": "ocr_eval.generate (synthetic)",
+ "notes": "font=notoserif-regular size=56 fg=#f1f1f1 bg=#0f0f0f scale=0.91",
+ "lines": [
+  {
+   "text": "無害",
+   "box": [
+    27,
+    57,
+    124,
+    104
+   ],
+   "targets": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "無害",
+     "headword": "無害"
+    }
+   ]
+  }
+ ]
+}
