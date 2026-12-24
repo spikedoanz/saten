@@ -497,6 +497,14 @@ fun LookupOverlay(
                         context, screenshot, line.bounds, OcrJobPriority.BACKGROUND
                     )
                 },
+                readLineDetailed = { line ->
+                    JapaneseOcr.readLineDetailed(context, screenshot, line.bounds, line.vertical)
+                },
+                readLineDetailedBackground = { line ->
+                    JapaneseOcr.readLineDetailed(
+                        context, screenshot, line.bounds, line.vertical, OcrJobPriority.BACKGROUND
+                    )
+                },
                 onLog = { message -> Log.d(TAG, message) }
             )
         }

@@ -141,6 +141,42 @@ class CharBoxAlignTest {
     }
 
     @Test
+    fun sameLengthInsertionPlusDeletionStillAlignsSharedCharacters() {
+        // Equal length, but one leading char added (`「`) and one mid-line char dropped (`摘`):
+        // shared chars (`初`, `対`, `面`, `に`) must stay on their original boxes instead of shifting.
+        val line = Box(0, 0, 250, 50)
+        val boxes = listOf(
+            Box(50, 0, 90, 50),  // 初
+            Box(90, 0, 130, 50), // 対
+            Box(130, 0, 170, 50), // 面
+            Box(170, 0, 210, 50), // 摘 (dropped in newText)
+            Box(210, 0, 250, 50)  // に
+        )
+
+        val aligned = CharBoxAlign.align("初対面摘に", boxes, "「初対面に", line, vertical = false)
+
+        assertEquals(Box(0, 0, 50, 50), aligned[0])
+        assertEquals(boxes[0], aligned[1])
+        assertEquals(boxes[1], aligned[2])
+        assertEquals(boxes[2], aligned[3])
+        assertEquals(boxes[4], aligned[4])
+    }
+
+    @Test
+    fun shiftedExactMatchBeatsTwoSubstitutions() {
+        // `けど、教を` -> `けど教室を`: dropping `、` and inserting `室` keeps `教` anchored on its own box.
+        val line = Box(0, 0, 250, 50)
+        val boxes = List(5) { i -> Box(i * 50, 0, (i + 1) * 50, 50) }
+
+        val aligned = CharBoxAlign.align("けど、教を", boxes, "けど教室を", line, vertical = false)
+
+        assertEquals(boxes[0], aligned[0]) // け
+        assertEquals(boxes[1], aligned[1]) // ど
+        assertEquals(boxes[3].left, aligned[2].left) // 教 starts at its own box, NOT `、`!
+        assertEquals(boxes[4].right, aligned[4].right) // を reaches the line end (shares span with inserted 室)
+    }
+
+    @Test
     fun emptyNewTextHasNoBoxes() {
         assertTrue(CharBoxAlign.align("あい", uneven.subList(0, 2), "", bounds, vertical = false).isEmpty())
     }

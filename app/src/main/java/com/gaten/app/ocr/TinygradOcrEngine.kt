@@ -76,7 +76,9 @@ internal object TinygradOcrEngine {
 
     internal fun ensureLoaded(context: Context): Boolean = load(context) != null
 
-    fun infer(context: Context, crop: Bitmap): String? {
+    fun infer(context: Context, crop: Bitmap): String? = inferDetailed(context, crop)?.text
+
+    fun inferDetailed(context: Context, crop: Bitmap): PpOcrRecognition? {
         if (!TinygradClBridge.isAvailable) return null
         val started = SystemClock.elapsedRealtime()
         val session = load(context) ?: return null
@@ -85,13 +87,16 @@ internal object TinygradOcrEngine {
         val preAt = SystemClock.elapsedRealtime()
 
         val tokens = TinygradClBridge.nativeRecognize(session.handle, input, plan.width) ?: return null
-        val text = decodeTokens(tokens, session.vocab)
+        val spans = PpOcrCtc.decodeTokensWithSteps(tokens, session.vocab)
+        val text = spans.joinToString("") { it.text }
         Log.d(
             TAG,
             "tinygrad-ocr wall: load+pre=${preAt - started}ms gpu+dec=${SystemClock.elapsedRealtime() - preAt}ms " +
                 "width=${plan.width} textLen=${text.length}"
         )
-        return text
+        // Every compiled tinygrad bucket (320, 640, 1024, 1280) is padded on the right to bktW with
+        // exactly bktW / 8 CTC timesteps, so each timestep advances exactly 8.0 resized pixels.
+        return PpOcrRecognition(text = text, spans = spans, plan = plan, stepWidth = 8.0)
     }
 
     fun release(): Boolean {
@@ -144,17 +149,5 @@ internal object TinygradOcrEngine {
         val vocab = PpOcrVocabulary.load(bundle.dict)
         Log.i(TAG, "tinygrad-cl initialized on ${TinygradClBridge.nativeDeviceInfo(handle)}")
         return Loaded(key, handle, vocab).also { loaded = it }
-    }
-
-    private fun decodeTokens(tokens: IntArray, vocab: List<String>): String {
-        val sb = StringBuilder()
-        var prev = -1
-        for (id in tokens) {
-            if (id != 0 && id != prev && id > 0 && id < vocab.size) {
-                sb.append(vocab[id])
-            }
-            prev = id
-        }
-        return sb.toString()
     }
 }

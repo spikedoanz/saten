@@ -63,7 +63,13 @@ class ScreenLineReader(
     private val readLine: suspend (ScreenLine) -> String?,
     private val timeoutMillis: Long = READ_TIMEOUT_MS,
     private val onLog: (String) -> Unit = { message -> Log.d(TAG, message) },
-    private val readLineBackground: suspend (ScreenLine) -> String? = readLine
+    private val readLineBackground: suspend (ScreenLine) -> String? = readLine,
+    private val readLineDetailed: suspend (ScreenLine) -> LineReading? = { line ->
+        readLine(line)?.let(::LineReading)
+    },
+    private val readLineDetailedBackground: suspend (ScreenLine) -> LineReading? = { line ->
+        readLineBackground(line)?.let(::LineReading)
+    }
 ) {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -167,7 +173,7 @@ class ScreenLineReader(
                     lineIndex,
                     line,
                     priority,
-                    if (priority == OcrJobPriority.BACKGROUND) readLineBackground else readLine
+                    if (priority == OcrJobPriority.BACKGROUND) readLineDetailedBackground else readLineDetailed
                 )
             }.also { results[lineIndex] = it }
         }
@@ -178,7 +184,7 @@ class ScreenLineReader(
         lineIndex: Int,
         line: ScreenLine,
         priority: OcrJobPriority,
-        reader: suspend (ScreenLine) -> String?
+        reader: suspend (ScreenLine) -> LineReading?
     ): String {
         val startedAt = System.nanoTime()
         var timedOut = false
@@ -194,20 +200,20 @@ class ScreenLineReader(
             }
         }
         val elapsed = (System.nanoTime() - startedAt) / 1_000_000
-        val accepted = raw?.takeIf { OcrLinePolicy.acceptsEngineText(line.text, it) }
+        val accepted = raw?.takeIf { OcrLinePolicy.acceptsEngineText(line.text, it.text) }
         if (raw != null) {
             read.add(lineIndex)
             onLog(
-                "engine read \"${line.text}\" -> \"${accepted ?: line.text}\" in $elapsed ms" +
+                "engine read \"${line.text}\" -> \"${accepted?.text ?: line.text}\" in $elapsed ms" +
                     " (cache miss)" + if (accepted == null) " [rejected]" else ""
             )
         } else if (timedOut) {
             onLog("engine read \"${line.text}\" timed out after $timeoutMillis ms; keeping ML Kit's text")
         }
 
-        val text = accepted ?: line.text
+        val text = accepted?.text ?: line.text
         if (JapaneseText.isJapaneseLine(text)) {
-            if (accepted != null) _text.update { it.withLineText(lineIndex, accepted) }
+            if (accepted != null) _text.update { it.withLineReading(lineIndex, accepted) }
         } else {
             onLog("dropped line \"$text\" (no Japanese)")
             _text.update { it.withDroppedLine(lineIndex) }

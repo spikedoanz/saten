@@ -23,6 +23,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.nio.FloatBuffer
 import kotlin.math.ceil
+import kotlin.math.roundToInt
 
 /**
  * PP-OCRv6 line recognition, on the optional model [PpOcrModel] installs.
@@ -67,7 +68,18 @@ object PpOcrEngine {
         crop: Bitmap,
         engine: PpOcrModel.Engine,
         priority: OcrJobPriority = OcrJobPriority.FOREGROUND
-    ): String? = withContext(Dispatchers.Default) {
+    ): String? = recognizeDetailed(context, crop, engine, priority)?.text
+
+    /**
+     * Same as [recognize], also returning the raw CTC character spans and crop resize geometry so
+     * callers can project each decoded character directly back to its exact bitmap coordinates.
+     */
+    internal suspend fun recognizeDetailed(
+        context: Context,
+        crop: Bitmap,
+        engine: PpOcrModel.Engine,
+        priority: OcrJobPriority = OcrJobPriority.FOREGROUND
+    ): PpOcrRecognition? = withContext(Dispatchers.Default) {
         // The session is in use from here to the end of the call, so [OcrModels]' idle clock must
         // not run it out mid-inference: the use counts in on the way in and out on the way out.
         OcrModels.begin()
@@ -86,7 +98,7 @@ object PpOcrEngine {
             try {
                 val queueWait = SystemClock.elapsedRealtime() - queueStarted
                 if (queueWait > 0) Log.d(TAG, "pp-ocr queue wait=${queueWait}ms engine=${engine.id} priority=$priority")
-                infer(context, crop, engine)
+                inferDetailed(context, crop, engine)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -105,13 +117,13 @@ object PpOcrEngine {
     }
 
     /**
-     * One recogniser pass plus CTC decoding. Returns null when the model is not installed. A single
-     * native call, run on the caller's dispatcher ([Dispatchers.Default]).
+     * One recogniser pass plus CTC decoding with per-character timestep spans. Returns null when
+     * the model is not installed. Run on the caller's dispatcher ([Dispatchers.Default]).
      */
-    private fun infer(context: Context, crop: Bitmap, engine: PpOcrModel.Engine): String? {
+    private fun inferDetailed(context: Context, crop: Bitmap, engine: PpOcrModel.Engine): PpOcrRecognition? {
         // Prefer tinygrad Adreno OpenCL GPU backend when installed (zero CPU spikes, faster).
         if (TinygradOcrEngine.isBundlePresent(context)) {
-            TinygradOcrEngine.infer(context, crop)?.let { return it }
+            TinygradOcrEngine.inferDetailed(context, crop)?.let { return it }
         }
         val started = SystemClock.elapsedRealtime()
         val model = load(context, engine) ?: return null
@@ -130,13 +142,20 @@ object PpOcrEngine {
                 if (shape.size < 3) return null
                 val steps = shape[shape.size - 2].toInt()
                 val classes = shape[shape.size - 1].toInt()
-                val text = PpOcrCtc.decode(output.floatBuffer, steps, classes, model.vocab)
+                if (steps <= 0) return null
+                val spans = PpOcrCtc.decodeWithSteps(output.floatBuffer, steps, classes, model.vocab)
+                val text = spans.joinToString("") { it.text }
                 Log.d(
                     TAG,
                     "pp-ocr timing: load=${preprocessedAt - started}ms infer=${SystemClock.elapsedRealtime() - preprocessedAt}ms " +
                         "engine=${engine.id} width=${plan.width} steps=$steps"
                 )
-                return text
+                return PpOcrRecognition(
+                    text = text,
+                    spans = spans,
+                    plan = plan,
+                    stepWidth = plan.width.toDouble() / steps.toDouble()
+                )
             }
         }
     }
@@ -360,6 +379,21 @@ internal object PpOcrPreprocess {
     }
 }
 
+/** One decoded CTC character emission with its inclusive timestep run `[startStep, endStep]`. */
+internal data class CtcCharSpan(
+    val text: String,
+    val startStep: Int,
+    val endStep: Int
+)
+
+/** Full PP-OCR recognition result carrying both text and CTC timestep geometry. */
+internal data class PpOcrRecognition(
+    val text: String,
+    val spans: List<CtcCharSpan>,
+    val plan: PpOcrPlan,
+    val stepWidth: Double
+)
+
 /**
  * CTC greedy decoding for the recognisers' `[T,18959]` logits: per timestep take the most likely
  * class, drop blanks (class 0) and collapse a class repeated across consecutive timesteps (the
@@ -368,9 +402,23 @@ internal object PpOcrPreprocess {
  * unit tested without a session.
  */
 internal object PpOcrCtc {
-    internal fun decode(logits: FloatBuffer, steps: Int, classes: Int, vocab: List<String>): String {
-        val text = StringBuilder()
-        var previous = -1
+    /**
+     * Sub-timestep receptive-field center offset for PP-OCRv6's stride-8 PPLCNetV3 backbone:
+     * two stride-2 3x3 convs (pad 1, centered at +0) followed by a stride-2 2x2 pool (+2 px / 8 = +0.25).
+     */
+    private const val RECEPTIVE_FIELD_STEP_OFFSET = 0.25
+
+    internal fun decode(logits: FloatBuffer, steps: Int, classes: Int, vocab: List<String>): String =
+        decodeWithSteps(logits, steps, classes, vocab).joinToString("") { it.text }
+
+    internal fun decodeWithSteps(
+        logits: FloatBuffer,
+        steps: Int,
+        classes: Int,
+        vocab: List<String>
+    ): List<CtcCharSpan> {
+        val tokens = IntArray(steps)
+        var validSteps = 0
         for (step in 0 until steps) {
             val base = step.toLong() * classes
             if (base + classes > logits.capacity()) break
@@ -383,10 +431,150 @@ internal object PpOcrCtc {
                     best = candidate
                 }
             }
-            if (best != 0 && best != previous && best < vocab.size) text.append(vocab[best])
-            previous = best
+            tokens[step] = best
+            validSteps = step + 1
         }
-        return text.toString()
+        return decodeTokensWithSteps(tokens, vocab, validSteps)
+    }
+
+    internal fun decodeTokensWithSteps(
+        tokens: IntArray,
+        vocab: List<String>,
+        length: Int = tokens.size
+    ): List<CtcCharSpan> {
+        val spans = ArrayList<CtcCharSpan>()
+        var previous = -1
+        var step = 0
+        while (step < length) {
+            val id = tokens[step]
+            if (id != 0 && id != previous && id > 0 && id < vocab.size) {
+                val startStep = step
+                var endStep = step
+                while (endStep + 1 < length && tokens[endStep + 1] == id) {
+                    endStep++
+                }
+                spans.add(CtcCharSpan(vocab[id], startStep, endStep))
+                step = endStep + 1
+                previous = id
+            } else {
+                previous = id
+                step++
+            }
+        }
+        return spans
+    }
+
+    /**
+     * Projects [spans] from CTC timestep coordinates back onto exact bitmap-pixel [Box]es.
+     *
+     * Because each CTC spike fires at the visual location of the glyph it decoded, the resulting
+     * boxes stay locked onto every word even when ML Kit drops/inserts characters, PP-OCRv6 drops
+     * a rare kanji or punctuation mark, a visual space goes untranscribed, or a trailing UI icon
+     * sits inside the line box.
+     *
+     * Returns one [Box] per UTF-16 character across [spans], or null if geometry is incompatible
+     * (e.g. an almost-square box whose rotation disagrees with [vertical]).
+     */
+    internal fun buildCharBoxes(
+        spans: List<CtcCharSpan>,
+        cropBox: Box,
+        lineBounds: Box,
+        plan: PpOcrPlan,
+        stepWidth: Double,
+        vertical: Boolean,
+        bitmapWidth: Int,
+        bitmapHeight: Int
+    ): List<Box>? {
+        if (spans.isEmpty() || plan.resizedWidth <= 0 || stepWidth <= 0.0) return null
+        if (plan.rotated != vertical) {
+            return if (spans.size == 1 && spans[0].text.length == 1) listOf(lineBounds) else null
+        }
+
+        val cropMainStart = if (vertical) cropBox.top else cropBox.left
+        val cropMainSize = if (vertical) cropBox.height else cropBox.width
+        val cropMainEnd = cropMainStart + cropMainSize
+        if (cropMainSize <= 0) return null
+
+        val crossLow = (if (vertical) lineBounds.left else lineBounds.top).coerceIn(0, (if (vertical) bitmapWidth else bitmapHeight) - 1)
+        val crossHigh = (if (vertical) lineBounds.right else lineBounds.bottom)
+            .coerceIn(crossLow + 1, if (vertical) bitmapWidth else bitmapHeight)
+        val crossSize = (crossHigh - crossLow).coerceAtLeast(1)
+        val scale = cropMainSize.toDouble() / plan.resizedWidth.toDouble()
+
+        val centers = DoubleArray(spans.size) { i ->
+            val tMid = 0.5 * (spans[i].startStep + spans[i].endStep) + RECEPTIVE_FIELD_STEP_OFFSET
+            (cropMainStart + tMid * stepWidth * scale).coerceIn(cropMainStart.toDouble(), cropMainEnd.toDouble())
+        }
+
+        // Estimate the nominal full-width character advance from normal adjacent spacings (excluding
+        // large gaps over spaces or dropped characters) and clamp relative to the line thickness.
+        val rawDeltas = ArrayList<Double>(spans.size)
+        val normalDeltas = ArrayList<Double>(spans.size)
+        for (i in 0 until spans.size - 1) {
+            val d = centers[i + 1] - centers[i]
+            if (d > 0.0) {
+                rawDeltas.add(d)
+                if (d <= crossSize * 1.6) normalDeltas.add(d)
+            }
+        }
+        val chosenDeltas = if (normalDeltas.isNotEmpty()) normalDeltas else rawDeltas
+        val em = if (chosenDeltas.isNotEmpty()) {
+            chosenDeltas.sort()
+            chosenDeltas[chosenDeltas.size / 2].coerceIn(crossSize * 0.60, crossSize * 1.35)
+        } else {
+            crossSize.toDouble()
+        }
+
+        val halfWidths = DoubleArray(spans.size) { i ->
+            val s = spans[i].text
+            if (s.length == 1) {
+                val ch = s[0]
+                when {
+                    ch.code in 0x0020..0x007E -> 0.32 * em
+                    ch in "「『（【」』）】。、.,・" -> 0.36 * em
+                    else -> 0.50 * em
+                }
+            } else {
+                0.50 * em * s.length
+            }
+        }
+
+        val starts = DoubleArray(spans.size) { i -> centers[i] - halfWidths[i] }
+        val ends = DoubleArray(spans.size) { i -> centers[i] + halfWidths[i] }
+
+        // Resolve adjacent characters: split overlaps cleanly, close sub-0.35 em quantization slivers
+        // inside contiguous words, and leave larger gaps (dropped chars / visual spaces) open so
+        // word dim regions never stretch over empty space or unrecognised kanji.
+        for (i in 0 until spans.size - 1) {
+            val gap = starts[i + 1] - ends[i]
+            if (gap < 0.0 || gap <= 0.35 * em) {
+                val weight = halfWidths[i] / (halfWidths[i] + halfWidths[i + 1]).coerceAtLeast(1e-6)
+                val split = centers[i] + (centers[i + 1] - centers[i]) * weight
+                ends[i] = split
+                starts[i + 1] = split
+            }
+        }
+
+        val mainLimit = if (vertical) bitmapHeight else bitmapWidth
+        val result = ArrayList<Box>(spans.sumOf { it.text.length })
+        for (i in spans.indices) {
+            val s = starts[i].roundToInt().coerceIn(0, (mainLimit - 1).coerceAtLeast(0))
+            val e = ends[i].roundToInt().coerceIn(s + 1, mainLimit.coerceAtLeast(s + 1))
+            val charCount = spans[i].text.length
+            if (charCount <= 1) {
+                result.add(if (vertical) Box(crossLow, s, crossHigh, e) else Box(s, crossLow, e, crossHigh))
+            } else {
+                for (c in 0 until charCount) {
+                    val cs = s + (e - s) * c / charCount
+                    val ce = (s + (e - s) * (c + 1) / charCount).coerceAtLeast(cs + 1)
+                    result.add(
+                        if (vertical) Box(crossLow, cs, crossHigh, ce.coerceAtMost(mainLimit.coerceAtLeast(cs + 1)))
+                        else Box(cs, crossLow, ce.coerceAtMost(mainLimit.coerceAtLeast(cs + 1)), crossHigh)
+                    )
+                }
+            }
+        }
+        return result
     }
 }
 

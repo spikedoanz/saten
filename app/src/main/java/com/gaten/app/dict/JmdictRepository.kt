@@ -10,6 +10,8 @@ import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import com.gaten.app.data.BundledDatabase
+import java.util.concurrent.locks.ReentrantReadWriteLock
+import kotlin.concurrent.withLock
 
 /**
  * One dictionary entry, as stored by the compressed JMdict database bundled in `assets/db`.
@@ -36,6 +38,11 @@ data class DictEntry(
  * file in step with the packaged asset when an update ships a new one.
  */
 class JmdictRepository private constructor(private val db: SQLiteDatabase) {
+    private val rwLock = ReentrantReadWriteLock()
+    @Volatile
+    private var closed = false
+
+    val isOpen: Boolean get() = !closed && db.isOpen
 
     companion object {
         private const val ASSET_PATH = "db/jmdict.sqlite"
@@ -119,8 +126,8 @@ class JmdictRepository private constructor(private val db: SQLiteDatabase) {
      * returned once. Name entries come last on purpose: they exist to make a circled place or person
      * name resolvable, not to outrank the word the user probably wants.
      */
-    fun lookup(term: String, limit: Int = 8): List<DictEntry> {
-        if (term.isEmpty() || limit <= 0) return emptyList()
+    fun lookup(term: String, limit: Int = 8): List<DictEntry> = rwLock.readLock().withLock {
+        if (closed || !db.isOpen || term.isEmpty() || limit <= 0) return emptyList()
 
         val entries = ArrayList<DictEntry>(minOf(limit, 8))
         val seenIds = HashSet<Int>()
@@ -163,8 +170,8 @@ class JmdictRepository private constructor(private val db: SQLiteDatabase) {
      * (コンピューター and コンピュータ share the entry), which is why the query over-reads: an entry
      * costs one row per matching term. At most [limit] entries come back.
      */
-    fun lookupPrefix(prefix: String, limit: Int = 8): List<DictEntry> {
-        if (prefix.isEmpty() || limit <= 0) return emptyList()
+    fun lookupPrefix(prefix: String, limit: Int = 8): List<DictEntry> = rwLock.readLock().withLock {
+        if (closed || !db.isOpen || prefix.isEmpty() || limit <= 0) return emptyList()
         val upper = DictionarySearch.prefixUpperBound(prefix)
         // The bound closes on the prefix itself for the one code point that has no successor; the
         // range would then be empty, and the query is not worth running.
@@ -190,8 +197,8 @@ class JmdictRepository private constructor(private val db: SQLiteDatabase) {
      * collapses to exactly that. Only a romaji query is looked up this way; a query typed in kana is
      * answered by [lookup] alone.
      */
-    fun lookupLoose(reading: String, limit: Int = 8): List<DictEntry> {
-        if (reading.isEmpty() || limit <= 0) return emptyList()
+    fun lookupLoose(reading: String, limit: Int = 8): List<DictEntry> = rwLock.readLock().withLock {
+        if (closed || !db.isOpen || reading.isEmpty() || limit <= 0) return emptyList()
 
         val entries = ArrayList<DictEntry>(minOf(limit, 8))
         val seenIds = HashSet<Int>()
@@ -204,8 +211,8 @@ class JmdictRepository private constructor(private val db: SQLiteDatabase) {
         return entries
     }
 
-    fun lookupEnglish(query: String, limit: Int = 300): List<DictEntry> {
-        if (query.isEmpty() || limit <= 0) return emptyList()
+    fun lookupEnglish(query: String, limit: Int = 300): List<DictEntry> = rwLock.readLock().withLock {
+        if (closed || !db.isOpen || query.isEmpty() || limit <= 0) return emptyList()
         val tokens = DictionarySearch.extractAsciiTokens(query.lowercase())
         if (tokens.isEmpty()) return emptyList()
 
@@ -239,9 +246,12 @@ class JmdictRepository private constructor(private val db: SQLiteDatabase) {
         return entries
     }
 
-    /** Releases the underlying read-only [SQLiteDatabase]. */
-    fun close() {
-        db.close()
+    /** Releases the underlying read-only [SQLiteDatabase], waiting for any active read query. */
+    fun close() = rwLock.writeLock().withLock {
+        if (!closed) {
+            closed = true
+            db.close()
+        }
     }
 }
 

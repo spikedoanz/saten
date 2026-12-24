@@ -54,9 +54,11 @@ object CharBoxAlign {
         // With no original reading there is no character geometry to align to.
         if (oldText.isEmpty()) return interpolateCharBoxes(newText, bounds, vertical)
         if (oldBoxes.size != oldText.length) return interpolateCharBoxes(newText, bounds, vertical)
-        // Nothing has to move: the boxes already address this text, exactly as the detector drew
-        // them. Equal length covers "the reading did not change" with it, and is the common case.
-        if (newText.length == oldText.length) return oldBoxes
+        // Identical text: nothing moved, keep detector boxes verbatim. Note we must NOT shortcut on
+        // `newText.length == oldText.length`, because a paired insertion + deletion (e.g. leading
+        // `「` added and a rare kanji dropped mid-line) has equal length yet shifts every character
+        // in between unless aligned via edit distance.
+        if (newText == oldText) return oldBoxes
 
         val (oldChars, boxes) = expandEllipses(oldText, oldBoxes, vertical)
         val paired = pairUp(oldChars, newText)
@@ -146,17 +148,22 @@ object CharBoxAlign {
      * failure this exists to avoid.
      */
     private fun pairUp(oldText: String, newText: String): IntArray {
+        // Weighted edit distance: match = 0, ins/del = 2, sub = 3.
+        // - Single misread substitution (cost 3) still beats del+ins (cost 4), so misread glyphs
+        //   keep their own boxes.
+        // - A shifted exact match (del + match + ins = cost 4) beats two false substitutions
+        //   (sub + sub = cost 6), e.g. `けど、教を` -> `けど教室を` keeps `教` anchored on `教`.
         val rows = oldText.length
         val columns = newText.length
         val cost = Array(rows + 1) { IntArray(columns + 1) }
-        for (row in 0..rows) cost[row][0] = row
-        for (column in 0..columns) cost[0][column] = column
+        for (row in 0..rows) cost[row][0] = row * 2
+        for (column in 0..columns) cost[0][column] = column * 2
         for (row in 1..rows) {
             for (column in 1..columns) {
                 cost[row][column] = minOf(
                     cost[row - 1][column - 1] + substitution(oldText[row - 1], newText[column - 1]),
-                    cost[row - 1][column] + 1,
-                    cost[row][column - 1] + 1
+                    cost[row - 1][column] + 2,
+                    cost[row][column - 1] + 2
                 )
             }
         }
@@ -172,7 +179,7 @@ object CharBoxAlign {
                     row--
                     column--
                 }
-                cost[row][column] == cost[row - 1][column] + 1 -> row--
+                cost[row][column] == cost[row - 1][column] + 2 -> row--
                 // An insertion: the new character stays at -1 and takes a box from its gap.
                 else -> column--
             }
@@ -181,8 +188,8 @@ object CharBoxAlign {
         return paired
     }
 
-    /** 0 when the two characters are one glyph the two readers wrote differently, 1 when not. */
-    private fun substitution(old: Char, new: Char): Int = if (canonical(old) == canonical(new)) 0 else 1
+    /** 0 when the two characters are one glyph the two readers wrote differently, 3 when not. */
+    private fun substitution(old: Char, new: Char): Int = if (canonical(old) == canonical(new)) 0 else 3
 
     /**
      * The character a comparison looks at: full-width ASCII folded to half-width (`ＡＢＣ１` reads as

@@ -98,6 +98,72 @@ class PpOcrTest {
         assertEquals("", PpOcrCtc.decode(logits, steps = 3, classes = 2, vocab = listOf("blank", "a")))
     }
 
+    @Test
+    fun ctcCharBoxesPlaceGlyphsAtSpikesAndPreserveMissingKanjiGaps() {
+        // 48 px tall horizontal crop at x=[100, 484] (width 384, scale=1 at height 48, 8 px/step).
+        // Spikes for 教 (t=6), 室 (t=12), [gap over dropped kanji], 案 (t=24), 内 (t=30).
+        val spans = listOf(
+            CtcCharSpan("教", 6, 6),
+            CtcCharSpan("室", 12, 12),
+            CtcCharSpan("案", 24, 24),
+            CtcCharSpan("内", 30, 30)
+        )
+        val crop = Box(100, 200, 484, 248)
+        val bounds = Box(105, 204, 479, 244)
+        val plan = PpOcrGeometry.plan(crop.width, crop.height)
+
+        val boxes = PpOcrCtc.buildCharBoxes(
+            spans = spans,
+            cropBox = crop,
+            lineBounds = bounds,
+            plan = plan,
+            stepWidth = 8.0,
+            vertical = false,
+            bitmapWidth = 1920,
+            bitmapHeight = 1080
+        )!!
+
+        assertEquals(4, boxes.size)
+        // Expected centers: 100 + (t + 0.25) * 8 -> 150, 198, 294, 342
+        assertEquals(150, boxes[0].centreX)
+        assertEquals(198, boxes[1].centreX)
+        assertEquals(294, boxes[2].centreX)
+        assertEquals(342, boxes[3].centreX)
+        // Contiguous pairs touch; the dropped-kanji gap between 室 and 案 stays open!
+        assertEquals(boxes[0].right, boxes[1].left)
+        assertTrue("gap over dropped kanji must stay open", boxes[2].left - boxes[1].right >= 30)
+        assertEquals(boxes[2].right, boxes[3].left)
+    }
+
+    @Test
+    fun ctcCharBoxesSupportVerticalTategakiLines() {
+        val spans = listOf(
+            CtcCharSpan("縦", 6, 6),
+            CtcCharSpan("書", 12, 12)
+        )
+        val crop = Box(500, 100, 548, 340) // 48 wide x 240 tall -> rotated
+        val bounds = Box(504, 104, 544, 336)
+        val plan = PpOcrGeometry.plan(crop.width, crop.height)
+        assertTrue(plan.rotated)
+
+        val boxes = PpOcrCtc.buildCharBoxes(
+            spans = spans,
+            cropBox = crop,
+            lineBounds = bounds,
+            plan = plan,
+            stepWidth = 8.0,
+            vertical = true,
+            bitmapWidth = 1920,
+            bitmapHeight = 1080
+        )!!
+
+        assertEquals(2, boxes.size)
+        assertEquals(150, boxes[0].centreY)
+        assertEquals(198, boxes[1].centreY)
+        assertEquals(bounds.left, boxes[0].left)
+        assertEquals(bounds.right, boxes[0].right)
+    }
+
     private fun scores(best: IntArray, classes: Int): FloatBuffer {
         val buffer = FloatArray(best.size * classes)
         for (step in best.indices) buffer[step * classes + best[step]] = 1f

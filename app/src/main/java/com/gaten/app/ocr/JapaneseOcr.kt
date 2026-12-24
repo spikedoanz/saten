@@ -177,6 +177,51 @@ object JapaneseOcr {
     }
 
     /**
+     * Same as [readLine], also returning exact per-character boxes projected from PP-OCRv6's CTC
+     * timesteps back into [bitmap] pixels.
+     */
+    suspend fun readLineDetailed(
+        context: Context,
+        bitmap: Bitmap,
+        bounds: Box,
+        vertical: Boolean,
+        priority: OcrJobPriority = OcrJobPriority.FOREGROUND
+    ): LineReading? {
+        val engine = RecognitionPreference.mode(context).ppEngine() ?: return null
+        if (!PpOcrModel.isInstalled(context)) return null
+        val cropBox = LineCrop.cropFor(bounds, bitmap.width, bitmap.height)
+        val crop = cropBitmap(bitmap, cropBox) ?: return null
+        val rec = try {
+            PpOcrEngine.recognizeDetailed(context, crop, engine, priority)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "PP-OCR (${engine.id}) inference failed", e)
+            null
+        } catch (e: OutOfMemoryError) {
+            Log.w(TAG, "PP-OCR (${engine.id}) ran out of memory", e)
+            null
+        } finally {
+            if (crop !== bitmap) crop.recycle()
+        } ?: return null
+
+        if (OcrLinePolicy.isUnreadable(rec.text) || !JapaneseText.isJapaneseLine(rec.text)) {
+            return null
+        }
+        val charBoxes = PpOcrCtc.buildCharBoxes(
+            spans = rec.spans,
+            cropBox = cropBox,
+            lineBounds = bounds,
+            plan = rec.plan,
+            stepWidth = rec.stepWidth,
+            vertical = vertical,
+            bitmapWidth = bitmap.width,
+            bitmapHeight = bitmap.height
+        )
+        return LineReading(rec.text, charBoxes)
+    }
+
+    /**
      * The ML Kit reading of [bounds]: the bundled recognizer, and the fallback for a downloadable
      * engine that read nothing usable.
      *
@@ -234,8 +279,12 @@ object JapaneseOcr {
      * supplies the geometry; its scale is deliberately not applied — PP-OCR resizes the line itself
      * and a pre-upscaled crop only adds work.
      */
-    private fun rgbCrop(bitmap: Bitmap, bounds: Box): Bitmap? = try {
+    private fun rgbCrop(bitmap: Bitmap, bounds: Box): Bitmap? {
         val crop = LineCrop.cropFor(bounds, bitmap.width, bitmap.height)
+        return cropBitmap(bitmap, crop)
+    }
+
+    private fun cropBitmap(bitmap: Bitmap, crop: Box): Bitmap? = try {
         if (crop.left == 0 && crop.top == 0 &&
             crop.width == bitmap.width && crop.height == bitmap.height
         ) {
@@ -244,10 +293,10 @@ object JapaneseOcr {
             Bitmap.createBitmap(bitmap, crop.left, crop.top, crop.width, crop.height)
         }
     } catch (e: Exception) {
-        Log.w(TAG, "PP-OCR crop failed for $bounds", e)
+        Log.w(TAG, "PP-OCR crop failed for $crop", e)
         null
     } catch (e: OutOfMemoryError) {
-        Log.w(TAG, "PP-OCR crop ran out of memory for $bounds", e)
+        Log.w(TAG, "PP-OCR crop ran out of memory for $crop", e)
         null
     }
 

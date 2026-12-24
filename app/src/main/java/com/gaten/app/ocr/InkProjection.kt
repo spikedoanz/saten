@@ -129,7 +129,7 @@ object InkProjection {
         val weights = if (text != null && text.length == count) trimmedCharWeights(text) else null
         val totalWeight = weights?.sum() ?: count.toDouble()
         val cellSize = length.toDouble() / totalWeight
-        val radius = max(1, (cellSize * 0.30).roundToInt())
+        val radius = max(1, (cellSize * 0.25).roundToInt())
 
         val boundaries = IntArray(count + 1)
         boundaries[0] = span.mainStart
@@ -150,7 +150,7 @@ object InkProjection {
                     best = c
                 }
             }
-            boundaries[i] = if (bestInk * 2 < mean) best
+            boundaries[i] = if (bestInk * 3 < mean) best
             else even.coerceIn(boundaries[i - 1] + 1, span.mainEnd - (count - i))
         }
         return (0 until count).map { boundaries[it] until boundaries[it + 1] }

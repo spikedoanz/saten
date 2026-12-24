@@ -85,6 +85,7 @@ internal fun buildScreenAnnotations(
     val alignedLines = ArrayList<Pair<Int, com.gaten.app.ocr.ScreenLine>>()
 
     for ((lineIndex, rawLine) in screen.lines.withIndex()) {
+        if (!repo.isOpen) break
         if (rawLine.text.isBlank() || rawLine.charBoxes.isEmpty()) continue
         if (!JapaneseText.isJapaneseLine(rawLine.text)) continue
 
@@ -151,6 +152,7 @@ internal fun buildScreenAnnotations(
     }
 
     for (group in paragraphs) {
+        if (!repo.isOpen) break
         val sb = StringBuilder()
         val slices = ArrayList<ParagraphSlice>(group.size)
         for ((lineIndex, line) in group) {

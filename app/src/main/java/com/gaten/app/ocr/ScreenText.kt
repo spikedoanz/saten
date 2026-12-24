@@ -47,6 +47,15 @@ data class ScreenLine(
     val isExact: Boolean get() = source == LineSource.ACCESSIBILITY
 }
 
+/**
+ * Result of recognising one line: the decoded string plus optional per-character boxes derived
+ * directly from the recogniser's CTC alignment (one box per UTF-16 character of [text]).
+ */
+data class LineReading(
+    val text: String,
+    val charBoxes: List<Box>? = null
+)
+
 /** Everything OCR found on one screen: the lines in reading order, plus the bitmap they came from. */
 data class ScreenText(val lines: List<ScreenLine>, val width: Int, val height: Int)
 
@@ -152,12 +161,7 @@ fun isFullWidthText(text: String): Boolean = text.isNotEmpty() && text.all { cha
  */
 fun ScreenLine.withText(text: String): ScreenLine {
     if (isExact || text == this.text) return this
-    val edgePunctChanged =
-        (text.firstOrNull()?.let(::isLeadingHalfInkPunct) ?: false) !=
-            (this.text.firstOrNull()?.let(::isLeadingHalfInkPunct) ?: false) ||
-        (text.lastOrNull()?.let(::isTrailingHalfInkPunct) ?: false) !=
-            (this.text.lastOrNull()?.let(::isTrailingHalfInkPunct) ?: false)
-    val boxes = if (isFullWidthText(text) && (!isFullWidthText(this.text) || edgePunctChanged)) {
+    val boxes = if (isFullWidthText(text) && !isFullWidthText(this.text)) {
         interpolateCharBoxes(text, bounds, vertical)
     } else {
         CharBoxAlign.align(this.text, this.charBoxes, text, bounds, vertical)
@@ -165,11 +169,42 @@ fun ScreenLine.withText(text: String): ScreenLine {
     return copy(text = text, charBoxes = boxes)
 }
 
+/**
+ * Replaces this line's text with [reading], adopting its recogniser-produced per-character boxes
+ * directly when present (and updating [bounds] along the reading axis to enclose them so trailing
+ * icons or leading cropped punctuation stay geometrically accurate). Falls back to [withText] when
+ * [reading] carries no matching per-character geometry.
+ */
+fun ScreenLine.withReading(reading: LineReading): ScreenLine {
+    if (isExact) return this
+    val ctcBoxes = reading.charBoxes
+    if (ctcBoxes != null && ctcBoxes.size == reading.text.length && reading.text.isNotEmpty()) {
+        val updatedBounds = if (vertical) {
+            val top = ctcBoxes.minOf { it.top }
+            val bottom = ctcBoxes.maxOf { it.bottom }.coerceAtLeast(top + 1)
+            Box(bounds.left, top, bounds.right, bottom)
+        } else {
+            val left = ctcBoxes.minOf { it.left }
+            val right = ctcBoxes.maxOf { it.right }.coerceAtLeast(left + 1)
+            Box(left, bounds.top, right, bounds.bottom)
+        }
+        return copy(text = reading.text, bounds = updatedBounds, charBoxes = ctcBoxes)
+    }
+    return withText(reading.text)
+}
+
 /** [screen] with the text of line [index] replaced, or [screen] itself when there is no such line. */
 fun ScreenText.withLineText(index: Int, text: String): ScreenText {
     val line = lines.getOrNull(index) ?: return this
     if (line.isExact) return this
     return copy(lines = lines.toMutableList().also { it[index] = line.withText(text) })
+}
+
+/** [screen] with line [index] replaced by [reading] (text + optional CTC char boxes). */
+fun ScreenText.withLineReading(index: Int, reading: LineReading): ScreenText {
+    val line = lines.getOrNull(index) ?: return this
+    if (line.isExact) return this
+    return copy(lines = lines.toMutableList().also { it[index] = line.withReading(reading) })
 }
 
 /**
