@@ -12,8 +12,6 @@ import android.app.ActivityOptions
 import android.app.KeyguardManager
 import android.app.Notification
 import android.content.BroadcastReceiver
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.ComponentCallbacks2
 import android.content.Context
 import android.content.Intent
@@ -21,7 +19,6 @@ import android.content.IntentFilter
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.hardware.display.DisplayManager
-import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.provider.Settings
@@ -32,10 +29,7 @@ import android.util.Log
 import android.view.Display
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
-import android.view.accessibility.AccessibilityNodeInfo
-import android.view.accessibility.AccessibilityWindowInfo
 import android.widget.Toast
-import androidx.core.content.FileProvider
 import com.gaten.app.captions.CaptionProjectionActivity
 import com.gaten.app.captions.LiveCaptionService
 import com.gaten.app.data.BitmapRepository
@@ -59,8 +53,10 @@ import com.gaten.app.rn.GatenBridgeEmitter
 import com.gaten.app.trigger.BottomScreenshotWidget
 import com.gaten.app.trigger.FloatingTriggerButton
 import com.gaten.app.trigger.TriggerPreferences
-import java.io.File
-import java.io.FileOutputStream
+import java.io.ByteArrayOutputStream
+import java.net.HttpURLConnection
+import java.net.URL
+import kotlin.math.roundToInt
 import com.gaten.app.ui.captions.CaptionScreenCapturer
 import com.gaten.app.ui.captions.CaptionScreenshotResult
 import com.gaten.app.ui.captions.CaptionWindowController
@@ -669,17 +665,17 @@ class GatenAccessibilityService : AccessibilityService() {
         bottomScreenshotWidget = BottomScreenshotWidget(
             serviceContext = this,
             display = secondary,
-            onSnap = { displayId, onDone -> captureTopScreenToPaste(displayId, onDone) }
+            onSnap = { _, onDone -> captureTopScreenToPiRoam(onDone) }
         ).also { it.show() }
     }
 
     /**
-     * Captures the top display (`Display.DEFAULT_DISPLAY`), writes it to a FileProvider PNG URI,
-     * puts that URI on the system clipboard, grants URI read permission to the active bottom-screen
-     * app (and Gemini / IME), and pastes it directly into whatever textbox is focused on
-     * [bottomDisplayId].
+     * Captures the top display (`Display.DEFAULT_DISPLAY`), encodes a crisp JPEG, and POSTs it
+     * directly to the on-device Pi Roam `saten.snap` plugin (`http://127.0.0.1:8799/x/saten.snap/shot`),
+     * which attaches the screenshot to the active session and submits the turn immediately without
+     * touching the clipboard or soft keyboard.
      */
-    private fun captureTopScreenToPaste(bottomDisplayId: Int, onDone: (Boolean) -> Unit) {
+    private fun captureTopScreenToPiRoam(onDone: (Boolean) -> Unit) {
         if (!serviceConnected || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             onDone(false)
             return
@@ -701,19 +697,13 @@ class GatenAccessibilityService : AccessibilityService() {
                                     mainHandler.post { onDone(false) }
                                     return@execute
                                 }
-                                val uri = try {
-                                    saveSharedScreenshot(bitmap)
+                                val jpegBytes = try {
+                                    encodeSnapJpeg(bitmap)
                                 } finally {
                                     bitmap.recycle()
                                 }
-                                mainHandler.post {
-                                    if (uri == null) {
-                                        onDone(false)
-                                    } else {
-                                        val ok = pasteScreenshotIntoDisplay(bottomDisplayId, uri)
-                                        onDone(ok)
-                                    }
-                                }
+                                val ok = jpegBytes != null && postScreenshotToPiRoam(jpegBytes)
+                                mainHandler.post { onDone(ok) }
                             }
                         }
 
@@ -737,146 +727,56 @@ class GatenAccessibilityService : AccessibilityService() {
         }
     }
 
-    private fun saveSharedScreenshot(bitmap: Bitmap): Uri? = try {
-        val dir = File(cacheDir, "shared_screenshots").apply { mkdirs() }
-        // Keep cache bounded to the most recent 5 screenshots.
-        dir.listFiles()?.sortedByDescending { it.lastModified() }?.drop(4)?.forEach { it.delete() }
-        val file = File(dir, "snap_${System.currentTimeMillis()}.png")
-        FileOutputStream(file).use { out ->
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+    private fun encodeSnapJpeg(bitmap: Bitmap): ByteArray? = try {
+        val maxSide = PI_ROAM_SNAP_MAX_SIDE
+        val scaled = if (bitmap.width > maxSide || bitmap.height > maxSide) {
+            val scale = maxSide.toFloat() / maxOf(bitmap.width, bitmap.height)
+            Bitmap.createScaledBitmap(
+                bitmap,
+                (bitmap.width * scale).roundToInt().coerceAtLeast(1),
+                (bitmap.height * scale).roundToInt().coerceAtLeast(1),
+                true
+            )
+        } else {
+            bitmap
         }
-        FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
+        try {
+            val out = ByteArrayOutputStream()
+            scaled.compress(Bitmap.CompressFormat.JPEG, PI_ROAM_SNAP_JPEG_QUALITY, out)
+            out.toByteArray()
+        } finally {
+            if (scaled !== bitmap) scaled.recycle()
+        }
     } catch (e: Exception) {
-        Log.w(TAG, "Failed to save shared screenshot", e)
+        Log.w(TAG, "Failed to encode screenshot JPEG", e)
         null
     }
 
-    private fun pasteScreenshotIntoDisplay(bottomDisplayId: Int, contentUri: Uri): Boolean {
-        // 1. Copy image URI to system clipboard so it is always available in Gboard / any app.
-        val clip = ClipData.newUri(contentResolver, "Top Screen", contentUri)
-        getSystemService(ClipboardManager::class.java)?.setPrimaryClip(clip)
-
-        // 2. Locate focused editable textbox and foreground package on the bottom display.
-        val (targetPkg, editNode) = findEditableTargetOnDisplay(bottomDisplayId)
-
-        // 3. Grant URI read permission to the active app, IME, and Gemini packages.
-        val grantTargets = linkedSetOf<String>()
-        targetPkg?.let { grantTargets.add(it) }
-        inputMethodPackage?.let { grantTargets.add(it) }
-        grantTargets.add("com.google.android.apps.bard")
-        grantTargets.add("com.google.android.googlequicksearchbox")
-        for (pkg in grantTargets) {
-            try {
-                grantUriPermission(pkg, contentUri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            } catch (_: Exception) {
+    private fun postScreenshotToPiRoam(jpegBytes: ByteArray): Boolean {
+        var conn: HttpURLConnection? = null
+        return try {
+            conn = (URL(PI_ROAM_SNAP_URL).openConnection() as HttpURLConnection).apply {
+                requestMethod = "POST"
+                doOutput = true
+                connectTimeout = 5_000
+                readTimeout = 20_000
+                setRequestProperty("Content-Type", "image/jpeg")
+                setRequestProperty("X-Saten-Snap", "1")
+                setFixedLengthStreamingMode(jpegBytes.size)
             }
-        }
-
-        // 4. Attempt direct Accessibility ACTION_PASTE into the focused textbox.
-        var pasted = false
-        if (editNode != null) {
-            try {
-                if (!editNode.isFocused) {
-                    editNode.performAction(AccessibilityNodeInfo.ACTION_FOCUS)
-                }
-                pasted = editNode.performAction(AccessibilityNodeInfo.ACTION_PASTE)
-                Log.d(
-                    TAG,
-                    "Bottom snap paste -> pkg=$targetPkg class=${editNode.className} pasted=$pasted uri=$contentUri"
-                )
-            } catch (e: Exception) {
-                Log.w(TAG, "ACTION_PASTE failed on $targetPkg", e)
-            } finally {
-                @Suppress("DEPRECATION")
-                editNode.recycle()
-            }
-        } else {
-            Log.d(TAG, "Bottom snap: no editable node found on display $bottomDisplayId (pkg=$targetPkg)")
-        }
-
-        // 5. Fallback for Gemini if ACTION_PASTE failed or no editable node had focus: share
-        // directly to Gemini on the same bottom display so the image attaches into the prompt box.
-        if (!pasted && (targetPkg == "com.google.android.apps.bard" || targetPkg == "com.google.android.googlequicksearchbox")) {
-            return shareImageToGeminiOnDisplay(bottomDisplayId, contentUri)
-        }
-        return true
-    }
-
-    private fun shareImageToGeminiOnDisplay(displayId: Int, contentUri: Uri): Boolean = try {
-        val intent = Intent(Intent.ACTION_SEND).apply {
-            type = "image/png"
-            setPackage("com.google.android.apps.bard")
-            putExtra(Intent.EXTRA_STREAM, contentUri)
-            clipData = ClipData.newUri(contentResolver, "Top Screen", contentUri)
-            addFlags(
-                Intent.FLAG_GRANT_READ_URI_PERMISSION or
-                    Intent.FLAG_ACTIVITY_NEW_TASK or
-                    Intent.FLAG_ACTIVITY_SINGLE_TOP
-            )
-        }
-        val opts = ActivityOptions.makeBasic().setLaunchDisplayId(displayId).toBundle()
-        startActivity(intent, opts)
-        Log.d(TAG, "Bottom snap: shared image directly to Gemini on display $displayId")
-        true
-    } catch (e: Exception) {
-        Log.w(TAG, "Failed to share screenshot to Gemini on display $displayId", e)
-        false
-    }
-
-    private fun findEditableTargetOnDisplay(displayId: Int): Pair<String?, AccessibilityNodeInfo?> {
-        val displayWindows: List<AccessibilityWindowInfo> = try {
-            windowsOnAllDisplays.get(displayId).orEmpty()
+            conn.outputStream.use { it.write(jpegBytes) }
+            val code = conn.responseCode
+            val body = (if (code in 200..299) conn.inputStream else conn.errorStream)
+                ?.bufferedReader()?.use { it.readText() }
+                .orEmpty()
+            Log.d(TAG, "Pi Roam snap POST -> HTTP $code (${jpegBytes.size} B): $body")
+            code in 200..299
         } catch (e: Exception) {
-            Log.w(TAG, "windowsOnAllDisplays unavailable", e)
-            emptyList()
+            Log.w(TAG, "Failed to POST screenshot to Pi Roam at $PI_ROAM_SNAP_URL", e)
+            false
+        } finally {
+            conn?.disconnect()
         }
-
-        var foregroundPkg: String? = null
-        var fallbackEditable: AccessibilityNodeInfo? = null
-
-        for (win in displayWindows) {
-            if (win.type != AccessibilityWindowInfo.TYPE_APPLICATION) continue
-            val root = win.root ?: continue
-            val pkg = root.packageName?.toString()
-            if (pkg == null || pkg == packageName || pkg == "com.android.systemui") {
-                @Suppress("DEPRECATION")
-                root.recycle()
-                continue
-            }
-            if (foregroundPkg == null) foregroundPkg = pkg
-
-            val focused = root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
-            if (focused != null && focused.isEditable) {
-                @Suppress("DEPRECATION")
-                fallbackEditable?.recycle()
-                @Suppress("DEPRECATION")
-                root.recycle()
-                return pkg to focused
-            }
-            @Suppress("DEPRECATION")
-            focused?.recycle()
-
-            if (fallbackEditable == null) {
-                fallbackEditable = findFirstEditable(root)
-            }
-            @Suppress("DEPRECATION")
-            root.recycle()
-        }
-        return foregroundPkg to fallbackEditable
-    }
-
-    private fun findFirstEditable(node: AccessibilityNodeInfo): AccessibilityNodeInfo? {
-        if (node.isEditable && node.isVisibleToUser) {
-            return AccessibilityNodeInfo.obtain(node)
-        }
-        for (i in 0 until node.childCount) {
-            val child = node.getChild(i) ?: continue
-            val found = findFirstEditable(child)
-            @Suppress("DEPRECATION")
-            child.recycle()
-            if (found != null) return found
-        }
-        return null
     }
 
     /**
@@ -1328,6 +1228,9 @@ class GatenAccessibilityService : AccessibilityService() {
     companion object {
         private const val TAG = "Gaten"
         private const val SETTINGS_PAGE_CAPTION_STYLE = "caption-style"
+        private const val PI_ROAM_SNAP_URL = "http://127.0.0.1:8799/x/saten.snap/shot"
+        private const val PI_ROAM_SNAP_MAX_SIDE = 1280
+        private const val PI_ROAM_SNAP_JPEG_QUALITY = 88
 
         var instance: GatenAccessibilityService? = null
             private set

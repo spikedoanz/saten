@@ -28,12 +28,11 @@ import kotlin.math.roundToInt
  * Minimal, strictly square, draggable floating screenshot button anchored on the secondary
  * (bottom) display of dual-screen devices such as the AYN Thor.
  *
- * Uses `TYPE_ACCESSIBILITY_OVERLAY` + `FLAG_NOT_FOCUSABLE` so tapping it never steals keyboard or
- * input focus from Gemini or any other chat/text box on the bottom screen.
+ * Uses `TYPE_ACCESSIBILITY_OVERLAY` + `FLAG_NOT_FOCUSABLE` so tapping it never steals focus or
+ * pops up the soft keyboard.
  *
- * Flow on tap: captures the top display (`Display.DEFAULT_DISPLAY`), copies the PNG content URI to
- * the clipboard, grants read permission to the active bottom-screen app, and pastes / attaches it
- * directly into the currently focused textbox.
+ * Flow on tap: captures the top display (`Display.DEFAULT_DISPLAY`) and POSTs it directly to
+ * on-device Pi Roam (`saten.snap`), attaching the screenshot and submitting the turn immediately.
  */
 class BottomScreenshotWidget(
     private val serviceContext: Context,
@@ -85,7 +84,7 @@ class BottomScreenshotWidget(
         }
 
         val view = SnapButtonView(displayContext).apply {
-            contentDescription = "Screenshot top screen and paste"
+            contentDescription = "Send top screen to Pi Roam"
             setOnTouchListener(DragAndTapListener(lp))
         }
 
