@@ -25,29 +25,34 @@ internal class LookupSheetStateGate {
     private var listening = false
 
     /** A new session starts: nothing is remembered and JS is not listening yet. */
+    @Synchronized
     fun attach() {
         latest = null
         listening = false
     }
 
     /** The session is gone: forget both the pending state and the ready mark. */
+    @Synchronized
     fun detach() = attach()
 
     /**
      * Records [state] as the latest. Returns it when JS is already listening — the caller emits it —
      * or null when it is still loading, in which case [ready] will flush it later.
      */
+    @Synchronized
     fun publish(state: Any?): Any? {
         latest = state
         return if (listening) state else null
     }
 
     /** JS is listening now. Returns the latest state to flush, or null when there is none yet. */
+    @Synchronized
     fun ready(): Any? {
         listening = true
         return latest
     }
 
     /** The latest state, for a read that arrives out of band. */
+    @Synchronized
     fun current(): Any? = latest
 }

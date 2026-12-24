@@ -8,9 +8,12 @@
 package com.gaten.app
 
 import android.accessibilityservice.AccessibilityService
+import android.app.ActivityOptions
 import android.app.KeyguardManager
 import android.app.Notification
 import android.content.BroadcastReceiver
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ComponentCallbacks2
 import android.content.Context
 import android.content.Intent
@@ -18,6 +21,7 @@ import android.content.IntentFilter
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.hardware.display.DisplayManager
+import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.provider.Settings
@@ -28,7 +32,10 @@ import android.util.Log
 import android.view.Display
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
 import android.widget.Toast
+import androidx.core.content.FileProvider
 import com.gaten.app.captions.CaptionProjectionActivity
 import com.gaten.app.captions.LiveCaptionService
 import com.gaten.app.data.BitmapRepository
@@ -49,8 +56,11 @@ import com.gaten.app.ocr.OcrModels
 import com.gaten.app.ocr.TinygradOcrEngine
 import com.gaten.app.rn.AccessibilityReturn
 import com.gaten.app.rn.GatenBridgeEmitter
+import com.gaten.app.trigger.BottomScreenshotWidget
 import com.gaten.app.trigger.FloatingTriggerButton
 import com.gaten.app.trigger.TriggerPreferences
+import java.io.File
+import java.io.FileOutputStream
 import com.gaten.app.ui.captions.CaptionScreenCapturer
 import com.gaten.app.ui.captions.CaptionScreenshotResult
 import com.gaten.app.ui.captions.CaptionWindowController
@@ -118,6 +128,7 @@ class GatenAccessibilityService : AccessibilityService() {
     private lateinit var mediaPauser: MediaPauser
     private var captionController: CaptionWindowController? = null
     private var floatingButton: FloatingTriggerButton? = null
+    private var bottomScreenshotWidget: BottomScreenshotWidget? = null
     /** True once the system has connected the service; only then may a window be added. */
     private var serviceConnected = false
     /** True while the screen receiver is registered, so it is unregistered exactly once. */
@@ -162,17 +173,26 @@ class GatenAccessibilityService : AccessibilityService() {
     private val windowManager by lazy { getSystemService(WindowManager::class.java) }
 
     private val displayListener = object : DisplayManager.DisplayListener {
-        override fun onDisplayAdded(displayId: Int) {}
+        override fun onDisplayAdded(displayId: Int) {
+            if (displayId != Display.DEFAULT_DISPLAY) syncBottomScreenshotWidget()
+        }
 
         override fun onDisplayRemoved(displayId: Int) {
             if (displayId == Display.DEFAULT_DISPLAY) {
                 cancelLookup()
                 syncFloatingButton()
+            } else if (bottomScreenshotWidget?.displayId == displayId) {
+                bottomScreenshotWidget?.hide()
+                bottomScreenshotWidget = null
             }
         }
 
         override fun onDisplayChanged(displayId: Int) {
-            if (displayId == Display.DEFAULT_DISPLAY) checkDisplayGeometry(resources.configuration)
+            if (displayId == Display.DEFAULT_DISPLAY) {
+                checkDisplayGeometry(resources.configuration)
+            } else {
+                syncBottomScreenshotWidget()
+            }
         }
     }
 
@@ -185,15 +205,22 @@ class GatenAccessibilityService : AccessibilityService() {
                     // new may start while the screen is off: the button goes down with it.
                     cancelLookup()
                     floatingButton?.hide()
+                    bottomScreenshotWidget?.hide()
                 }
 
                 // The screen coming back is not necessarily an unlock, so this is only a chance to
                 // put the button back where the state allows it; USER_PRESENT is the reliable one.
-                Intent.ACTION_SCREEN_ON -> syncFloatingButton()
+                Intent.ACTION_SCREEN_ON -> {
+                    syncFloatingButton()
+                    syncBottomScreenshotWidget()
+                }
 
                 // User present means the keyguard was dismissed: that is an unlock, never a lock, so
                 // it only restores the button — never the lookup that a lock took down.
-                Intent.ACTION_USER_PRESENT -> syncFloatingButton()
+                Intent.ACTION_USER_PRESENT -> {
+                    syncFloatingButton()
+                    syncBottomScreenshotWidget()
+                }
             }
         }
     }
@@ -242,6 +269,7 @@ class GatenAccessibilityService : AccessibilityService() {
             displayListenerRegistered = true
         }
         syncFloatingButton()
+        syncBottomScreenshotWidget()
         // Preload tinygrad Adreno OpenCL runtime & weights once so lookups never stall or spike CPU.
         TinygradOcrEngine.preloadAsync(this)
         if (captionController == null) {
@@ -323,6 +351,8 @@ class GatenAccessibilityService : AccessibilityService() {
         unregisterDisplayListener()
         cancelLookup()
         floatingButton?.hide()
+        bottomScreenshotWidget?.hide()
+        bottomScreenshotWidget = null
         captionController?.destroy()
         captionController = null
         // A service on its way out does not need the OCR models, the largest thing the process
@@ -348,6 +378,8 @@ class GatenAccessibilityService : AccessibilityService() {
         accessibilityPass?.second?.cancel()
         accessibilityPass = null
         floatingButton?.hide()
+        bottomScreenshotWidget?.hide()
+        bottomScreenshotWidget = null
         captionController?.destroy()
         captionController = null
         mediaPauser.release()
@@ -611,6 +643,240 @@ class GatenAccessibilityService : AccessibilityService() {
         } else {
             floatingButton?.hide()
         }
+    }
+
+    /**
+     * Keeps the floating screenshot-to-paste widget attached on the secondary (bottom) display
+     * whenever one is available and the device is unlocked.
+     */
+    private fun syncBottomScreenshotWidget() {
+        if (!serviceConnected || !admissionAllowed()) {
+            bottomScreenshotWidget?.hide()
+            return
+        }
+        val secondary = displayManager.displays.firstOrNull { it.displayId != Display.DEFAULT_DISPLAY }
+        if (secondary == null) {
+            bottomScreenshotWidget?.hide()
+            bottomScreenshotWidget = null
+            return
+        }
+        val existing = bottomScreenshotWidget
+        if (existing != null && existing.displayId == secondary.displayId) {
+            if (!existing.isShowing) existing.show()
+            return
+        }
+        existing?.hide()
+        bottomScreenshotWidget = BottomScreenshotWidget(
+            serviceContext = this,
+            display = secondary,
+            onSnap = { displayId, onDone -> captureTopScreenToPaste(displayId, onDone) }
+        ).also { it.show() }
+    }
+
+    /**
+     * Captures the top display (`Display.DEFAULT_DISPLAY`), writes it to a FileProvider PNG URI,
+     * puts that URI on the system clipboard, grants URI read permission to the active bottom-screen
+     * app (and Gemini / IME), and pastes it directly into whatever textbox is focused on
+     * [bottomDisplayId].
+     */
+    private fun captureTopScreenToPaste(bottomDisplayId: Int, onDone: (Boolean) -> Unit) {
+        if (!serviceConnected || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            onDone(false)
+            return
+        }
+        val hidTopBubble = floatingButton?.isShowing == true
+        if (hidTopBubble) floatingButton?.hide()
+
+        val doShot = Runnable {
+            try {
+                takeScreenshot(
+                    Display.DEFAULT_DISPLAY,
+                    screenshotCallbacks,
+                    object : TakeScreenshotCallback {
+                        override fun onSuccess(screenshot: ScreenshotResult) {
+                            if (hidTopBubble) syncFloatingButton()
+                            executor.execute {
+                                val bitmap = copyScreenshotBitmap(screenshot)
+                                if (bitmap == null) {
+                                    mainHandler.post { onDone(false) }
+                                    return@execute
+                                }
+                                val uri = try {
+                                    saveSharedScreenshot(bitmap)
+                                } finally {
+                                    bitmap.recycle()
+                                }
+                                mainHandler.post {
+                                    if (uri == null) {
+                                        onDone(false)
+                                    } else {
+                                        val ok = pasteScreenshotIntoDisplay(bottomDisplayId, uri)
+                                        onDone(ok)
+                                    }
+                                }
+                            }
+                        }
+
+                        override fun onFailure(errorCode: Int) {
+                            Log.w(TAG, "Bottom-widget screenshot failed: errorCode=$errorCode")
+                            if (hidTopBubble) syncFloatingButton()
+                            onDone(false)
+                        }
+                    }
+                )
+            } catch (e: Exception) {
+                Log.w(TAG, "Bottom-widget screenshot threw", e)
+                if (hidTopBubble) syncFloatingButton()
+                onDone(false)
+            }
+        }
+        if (hidTopBubble) {
+            mainHandler.postDelayed(doShot, 40L)
+        } else {
+            doShot.run()
+        }
+    }
+
+    private fun saveSharedScreenshot(bitmap: Bitmap): Uri? = try {
+        val dir = File(cacheDir, "shared_screenshots").apply { mkdirs() }
+        // Keep cache bounded to the most recent 5 screenshots.
+        dir.listFiles()?.sortedByDescending { it.lastModified() }?.drop(4)?.forEach { it.delete() }
+        val file = File(dir, "snap_${System.currentTimeMillis()}.png")
+        FileOutputStream(file).use { out ->
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+        }
+        FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
+    } catch (e: Exception) {
+        Log.w(TAG, "Failed to save shared screenshot", e)
+        null
+    }
+
+    private fun pasteScreenshotIntoDisplay(bottomDisplayId: Int, contentUri: Uri): Boolean {
+        // 1. Copy image URI to system clipboard so it is always available in Gboard / any app.
+        val clip = ClipData.newUri(contentResolver, "Top Screen", contentUri)
+        getSystemService(ClipboardManager::class.java)?.setPrimaryClip(clip)
+
+        // 2. Locate focused editable textbox and foreground package on the bottom display.
+        val (targetPkg, editNode) = findEditableTargetOnDisplay(bottomDisplayId)
+
+        // 3. Grant URI read permission to the active app, IME, and Gemini packages.
+        val grantTargets = linkedSetOf<String>()
+        targetPkg?.let { grantTargets.add(it) }
+        inputMethodPackage?.let { grantTargets.add(it) }
+        grantTargets.add("com.google.android.apps.bard")
+        grantTargets.add("com.google.android.googlequicksearchbox")
+        for (pkg in grantTargets) {
+            try {
+                grantUriPermission(pkg, contentUri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            } catch (_: Exception) {
+            }
+        }
+
+        // 4. Attempt direct Accessibility ACTION_PASTE into the focused textbox.
+        var pasted = false
+        if (editNode != null) {
+            try {
+                if (!editNode.isFocused) {
+                    editNode.performAction(AccessibilityNodeInfo.ACTION_FOCUS)
+                }
+                pasted = editNode.performAction(AccessibilityNodeInfo.ACTION_PASTE)
+                Log.d(
+                    TAG,
+                    "Bottom snap paste -> pkg=$targetPkg class=${editNode.className} pasted=$pasted uri=$contentUri"
+                )
+            } catch (e: Exception) {
+                Log.w(TAG, "ACTION_PASTE failed on $targetPkg", e)
+            } finally {
+                @Suppress("DEPRECATION")
+                editNode.recycle()
+            }
+        } else {
+            Log.d(TAG, "Bottom snap: no editable node found on display $bottomDisplayId (pkg=$targetPkg)")
+        }
+
+        // 5. Fallback for Gemini if ACTION_PASTE failed or no editable node had focus: share
+        // directly to Gemini on the same bottom display so the image attaches into the prompt box.
+        if (!pasted && (targetPkg == "com.google.android.apps.bard" || targetPkg == "com.google.android.googlequicksearchbox")) {
+            return shareImageToGeminiOnDisplay(bottomDisplayId, contentUri)
+        }
+        return true
+    }
+
+    private fun shareImageToGeminiOnDisplay(displayId: Int, contentUri: Uri): Boolean = try {
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "image/png"
+            setPackage("com.google.android.apps.bard")
+            putExtra(Intent.EXTRA_STREAM, contentUri)
+            clipData = ClipData.newUri(contentResolver, "Top Screen", contentUri)
+            addFlags(
+                Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                    Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+            )
+        }
+        val opts = ActivityOptions.makeBasic().setLaunchDisplayId(displayId).toBundle()
+        startActivity(intent, opts)
+        Log.d(TAG, "Bottom snap: shared image directly to Gemini on display $displayId")
+        true
+    } catch (e: Exception) {
+        Log.w(TAG, "Failed to share screenshot to Gemini on display $displayId", e)
+        false
+    }
+
+    private fun findEditableTargetOnDisplay(displayId: Int): Pair<String?, AccessibilityNodeInfo?> {
+        val displayWindows: List<AccessibilityWindowInfo> = try {
+            windowsOnAllDisplays.get(displayId).orEmpty()
+        } catch (e: Exception) {
+            Log.w(TAG, "windowsOnAllDisplays unavailable", e)
+            emptyList()
+        }
+
+        var foregroundPkg: String? = null
+        var fallbackEditable: AccessibilityNodeInfo? = null
+
+        for (win in displayWindows) {
+            if (win.type != AccessibilityWindowInfo.TYPE_APPLICATION) continue
+            val root = win.root ?: continue
+            val pkg = root.packageName?.toString()
+            if (pkg == null || pkg == packageName || pkg == "com.android.systemui") {
+                @Suppress("DEPRECATION")
+                root.recycle()
+                continue
+            }
+            if (foregroundPkg == null) foregroundPkg = pkg
+
+            val focused = root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
+            if (focused != null && focused.isEditable) {
+                @Suppress("DEPRECATION")
+                fallbackEditable?.recycle()
+                @Suppress("DEPRECATION")
+                root.recycle()
+                return pkg to focused
+            }
+            @Suppress("DEPRECATION")
+            focused?.recycle()
+
+            if (fallbackEditable == null) {
+                fallbackEditable = findFirstEditable(root)
+            }
+            @Suppress("DEPRECATION")
+            root.recycle()
+        }
+        return foregroundPkg to fallbackEditable
+    }
+
+    private fun findFirstEditable(node: AccessibilityNodeInfo): AccessibilityNodeInfo? {
+        if (node.isEditable && node.isVisibleToUser) {
+            return AccessibilityNodeInfo.obtain(node)
+        }
+        for (i in 0 until node.childCount) {
+            val child = node.getChild(i) ?: continue
+            val found = findFirstEditable(child)
+            @Suppress("DEPRECATION")
+            child.recycle()
+            if (found != null) return found
+        }
+        return null
     }
 
     /**

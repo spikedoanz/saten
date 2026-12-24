@@ -53,6 +53,8 @@
          permission comes along with the API library. No network is involved: this is on-device IPC. -->
     <queries>
         <package android:name="com.ichi2.anki" />
+        <package android:name="com.google.android.apps.bard" />
+        <package android:name="com.google.android.googlequicksearchbox" />
     </queries>
 
     <!-- MainActivity's portrait lock makes the build imply android.hardware.screen.portrait as a

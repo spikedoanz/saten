@@ -14,6 +14,9 @@ plugins {
 }
 
 val playBundle = providers.gradleProperty("playBundle").map { it.toBoolean() }.getOrElse(false)
+val reactAbis = providers.gradleProperty("reactNativeArchitectures")
+    .map { raw -> raw.split(",").map(String::trim).filter(String::isNotEmpty) }
+    .getOrElse(listOf("arm64-v8a", "armeabi-v7a", "x86_64"))
 
 android {
     namespace = "com.gaten.app"
@@ -42,6 +45,15 @@ android {
         
         androidResources {
             localeFilters += "en"
+        }
+
+        if (!playBundle) {
+            externalNativeBuild {
+                cmake {
+                    abiFilters.clear()
+                    abiFilters.addAll(reactAbis)
+                }
+            }
         }
     }
 
@@ -98,7 +110,7 @@ android {
         abi {
             isEnable = !playBundle
             reset()
-            include("arm64-v8a", "armeabi-v7a", "x86_64")
+            include(*reactAbis.toTypedArray())
             isUniversalApk = false
         }
     }

@@ -3,4 +3,7 @@
     <cache-path
         name="anki_media_share"
         path="anki_media_share/" />
+    <cache-path
+        name="shared_screenshots"
+        path="shared_screenshots/" />
 </paths>

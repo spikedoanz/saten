@@ -104,6 +104,11 @@ object LookupSheetHost {
         }
         val surface: ReactSurface = reactHost.createSurface(themedContext, MODULE_NAME, initialProps)
         val view = surface.view ?: return null
+        // Attach the session's actions and reset the publish/ready handshake BEFORE starting the
+        // surface: on a warm ReactHost, JS runs and calls `bridge.ready()` within ~1 ms, which
+        // would race with an `attach()` placed after `surface.start()`.
+        visible = view
+        GatenLookupSheetModule.attach(hostActions)
         // Resume the shared host before starting the surface; this session holds it open until stop.
         ReactHostLifecycle.onSheetSessionOpened(reactHost)
         surface.start()
@@ -117,9 +122,6 @@ object LookupSheetHost {
                 surface.stop()
                 ReactHostLifecycle.onSheetSessionClosed()
             }
-        }.also {
-            visible = view
-            GatenLookupSheetModule.attach(hostActions)
         }
     }
 

@@ -242,32 +242,25 @@ internal fun buildResultForAnnotatedWord(
     tapped: AnnotatedWord
 ): LookupResult {
     val line = annotations.lines[tapped.lineIndex]
-    val sourceWords = line?.words ?: listOf(tapped)
-    val touchedIdx = sourceWords.indexOfFirst {
-        it.word.start == tapped.word.start && it.word.end == tapped.word.end
-    }.coerceAtLeast(0)
-
-    val enriched = sourceWords.map { item ->
-        val extracted = SentenceExtractor.extract(
-            screen.lines,
-            item.lineIndex,
-            item.word.start,
-            item.word.end,
-            annotations.repairedTexts
-        )
-        item.word.copy(
-            context = extracted.text.ifEmpty { line?.text ?: item.word.surface },
-            start = if (extracted.text.isNotEmpty()) extracted.targetStart else item.word.start,
-            end = if (extracted.text.isNotEmpty()) extracted.targetEnd else item.word.end,
-            sentenceBoxes = extracted.boxes
-        )
-    }
+    val extracted = SentenceExtractor.extract(
+        screen.lines,
+        tapped.lineIndex,
+        tapped.word.start,
+        tapped.word.end,
+        annotations.repairedTexts
+    )
+    val enriched = tapped.word.copy(
+        context = extracted.text.ifEmpty { line?.text ?: tapped.word.surface },
+        start = if (extracted.text.isNotEmpty()) extracted.targetStart else tapped.word.start,
+        end = if (extracted.text.isNotEmpty()) extracted.targetEnd else tapped.word.end,
+        sentenceBoxes = extracted.boxes
+    )
 
     return LookupResult(
         ocrText = line?.text ?: tapped.word.surface,
-        words = enriched,
+        words = listOf(enriched),
         highlightBoxes = listOf(tapped.box),
-        touchedIndex = touchedIdx
+        touchedIndex = 0
     )
 }
 

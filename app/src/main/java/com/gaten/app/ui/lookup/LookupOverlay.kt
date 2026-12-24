@@ -136,7 +136,7 @@ private val TapTolerance = 24.dp
  * How long the RN sheet surface stays mounted after it is told to hide, so the panel's own
  * Reanimated exit can play before the touch-consuming root view is taken down.
  */
-private const val EXIT_WINDOW_MS = 320L
+private const val EXIT_WINDOW_MS = 180L
 
 /**
  * How long a settled rail message stays up before the next one replaces it, or the rail goes. The
@@ -584,6 +584,21 @@ fun LookupOverlay(
         closing = true
     }
 
+    /** Dismiss the word popup and return to the active Saten scan frame. */
+    fun selectAgain() {
+        if (closing) return
+        lookupJob?.cancel()
+        selectedWord = null
+        frozenBox = null
+        textHighlights = emptyList()
+        pendingTap = null
+        phase = Phase.Selecting
+        sheetState.targetState = false
+        if (annotations == null || annotations?.words?.isEmpty() == true) {
+            showNotice(instruction(scanState))
+        }
+    }
+
     // Suspend until the dictionary has finished opening (or failed).
     suspend fun awaitRepo(): JmdictRepository? {
         val current = repoState
@@ -595,7 +610,9 @@ fun LookupOverlay(
         return (settled as? RepoState.Ready)?.repo
     }
 
-    BackHandler { close() }
+    BackHandler {
+        if (phase == Phase.Result) selectAgain() else close()
+    }
 
     /** Turn a finished lasso into a lookup; degenerate gestures are ignored. */
     fun startLookup() {
@@ -774,21 +791,6 @@ fun LookupOverlay(
         }
     }
 
-    /** Fresh lasso: drop the selection, back to selecting. The result stays for the exit. */
-    fun selectAgain() {
-        if (closing) return
-        lookupJob?.cancel()
-        selectedWord = null
-        frozenBox = null
-        textHighlights = emptyList()
-        pendingTap = null
-        phase = Phase.Selecting
-        sheetState.targetState = false
-        if (annotations == null || annotations?.words?.isEmpty() == true) {
-            showNotice(instruction(scanState))
-        }
-    }
-
     // Replays the tap buffered before the index existed, through the same indexed `onTap`, so its
     // line and phrase resolve identically; consumes it once, and only for an index that holds lines
     // while the overlay is still selecting. A still-scanning index is left untouched.
@@ -888,27 +890,15 @@ fun LookupOverlay(
                 )
             }
 
-            // The sheet body itself is React Native. One surface per displayed result session is
-            // mounted on the application's shared React host and driven by published state; the
-            // native overlay keeps the frozen frame, the lasso, the rail and the accessibility
-            // window. Nothing mounts RN while the reader is still selecting or a crop is being
-            // read — the surface appears with the first resolved result and stays through the
-            // sheet's own exit so the panel can slide away instead of blinking out.
-            if (sheetPresent) {
-                LookupSheetView(
-                    sessionKey = displayedResultSession,
-                    result = result,
-                    phaseVisible = phase == Phase.Result,
-                    modifier = Modifier.fillMaxSize(),
-                    onClose = { close() },
-                    onSelectAgain = { selectAgain() },
-                    onTextEntryActive = onTextEntryActive,
-                    onReady = {},
-                    // The overlay never offered WaniKani settings navigation; the reused reference
-                    // pages hide that affordance, so this is never called from the sheet.
-                    onOpenSettingsPage = {}
-                )
-            }
+            // Compact, strictly square native Compose word popup — instant open/close, single-word
+            // only, and dismissing it returns to the Saten scan frame instead of closing the overlay.
+            CompactWordPopup(
+                visible = phase == Phase.Result && !closing,
+                result = result,
+                screenshot = screenshot,
+                onDismissPopup = { selectAgain() },
+                modifier = Modifier.fillMaxSize()
+            )
         }
     }
 }
