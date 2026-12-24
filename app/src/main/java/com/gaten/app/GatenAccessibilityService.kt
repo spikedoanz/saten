@@ -680,50 +680,37 @@ class GatenAccessibilityService : AccessibilityService() {
             onDone(false)
             return
         }
-        val hidTopBubble = floatingButton?.isShowing == true
-        if (hidTopBubble) floatingButton?.hide()
-
-        val doShot = Runnable {
-            try {
-                takeScreenshot(
-                    Display.DEFAULT_DISPLAY,
-                    screenshotCallbacks,
-                    object : TakeScreenshotCallback {
-                        override fun onSuccess(screenshot: ScreenshotResult) {
-                            if (hidTopBubble) syncFloatingButton()
-                            executor.execute {
-                                val bitmap = copyScreenshotBitmap(screenshot)
-                                if (bitmap == null) {
-                                    mainHandler.post { onDone(false) }
-                                    return@execute
-                                }
-                                val jpegBytes = try {
-                                    encodeSnapJpeg(bitmap)
-                                } finally {
-                                    bitmap.recycle()
-                                }
-                                val ok = jpegBytes != null && postScreenshotToPiRoam(jpegBytes)
-                                mainHandler.post { onDone(ok) }
+        try {
+            takeScreenshot(
+                Display.DEFAULT_DISPLAY,
+                screenshotCallbacks,
+                object : TakeScreenshotCallback {
+                    override fun onSuccess(screenshot: ScreenshotResult) {
+                        executor.execute {
+                            val bitmap = copyScreenshotBitmap(screenshot)
+                            if (bitmap == null) {
+                                mainHandler.post { onDone(false) }
+                                return@execute
                             }
-                        }
-
-                        override fun onFailure(errorCode: Int) {
-                            Log.w(TAG, "Bottom-widget screenshot failed: errorCode=$errorCode")
-                            if (hidTopBubble) syncFloatingButton()
-                            onDone(false)
+                            val jpegBytes = try {
+                                encodeSnapJpeg(bitmap)
+                            } finally {
+                                bitmap.recycle()
+                            }
+                            val ok = jpegBytes != null && postScreenshotToPiRoam(jpegBytes)
+                            mainHandler.post { onDone(ok) }
                         }
                     }
-                )
-            } catch (e: Exception) {
-                Log.w(TAG, "Bottom-widget screenshot threw", e)
-                if (hidTopBubble) syncFloatingButton()
-                onDone(false)
-            }
-        }
-        if (hidTopBubble) {
-            mainHandler.postDelayed(doShot, 40L)
-        } else {
-            doShot.run()
+
+                    override fun onFailure(errorCode: Int) {
+                        Log.w(TAG, "Bottom-widget screenshot failed: errorCode=$errorCode")
+                        onDone(false)
+                    }
+                }
+            )
+        } catch (e: Exception) {
+            Log.w(TAG, "Bottom-widget screenshot threw", e)
+            onDone(false)
         }
     }
 
