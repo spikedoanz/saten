@@ -14,10 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
@@ -37,6 +34,7 @@ import com.gaten.app.ocr.withText
 import com.gaten.app.ui.overlay.ViewMapping
 import kotlin.math.hypot
 import kotlin.math.max
+import kotlin.math.roundToInt
 
 /** One segmented Japanese word positioned in bitmap pixels. */
 internal data class AnnotatedWord(
@@ -289,28 +287,27 @@ private fun unionCharBoxes(charBoxes: List<Box>, start: Int, end: Int): Box? {
 }
 
 /**
- * Draws Yomitan-style segmented `[word]` chips and crisp translucent furigana ruby pills directly
- * over the frozen game frame. Touches pass through to [LassoLayer] underneath.
+ * Draws strictly square dimmed regions over detected Japanese words (no outline boxes) and
+ * translucent, strictly square furigana ruby bands over kanji. Touches pass through to
+ * [LassoLayer] underneath.
  */
 @Composable
 internal fun ScreenAnnotationsLayer(
     annotations: ScreenAnnotations,
     mapping: ViewMapping,
     selectedWord: AnnotatedWord?,
+    style: OverlayStyle,
     modifier: Modifier = Modifier
 ) {
     val primary = MaterialTheme.colorScheme.primary
     val density = LocalDensity.current
 
-    val wordBorderStroke = remember(density) { Stroke(width = with(density) { 1.dp.toPx() }) }
-    val selectedBorderStroke = remember(density) { Stroke(width = with(density) { 2.dp.toPx() }) }
-    val wordCornerPx = with(density) { 4.dp.toPx() }
+    val selectedBorderStroke = remember(density) { Stroke(width = with(density) { 1.5.dp.toPx() }) }
     val wordGapPx = with(density) { 1.5.dp.toPx() }
     val wordPadY = with(density) { 1.dp.toPx() }
 
-    val pillRadiusPx = with(density) { 4.dp.toPx() }
-    val pillPadH = with(density) { 4.dp.toPx() }
-    val pillPadV = with(density) { 1.5.dp.toPx() }
+    val pillPadH = with(density) { 3.dp.toPx() }
+    val pillPadV = with(density) { 1.dp.toPx() }
     val pillGapPx = with(density) { 2.dp.toPx() }
     val edgeMarginPx = with(density) { 4.dp.toPx() }
     val minFuriPx = with(density) { 10.dp.toPx() }
@@ -320,20 +317,11 @@ internal fun ScreenAnnotationsLayer(
 
     val pillFillPaint = remember {
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.FILL
-            color = 0xD811141B.toInt()
-        }
-    }
-    val pillBorderPaint = remember(density) {
-        Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.STROKE
-            strokeWidth = with(density) { 0.75.dp.toPx() }
-            color = 0x48FFFFFF
+            setStyle(Paint.Style.FILL)
         }
     }
     val furiTextPaint = remember {
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = 0xFFF5F8FF.toInt()
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
             textAlign = Paint.Align.CENTER
         }
@@ -341,12 +329,10 @@ internal fun ScreenAnnotationsLayer(
     val pillRect = remember { RectF() }
 
     Canvas(modifier = modifier.fillMaxSize()) {
-        val corner = CornerRadius(wordCornerPx, wordCornerPx)
-        val idleFill = Color(0x1C0E1420)
-        val idleBorder = Color(0x88A8C7FA)
-        val selectedFill = primary.copy(alpha = 0.28f)
+        val wordDimColor = Color.Black.copy(alpha = style.wordDimAlpha)
+        val selectedFill = primary.copy(alpha = 0.24f)
 
-        // Pass 1: Section off every detected Japanese [word] with crisp, non-overlapping borders.
+        // Pass 1: Strictly square dimmed regions over detected Japanese words (no outline boxes).
         for (item in annotations.words) {
             val viewRect = mapping.toView(item.box)
             val isSelected = selectedWord != null &&
@@ -354,7 +340,7 @@ internal fun ScreenAnnotationsLayer(
                 item.word.start == selectedWord.word.start &&
                 item.word.end == selectedWord.word.end
 
-            // Inset slightly along the reading axis so adjacent [word1] [word2] clearly separate.
+            // Tiny gap along reading axis so adjacent dimmed words remain cleanly separated.
             val insetX = if (!item.vertical && viewRect.width > wordGapPx * 4f) wordGapPx else 0f
             val insetY = if (item.vertical && viewRect.height > wordGapPx * 4f) wordGapPx else -wordPadY
             val chip = Rect(
@@ -365,22 +351,35 @@ internal fun ScreenAnnotationsLayer(
             )
             if (chip.width <= 1f || chip.height <= 1f) continue
 
-            drawRoundRect(
-                color = if (isSelected) selectedFill else idleFill,
-                topLeft = chip.topLeft,
-                size = chip.size,
-                cornerRadius = corner
-            )
-            drawRoundRect(
-                color = if (isSelected) primary else idleBorder,
-                topLeft = chip.topLeft,
-                size = chip.size,
-                cornerRadius = corner,
-                style = if (isSelected) selectedBorderStroke else wordBorderStroke
-            )
+            if (isSelected) {
+                drawRect(
+                    color = selectedFill,
+                    topLeft = chip.topLeft,
+                    size = chip.size
+                )
+                drawRect(
+                    color = primary,
+                    topLeft = chip.topLeft,
+                    size = chip.size,
+                    style = selectedBorderStroke
+                )
+            } else if (style.wordDimAlpha > 0.001f) {
+                drawRect(
+                    color = wordDimColor,
+                    topLeft = chip.topLeft,
+                    size = chip.size
+                )
+            }
         }
 
-        // Pass 2: Draw crisp furigana ruby pills above horizontal kanji (or right of vertical kanji).
+        // Pass 2: Strictly square, translucent furigana ruby labels so overlapped text stays legible.
+        if (!style.showFurigana) return@Canvas
+
+        val bgAlphaByte = (style.furiganaBgAlpha * 255f).roundToInt().coerceIn(0, 255)
+        val textAlphaByte = (style.furiganaTextAlpha * 255f).roundToInt().coerceIn(0, 255)
+        pillFillPaint.color = (bgAlphaByte shl 24) or 0x000A0C10
+        furiTextPaint.color = (textAlphaByte shl 24) or 0x00F4F7FF
+
         val native = drawContext.canvas.nativeCanvas
         val canvasW = size.width
         val canvasH = size.height
@@ -412,8 +411,9 @@ internal fun ScreenAnnotationsLayer(
                     centerX + pillW / 2f,
                     pillTop + pillH
                 )
-                native.drawRoundRect(pillRect, pillRadiusPx, pillRadiusPx, pillFillPaint)
-                native.drawRoundRect(pillRect, pillRadiusPx, pillRadiusPx, pillBorderPaint)
+                if (bgAlphaByte > 0) {
+                    native.drawRect(pillRect, pillFillPaint)
+                }
                 native.drawText(
                     furi.reading,
                     centerX,
@@ -440,8 +440,9 @@ internal fun ScreenAnnotationsLayer(
                     .coerceIn(edgeMarginPx, max(edgeMarginPx, canvasH - edgeMarginPx - pillH))
 
                 pillRect.set(pillLeft, pillTop, pillLeft + pillW, pillTop + pillH)
-                native.drawRoundRect(pillRect, pillRadiusPx, pillRadiusPx, pillFillPaint)
-                native.drawRoundRect(pillRect, pillRadiusPx, pillRadiusPx, pillBorderPaint)
+                if (bgAlphaByte > 0) {
+                    native.drawRect(pillRect, pillFillPaint)
+                }
 
                 val cx = pillRect.centerX()
                 var y = pillRect.top + pillPadV - fm.ascent

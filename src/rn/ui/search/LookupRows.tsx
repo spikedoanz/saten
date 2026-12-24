@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     paddingLeft: spacing.s,
     paddingRight: 10,
-    borderRadius: 999,
+    borderRadius: 0,
   },
   countText: {fontVariant: ["tabular-nums"]},
 });

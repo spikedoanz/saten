@@ -53,17 +53,17 @@ export const CARD_ELEVATION = 0;
  * over the content it covers. */
 export const FLOATING_BAR_ELEVATION = 8;
 
-/** The shared corner vocabulary: brand artwork, controls and contained surfaces. */
+/** Strictly square corner vocabulary across surfaces, cards, chips, and buttons (no squircles). */
 export const shape = {
-  small: 14,
-  medium: 20,
-  large: 20,
-  brandTile: 10,
-  settingsIcon: 11,
-  empty: 12,
-  button: 13,
-  settings: 17,
-  navActive: 15,
+  small: 0,
+  medium: 0,
+  large: 0,
+  brandTile: 0,
+  settingsIcon: 0,
+  empty: 0,
+  button: 0,
+  settings: 0,
+  navActive: 0,
 } as const;
 
 /** The custom bottom bar track height, before the bottom safe-area inset is added. */

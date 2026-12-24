@@ -78,6 +78,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -808,6 +809,8 @@ fun LookupOverlay(
         // and the highlight boxes are placed in — so the panel can be placed against the word it
         // explains.
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val overlayStyle by remember(context) { OverlayStylePreferences.flow(context) }
+                .collectAsState()
             val hasLiveAnnotations = annotations != null &&
                 (annotations!!.words.isNotEmpty() || annotations!!.furigana.isNotEmpty())
             LassoLayer(
@@ -818,6 +821,7 @@ fun LookupOverlay(
                 interactive = phase == Phase.Selecting && !closing,
                 showingResult = phase == Phase.Result,
                 hasAnnotations = hasLiveAnnotations,
+                screenDimAlpha = overlayStyle.screenDimAlpha,
                 // A drag takes the instruction away at once; a lasso that produced nothing puts it
                 // back, so the rail is never left blank just because a gesture ended.
                 onLassoStart = {
@@ -842,6 +846,7 @@ fun LookupOverlay(
                     annotations = liveAnnotations,
                     mapping = mapping,
                     selectedWord = if (phase == Phase.Result) selectedWord else null,
+                    style = overlayStyle,
                     modifier = Modifier.fillMaxSize()
                 )
             }
@@ -974,7 +979,7 @@ private fun OverlayCloseButton(onClick: () -> Unit) {
                     )
                 }
             }
-            .clip(CircleShape)
+            .clip(RectangleShape)
             .semantics { role = Role.Button }
             .clickable(onClickLabel = label, onClick = onClick)
     ) {
@@ -982,9 +987,9 @@ private fun OverlayCloseButton(onClick: () -> Unit) {
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .size(CloseDiskSize)
-                .shadow(6.dp, CircleShape)
-                .background(colors.surface, CircleShape)
-                .border(1.dp, colors.outlineVariant, CircleShape)
+                .shadow(6.dp, RectangleShape)
+                .background(colors.surface, RectangleShape)
+                .border(1.dp, colors.outlineVariant, RectangleShape)
         ) {
             Icon(
                 imageVector = Icons.Rounded.Close,

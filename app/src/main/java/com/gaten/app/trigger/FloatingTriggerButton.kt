@@ -20,8 +20,10 @@ import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Typeface
+import android.graphics.drawable.ClipDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -40,11 +42,15 @@ import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.SeekBar
 import android.widget.TextView
 import androidx.compose.ui.graphics.toArgb
 import com.gaten.app.R
 import com.gaten.app.ui.Feedback
 import com.gaten.app.ui.FeedbackHaptic
+import com.gaten.app.ui.lookup.OverlayStyle
+import com.gaten.app.ui.lookup.OverlayStylePreferences
+import kotlin.math.roundToInt
 import com.gaten.app.ui.theme.DarkError
 import com.gaten.app.ui.theme.LightError
 import com.gaten.app.ui.theme.Motion
@@ -976,9 +982,7 @@ class FloatingTriggerButton(
                 magnetized = false
                 longPressTriggered = false
                 mainHandler.removeCallbacks(triggerLongPress)
-                if (!closeMode && onToggleCaptions != null) {
-                    mainHandler.postDelayed(triggerLongPress, longPressTimeoutMs)
-                }
+                mainHandler.postDelayed(triggerLongPress, longPressTimeoutMs)
                 bubbleView?.animate()?.scaleX(BUBBLE_PRESS_SCALE)?.scaleY(BUBBLE_PRESS_SCALE)
                     ?.setDuration(Motion.SHORT.toLong())
                     ?.setInterpolator { Motion.pressEasing.transform(it) }
@@ -1281,7 +1285,7 @@ class FloatingTriggerButton(
     }
 
     private fun onLongPress() {
-        if (fadingOut || dragging || closeMode || view == null || onToggleCaptions == null) return
+        if (fadingOut || dragging || view == null) return
         longPressTriggered = true
         wake()
         bubbleView?.animate()?.scaleX(1f)?.scaleY(1f)
@@ -1292,54 +1296,279 @@ class FloatingTriggerButton(
         showQuickTray()
     }
 
+    /**
+     * Strictly square, dark monochrome quick settings panel triggered by holding the floating
+     * AssistiveTouch circle. Works both idle and while an overlay scan is live on screen so dim
+     * and furigana opacity sliders update in real time.
+     */
     private fun showQuickTray() {
-        if (view == null || closeMode || onToggleCaptions == null) return
+        if (view == null) return
         removeTrayNow()
         val bubbleParams = params ?: return
-        val neutral = gatenNeutrals(isDark())
-        val pillBackground = GradientDrawable().apply {
+
+        val bgColor = 0xEB111318.toInt()
+        val borderColor = 0x48FFFFFF
+        val textPrimary = 0xFFF2F4F8.toInt()
+        val textMuted = 0xB0C2C8D4.toInt()
+        val btnBg = 0xFF1C2029.toInt()
+        val btnActiveBg = 0xFF343B4A.toInt()
+        val strokePx1 = (1f * density).toInt().coerceAtLeast(1)
+
+        fun squareBox(fill: Int, stroke: Int = borderColor) = GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
-            cornerRadius = 22f * density
-            setColor(neutral.surface.toArgb())
-            setStroke((1f * density).toInt().coerceAtLeast(1), neutral.outline.toArgb())
+            cornerRadius = 0f
+            setColor(fill)
+            setStroke(strokePx1, stroke)
         }
-        val divider = View(context).apply {
-            background = GradientDrawable().apply {
-                setColor(neutral.outline.toArgb())
+
+        val panelWidthPx = (264f * density).toInt()
+        val pad = (12f * density).toInt()
+
+        val style0 = OverlayStylePreferences.current(context)
+        val sliders = ArrayList<Pair<SeekBar, () -> Int>>()
+        var furiToggleBtn: TextView? = null
+
+        fun syncToggleLabel(on: Boolean) {
+            furiToggleBtn?.apply {
+                text = if (on) "FURI: ON" else "FURI: OFF"
+                background = squareBox(if (on) btnActiveBg else btnBg)
             }
-            layoutParams = LinearLayout.LayoutParams(
-                (1f * density).toInt().coerceAtLeast(1),
-                (20f * density).toInt()
+        }
+
+        fun buildSliderRow(
+            label: String,
+            minPct: Int,
+            maxPct: Int,
+            initialPct: Int,
+            readPct: () -> Int,
+            onChangePct: (Int) -> Unit
+        ): LinearLayout {
+            val pctLabel = TextView(context).apply {
+                text = "$initialPct%"
+                setTextColor(textPrimary)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+                typeface = Typeface.MONOSPACE
+            }
+            val titleRow = LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                addView(TextView(context).apply {
+                    text = label
+                    setTextColor(textMuted)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+                    typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                })
+                addView(pctLabel)
+            }
+
+            // Strictly square SeekBar track and thumb (no rounded pills/circles).
+            val trackH = (4f * density).toInt().coerceAtLeast(2)
+            val bgTrack = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 0f
+                setColor(0xFF2B303B.toInt())
+                setSize(-1, trackH)
+            }
+            val fgTrack = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 0f
+                setColor(0xFFD8DEE9.toInt())
+                setSize(-1, trackH)
+            }
+            val progressLayers = LayerDrawable(
+                arrayOf(bgTrack, ClipDrawable(fgTrack, Gravity.START, ClipDrawable.HORIZONTAL))
             ).apply {
-                gravity = Gravity.CENTER_VERTICAL
+                setId(0, android.R.id.background)
+                setId(1, android.R.id.progress)
+            }
+            val squareThumb = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 0f
+                setColor(0xFFF4F6FA.toInt())
+                setStroke(strokePx1, 0xFF111318.toInt())
+                setSize((10f * density).toInt(), (16f * density).toInt())
+            }
+
+            val seekBar = SeekBar(context).apply {
+                max = maxPct - minPct
+                progress = (initialPct - minPct).coerceIn(0, max)
+                progressDrawable = progressLayers
+                thumb = squareThumb
+                splitTrack = false
+                setPadding((6f * density).toInt(), (6f * density).toInt(), (6f * density).toInt(), (6f * density).toInt())
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                    override fun onProgressChanged(sb: SeekBar?, value: Int, fromUser: Boolean) {
+                        val pct = minPct + value
+                        pctLabel.text = "$pct%"
+                        if (fromUser) onChangePct(pct)
+                    }
+                    override fun onStartTrackingTouch(sb: SeekBar?) {}
+                    override fun onStopTrackingTouch(sb: SeekBar?) {}
+                })
+            }
+            sliders.add(seekBar to { (readPct() - minPct).coerceIn(0, maxPct - minPct) })
+
+            return LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = (6f * density).toInt() }
+                addView(titleRow)
+                addView(seekBar)
             }
         }
-        val lookupButton = buildTrayButton(
-            text = context.getString(R.string.bubble_tray_lookup),
-            textColor = neutral.onSurface.toArgb()
-        ) {
-            feedback?.haptic(FeedbackHaptic.Tick)
-            hideQuickTray()
-            onTrigger()
-        }
-        val captionsButton = buildTrayButton(
-            text = context.getString(R.string.bubble_tray_captions),
-            textColor = neutral.onSurface.toArgb()
-        ) {
-            feedback?.haptic(FeedbackHaptic.Tick)
-            hideQuickTray()
-            onToggleCaptions?.invoke()
-        }
-        val tray = LinearLayout(context).apply {
+
+        fun squareActionButton(label: String, bg: Int = btnBg, onClick: () -> Unit): TextView =
+            TextView(context).apply {
+                text = label
+                gravity = Gravity.CENTER
+                setTextColor(textPrimary)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+                typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                background = squareBox(bg)
+                setPadding((8f * density).toInt(), (7f * density).toInt(), (8f * density).toInt(), (7f * density).toInt())
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                setOnClickListener {
+                    feedback?.haptic(FeedbackHaptic.Tick)
+                    onClick()
+                }
+            }
+
+        val headerRow = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = pillBackground
-            elevation = BUBBLE_ELEVATION_DP * density
-            val pad = (4f * density).toInt()
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            addView(TextView(context).apply {
+                text = "SATEN OVERLAY"
+                setTextColor(textPrimary)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+                letterSpacing = 0.08f
+                typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            })
+            addView(TextView(context).apply {
+                text = "✕"
+                gravity = Gravity.CENTER
+                setTextColor(textMuted)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+                background = squareBox(btnBg)
+                val sz = (24f * density).toInt()
+                layoutParams = LinearLayout.LayoutParams(sz, sz)
+                setOnClickListener {
+                    feedback?.haptic(FeedbackHaptic.Tick)
+                    hideQuickTray()
+                    scheduleIdle()
+                }
+            })
+        }
+
+        val divider = View(context).apply {
+            setBackgroundColor(0x28FFFFFF)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                strokePx1
+            ).apply { topMargin = (8f * density).toInt(); bottomMargin = (2f * density).toInt() }
+        }
+
+        val furiBtn = squareActionButton(
+            if (style0.showFurigana) "FURI: ON" else "FURI: OFF",
+            if (style0.showFurigana) btnActiveBg else btnBg
+        ) {
+            val next = OverlayStylePreferences.update(context) { it.copy(showFurigana = !it.showFurigana) }
+            syncToggleLabel(next.showFurigana)
+        }
+        furiToggleBtn = furiBtn
+
+        val resetBtn = squareActionButton("RESET") {
+            val reset = OverlayStylePreferences.reset(context)
+            for ((sb, reader) in sliders) sb.progress = reader()
+            syncToggleLabel(reset.showFurigana)
+        }
+
+        val doneBtn = squareActionButton("DONE", btnActiveBg) {
+            hideQuickTray()
+            scheduleIdle()
+        }
+
+        val gapSmall = (6f * density).toInt()
+        (resetBtn.layoutParams as LinearLayout.LayoutParams).marginStart = gapSmall
+        (doneBtn.layoutParams as LinearLayout.LayoutParams).marginStart = gapSmall
+
+        val actionsRow = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = (10f * density).toInt() }
+            addView(furiBtn)
+            addView(resetBtn)
+            addView(doneBtn)
+        }
+
+        val tray = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            background = squareBox(bgColor)
+            elevation = 0f
             setPadding(pad, pad, pad, pad)
-            addView(lookupButton)
+            addView(headerRow)
             addView(divider)
-            addView(captionsButton)
+            addView(
+                buildSliderRow(
+                    label = "Word dim",
+                    minPct = 0,
+                    maxPct = 75,
+                    initialPct = (style0.wordDimAlpha * 100f).roundToInt(),
+                    readPct = { (OverlayStylePreferences.current(context).wordDimAlpha * 100f).roundToInt() }
+                ) { pct ->
+                    OverlayStylePreferences.update(context) { it.copy(wordDimAlpha = pct / 100f) }
+                }
+            )
+            addView(
+                buildSliderRow(
+                    label = "Furigana bg",
+                    minPct = 0,
+                    maxPct = 85,
+                    initialPct = (style0.furiganaBgAlpha * 100f).roundToInt(),
+                    readPct = { (OverlayStylePreferences.current(context).furiganaBgAlpha * 100f).roundToInt() }
+                ) { pct ->
+                    OverlayStylePreferences.update(context) { it.copy(furiganaBgAlpha = pct / 100f) }
+                }
+            )
+            addView(
+                buildSliderRow(
+                    label = "Furigana text",
+                    minPct = 25,
+                    maxPct = 100,
+                    initialPct = (style0.furiganaTextAlpha * 100f).roundToInt(),
+                    readPct = { (OverlayStylePreferences.current(context).furiganaTextAlpha * 100f).roundToInt() }
+                ) { pct ->
+                    OverlayStylePreferences.update(context) { it.copy(furiganaTextAlpha = pct / 100f) }
+                }
+            )
+            addView(
+                buildSliderRow(
+                    label = "Screen dim",
+                    minPct = 0,
+                    maxPct = 50,
+                    initialPct = (style0.screenDimAlpha * 100f).roundToInt(),
+                    readPct = { (OverlayStylePreferences.current(context).screenDimAlpha * 100f).roundToInt() }
+                ) { pct ->
+                    OverlayStylePreferences.update(context) { it.copy(screenDimAlpha = pct / 100f) }
+                }
+            )
+            addView(actionsRow)
             setOnTouchListener { _, event ->
                 if (event.actionMasked == MotionEvent.ACTION_OUTSIDE) {
                     hideQuickTray()
@@ -1351,10 +1580,10 @@ class FloatingTriggerButton(
             }
         }
         tray.measure(
-            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+            View.MeasureSpec.makeMeasureSpec(panelWidthPx, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
         )
-        val trayWidth = tray.measuredWidth
+        val trayWidth = panelWidthPx
         val trayHeight = tray.measuredHeight
         val usable = usableDisplayBounds()
         val gapPx = (8f * density).toInt()
@@ -1372,13 +1601,14 @@ class FloatingTriggerButton(
         val maxY = (usable.bottom - edgeMarginPx - trayHeight).coerceAtLeast(usable.top + edgeMarginPx)
         val clampedY = (bubbleCenterY - trayHeight / 2).coerceIn(usable.top + edgeMarginPx, maxY)
         val layoutParams = overlayParams(clampedX to clampedY).apply {
+            width = trayWidth
             flags = (flags or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH) and
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS.inv()
         }
         try {
             tray.alpha = 0f
-            tray.scaleX = 0.92f
-            tray.scaleY = 0.92f
+            tray.scaleX = 0.96f
+            tray.scaleY = 0.96f
             windowManager.addView(tray, layoutParams)
             trayView = tray
             trayParams = layoutParams
@@ -1390,7 +1620,6 @@ class FloatingTriggerButton(
                 .setInterpolator { Motion.emphasizedDecelerate.transform(it) }
                 .start()
             mainHandler.removeCallbacks(autoHideTray)
-            mainHandler.postDelayed(autoHideTray, TRAY_IDLE_MS)
         } catch (e: RuntimeException) {
             trayView = null
             trayParams = null

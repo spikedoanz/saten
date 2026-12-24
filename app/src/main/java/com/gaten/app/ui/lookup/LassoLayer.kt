@@ -59,8 +59,8 @@ private val EdgeInnerWidth = 2.dp
 private val EdgeResultOuterWidth = 3.dp
 private val EdgeResultInnerWidth = 1.dp
 
-/** How far the clear region's corners are rounded out of the dim, in dp. */
-private val SelectionCorner = 4.dp
+/** Strictly square selection corners (no squircles). */
+private val SelectionCorner = 0.dp
 
 /**
  * The dim over everything outside the selection. The veil is the one colour in the overlay that is
@@ -75,9 +75,9 @@ private const val LoopFillAlpha = 0.18f
 /** Opacity of the accent tint over the characters the lasso selected, once it is released. */
 private const val TextHighlightAlpha = 0.28f
 
-/** How far the selected-text highlight is rounded, and how far it stands off the glyphs, in dp. */
-private val HighlightCorner = 6.dp
-private val HighlightPadding = 4.dp
+/** Strictly square highlight corners and padding, in dp. */
+private val HighlightCorner = 0.dp
+private val HighlightPadding = 2.dp
 
 /**
  * Even-odd point-in-polygon test: true when ([x], [y]) is inside the closed loop through [polygon].
@@ -175,6 +175,7 @@ fun LassoLayer(
     interactive: Boolean,
     showingResult: Boolean,
     hasAnnotations: Boolean = false,
+    screenDimAlpha: Float = 0f,
     onLassoStart: (Offset) -> Unit,
     onLassoUpdate: (Offset) -> Unit,
     onLassoEnd: () -> Unit,
@@ -199,20 +200,16 @@ fun LassoLayer(
     val liveTrail = remember { Path() }
     remember(points) { trailInto(liveTrail, points) }
 
-    // The clear region's rounded hole: the whole canvas less the box, as one even-odd path. Rebuilt
-    // only when the selection or the canvas changes; empty while there is no selection to cut.
-    val cornerPx = with(LocalDensity.current) { SelectionCorner.toPx() }
+    // The clear region's square hole: the whole canvas less the box, as one even-odd path.
     val scrimPath = remember { Path().apply { fillType = PathFillType.EvenOdd } }
-    remember(viewSize, box, cornerPx) {
+    remember(viewSize, box) {
         scrimPath.reset()
         val hole = box
         if (hole != null && viewSize.width > 0 && viewSize.height > 0) {
             scrimPath.addRect(
                 Rect(Offset.Zero, Size(viewSize.width.toFloat(), viewSize.height.toFloat()))
             )
-            scrimPath.addRoundRect(
-                RoundRect(hole, CornerRadius(cornerPx.coerceAtMost(minOf(hole.width, hole.height) / 2f)))
-            )
+            scrimPath.addRect(hole)
         }
     }
 
@@ -266,18 +263,14 @@ fun LassoLayer(
 
         val scrim = Color.Black.copy(alpha = ScrimAlpha)
         if (textHighlights.isNotEmpty()) {
-            // Released: the loop and the dim are gone, and only the characters the lasso read are
-            // marked, each line as one rounded block in the reader's accent.
-            val corner = CornerRadius(HighlightCorner.toPx())
+            // Strictly square highlight blocks over selected glyphs.
             val pad = HighlightPadding.toPx()
             for (rect in textHighlights) {
-                // A little air around the glyphs, so the block never sits tight against the text.
                 val padded = rect.inflate(pad)
-                drawRoundRect(
+                drawRect(
                     color = primary.copy(alpha = TextHighlightAlpha),
                     topLeft = padded.topLeft,
-                    size = padded.size,
-                    cornerRadius = corner
+                    size = padded.size
                 )
             }
         } else if (interactive && points.size > 2) {
@@ -285,31 +278,25 @@ fun LassoLayer(
             drawPath(loopScrim, scrim)
             drawPath(liveTrail, primary.copy(alpha = LoopFillAlpha))
         } else if (box == null) {
-            // Keep the frozen game crisp and clear when live word/furigana annotations are displayed.
-            if (hasAnnotations) {
-                drawRect(Color.Black.copy(alpha = 0.08f))
-            } else {
-                drawRect(scrim)
+            // Zero whole-screen dim on activate by default; respects customizable screenDimAlpha.
+            if (screenDimAlpha > 0.001f) {
+                drawRect(Color.Black.copy(alpha = screenDimAlpha))
             }
         } else {
-            // One even-odd fill: the whole canvas less the rounded hole at the selection, so the
-            // frozen pixels the reader chose stay exactly as captured instead of sitting under a
-            // second, softer surface of the app's own.
-            drawPath(scrimPath, scrim)
-            val corner = CornerRadius(cornerPx.coerceAtMost(minOf(box.width, box.height) / 2f))
-            // The selection's own edge, the same two passes as the trail.
-            drawRoundRect(
+            if (screenDimAlpha > 0.001f) {
+                drawPath(scrimPath, Color.Black.copy(alpha = screenDimAlpha))
+            }
+            // Strictly square selection edge.
+            drawRect(
                 color = onPrimary,
                 topLeft = box.topLeft,
                 size = box.size,
-                cornerRadius = corner,
                 style = edgeOuterStroke
             )
-            drawRoundRect(
+            drawRect(
                 color = primary,
                 topLeft = box.topLeft,
                 size = box.size,
-                cornerRadius = corner,
                 style = edgeInnerStroke
             )
         }
