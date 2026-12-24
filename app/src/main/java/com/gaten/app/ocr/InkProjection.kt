@@ -100,7 +100,15 @@ object InkProjection {
      * Returns null when the span is too short for [count] non-empty cells or when [count] is not
      * positive — the caller then falls back to [interpolateCharBoxes].
      */
-    fun charCells(gray: IntArray, w: Int, h: Int, vertical: Boolean, span: Tightened, count: Int): List<IntRange>? {
+    fun charCells(
+        gray: IntArray,
+        w: Int,
+        h: Int,
+        vertical: Boolean,
+        span: Tightened,
+        count: Int,
+        text: String? = null
+    ): List<IntRange>? {
         if (count <= 0) return null
         val length = span.mainEnd - span.mainStart
         if (length < count) return null
@@ -118,14 +126,18 @@ object InkProjection {
             }
         }
         val mean = profile.sum().toDouble() / length
-        val cellSize = length.toDouble() / count
-        val radius = max(1, (cellSize * 0.25).roundToInt())
+        val weights = if (text != null && text.length == count) trimmedCharWeights(text) else null
+        val totalWeight = weights?.sum() ?: count.toDouble()
+        val cellSize = length.toDouble() / totalWeight
+        val radius = max(1, (cellSize * 0.30).roundToInt())
 
         val boundaries = IntArray(count + 1)
         boundaries[0] = span.mainStart
         boundaries[count] = span.mainEnd
+        var cumWeight = 0.0
         for (i in 1 until count) {
-            val even = span.mainStart + i * length / count
+            cumWeight += weights?.get(i - 1) ?: 1.0
+            val even = span.mainStart + (cumWeight * length / totalWeight).roundToInt()
             // Stay strictly between the previous boundary and one pixel per remaining cell.
             val lo = max(even - radius, boundaries[i - 1] + 1)
             val hi = min(even + radius, span.mainEnd - (count - i))

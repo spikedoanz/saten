@@ -29,7 +29,7 @@ object TriggerPreferences {
     const val ACTION_FLOATING_BUTTON_CHANGED = "com.gaten.app.action.FLOATING_BUTTON_CHANGED"
 
     fun floatingButtonEnabled(context: Context): Boolean =
-        prefs(context).getBoolean(KEY_FLOATING_BUTTON, false)
+        prefs(context).getBoolean(KEY_FLOATING_BUTTON, true)
 
     fun setFloatingButtonEnabled(context: Context, enabled: Boolean) {
         prefs(context).edit().putBoolean(KEY_FLOATING_BUTTON, enabled).apply()

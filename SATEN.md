@@ -1,0 +1,38 @@
+# Saten
+
+A handheld-focused fork of [Anurag-Raut/Gaten](https://github.com/Anurag-Raut/Gaten) (GPL-3.0-or-later), tailored for Android gaming handhelds (tested on the **AYN Thor**, Snapdragon 8 Gen 2 / Adreno 740, Android 13).
+
+## Key Changes Over Upstream Gaten (`v0.6.2`)
+
+1. **tinygrad Adreno OpenCL GPU Backend (`app/src/main/jni/tinygrad/`, `TinygradOcrEngine.kt`, `tools/export_ppocr_tinygrad.py`)**
+   - Compiles PP-OCRv6 Medium (`rec.onnx`) ahead-of-time using [tinygrad](https://github.com/tinygrad/tinygrad) with comma.ai-style Adreno OpenCL settings (`IMAGE=2 FLOAT16=1 IMAGE_PITCH_ALIGN=64`), stripping the redundant final 18,959-way `Softmax`, padding the prime classifier width `18959 -> 19008` (divisible by 64), and fusing CTC `argmax` onto the GPU.
+   - Zero-dependency C++17 JNI runner (`libtinygrad_ocr.so`) loads Qualcomm's public `/vendor/lib64/libOpenCL.so` via `dlopen` (declared via `<uses-native-library android:name="libOpenCL.so" android:required="false" />`), executes Phase-0 `image2d_t` weight packing once at startup, caches compiled Adreno ELF binaries on disk (`codeCacheDir/tinygrad_cl`, ~79 ms warm reload), and dispatches across 4 width buckets (`320, 640, 1024, 1280`) sharing a single 38.3 MB `weights.bin`.
+   - Background preload on service connect + 30-minute idle retention eliminates cold stalls and CPU thermal spikes. Falls back cleanly to ONNX Runtime CPU if no tinygrad bundle or OpenCL driver is present.
+2. **Low-Key AssistiveTouch + Instant Yomitan Segmentation & Contextual Furigana (`FloatingTriggerButton.kt`, `ScreenAnnotations.kt`, `LookupOverlay.kt`, `LassoLayer.kt`)**
+   - Translucent iPhone AssistiveTouch-style concentric circle trigger (`38%` idle alpha, enabled by default).
+   - Removes outer screen glowing bars (`EdgeOutline`) and the `"Reading screen..."` status banner (`FloatingStatusRail`).
+   - Immediately segments detected Japanese text into non-overlapping `[word]` chips with paragraph-stitched **Kuromoji IPADIC** contextual furigana (horizontal and vertical tategaki); dictionary popup opens only when you tap a word (jumping straight to that word's tab, with 1-tap AnkiDroid export).
+3. **Pixel-Accurate Character Box Alignment (`InkProjection.kt`, `ScreenText.kt`, `ScreenTextScanner.kt`)**
+   - Accounts for leading/trailing half-ink punctuation (`「『（...` / `」』）。、...`) after ink tightening and full-width PP-OCRv6 re-reads so boxes and furigana center cleanly over glyphs instead of drifting half a character.
+4. **Immersive Fullscreen Preservation (`OverlayWindowController.kt`)**
+   - Keeps `WindowInsets.Type.systemBars()` hidden (`BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE`) on `OverlayRoot` so dismissing the overlay over fullscreen emulators/games never pops up Android's 3-button navigation bar.
+5. **Sideloaded Scoped-Storage Model Loading (`PpOcrPack.kt`, `PpOcrModel.kt`, `RecognitionPreference.kt`)**
+   - Reads tinygrad bundles from `/sdcard/Android/data/com.gaten/files/pp-ocr/tinygrad/` (and ONNX fallback from `pp-ocr/medium/`) with zero `MANAGE_EXTERNAL_STORAGE` requirement.
+
+## Exporting the tinygrad Adreno Bundle
+
+```sh
+PYTHONPATH=/path/to/tinygrad python3 tools/export_ppocr_tinygrad.py \
+    --onnx /path/to/rec.onnx \
+    --out ./tg_ppocr \
+    --widths 320,640,1024,1280 \
+    --image 2
+
+adb shell mkdir -p /sdcard/Android/data/com.gaten/files/pp-ocr/tinygrad
+adb push ./tg_ppocr/model.tgcl ./tg_ppocr/weights.bin /path/to/dict.txt \
+    /sdcard/Android/data/com.gaten/files/pp-ocr/tinygrad/
+```
+
+## License
+
+GPL-3.0-or-later, matching upstream [Anurag-Raut/Gaten](https://github.com/Anurag-Raut/Gaten).

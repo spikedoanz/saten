@@ -29,8 +29,8 @@ import kotlinx.coroutines.launch
 object OcrModels {
     private const val TAG = "GatenOcr"
 
-    /** How long the models may sit unused before they are released. */
-    private const val IDLE_TIMEOUT_MS = 90_000L
+    /** How long the models may sit unused before they are released (kept warm across reading sessions). */
+    private const val IDLE_TIMEOUT_MS = 30 * 60_000L
 
     /** Off the main thread, since releasing closes native sessions and ML Kit bindings. */
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

@@ -473,6 +473,9 @@ fun LookupOverlay(
         val settled = settledForNotice ?: return@LaunchedEffect
         when {
             settled is ScanState.Ready && settled.screen.lines.isEmpty() -> openZeroShell()
+            // When Japanese lines were found, live [word] chips + furigana are drawn immediately;
+            // no nagging "Tap or circle text" banner needed.
+            settled is ScanState.Ready -> Unit
             else -> showNotice(instruction(settled))
         }
     }
@@ -504,14 +507,13 @@ fun LookupOverlay(
     val readScreen by key(reader) { readFlow.collectAsState() }
     val screen = readScreen ?: scannedScreen
 
-    // Read the screen in the background as soon as the index is in, biggest boxes first.
+    // Read every detected line in the background with the selected engine (PP-OCRv6 Medium),
+    // biggest boxes first — including PP-OCRv6 detector boxes that start with empty text.
     LaunchedEffect(reader, refining) {
-        // An index about to be replaced by the exact one is not worth reading ahead.
         if (refining) return@LaunchedEffect
         val current = screen ?: return@LaunchedEffect
-        // Lines the PP detector found carry no text yet: they are read when picked, not ahead.
         reader?.prefetch(
-            prefetchOrder(current).filter { current.lines[it].text.isNotEmpty() && !current.lines[it].isExact }
+            prefetchOrder(current).filter { !current.lines[it].isExact }
         )
     }
 
@@ -527,6 +529,25 @@ fun LookupOverlay(
     val readyRepo = (repoState as? RepoState.Ready)?.repo
     DisposableEffect(readyRepo) {
         onDispose { readyRepo?.close() }
+    }
+
+    // Build Yomitan-style word segments and Kuromoji/JMdict furigana as soon as OCR + JMdict settle.
+    val annotations by produceState<ScreenAnnotations?>(null, screen, readyRepo) {
+        val currentScreen = screen
+        val currentRepo = readyRepo
+        if (currentScreen == null || currentRepo == null) {
+            value = null
+            return@produceState
+        }
+        value = withContext(Dispatchers.Default) {
+            runCatching { buildScreenAnnotations(currentScreen, currentRepo) }
+                .onFailure { Log.w(TAG, "Screen annotation failed", it) }
+                .getOrNull()
+        }
+    }
+    var selectedWord by remember { mutableStateOf<AnnotatedWord?>(null) }
+    val wordTapTolerancePx = with(LocalDensity.current) {
+        (12.dp.toPx() / mapping.minScale).roundToInt()
     }
 
     LaunchedEffect(Unit) { overlayState.targetState = true }
@@ -657,6 +678,39 @@ fun LookupOverlay(
         val tapped = mapping.toBitmap(at.x, at.y)
         val x = tapped.x.toInt()
         val y = tapped.y.toInt()
+
+        // Yomitan-style fast path: if we already segmented the screen into [word] chips + furigana,
+        // tapping a word immediately opens the dictionary popup for that word, while tapping empty
+        // space dismisses the furigana overlay cleanly back to the game.
+        val currentAnnotations = annotations
+        if (currentAnnotations != null && currentAnnotations.words.isNotEmpty()) {
+            val hit = hitTestAnnotatedWord(currentAnnotations, x, y, wordTapTolerancePx)
+            if (hit == null) {
+                Log.d(TAG, "Tap outside segmented words — closing annotation overlay")
+                close()
+                return
+            }
+            Log.d(TAG, "Tap hit segmented word '${hit.word.surface}' on line ${hit.lineIndex}")
+            selectedWord = hit
+            frozenBox = null
+            val viewBox = mapping.toView(hit.box)
+            textHighlights = listOf(viewBox)
+            lookupJob?.cancel()
+            val session = Any()
+            lookupJob = scope.launch {
+                val outcome = withContext(Dispatchers.Default) {
+                    buildResultForAnnotatedWord(live, currentAnnotations, hit)
+                }
+                currentCoroutineContext().ensureActive()
+                result = outcome
+                displayedResultSession = session
+                resultAnchor = viewBox
+                phase = Phase.Result
+                sheetState.targetState = true
+            }
+            return
+        }
+
         val tolerance = tapTolerancePx
         // Hit-test the indexed line bounds without drawing screen-wide box outlines.
         val lineIndex = ScreenHits.hitTestLine(live, x, y, tolerance)
@@ -715,18 +769,15 @@ fun LookupOverlay(
     fun selectAgain() {
         if (closing) return
         lookupJob?.cancel()
+        selectedWord = null
         frozenBox = null
         textHighlights = emptyList()
         pendingTap = null
         phase = Phase.Selecting
         sheetState.targetState = false
-        // Asking for another selection discards everything this lookup had shown: the typed entry and
-        // its provenance, the draft the reader left in search, and the shell a zero index opened. The
-        // search surface goes with it and without its move — there is no panel to land it back on,
-        // because the sheet it was covering is on its way out.
-        // The instruction comes back with the state it belongs to, over the outgoing sheet: the
-        // reader who just asked for another selection should not have to guess the gesture again.
-        showNotice(instruction(scanState))
+        if (annotations == null || annotations?.words?.isEmpty() == true) {
+            showNotice(instruction(scanState))
+        }
     }
 
     // Replays the tap buffered before the index existed, through the same indexed `onTap`, so its
@@ -757,6 +808,8 @@ fun LookupOverlay(
         // and the highlight boxes are placed in — so the panel can be placed against the word it
         // explains.
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val hasLiveAnnotations = annotations != null &&
+                (annotations!!.words.isNotEmpty() || annotations!!.furigana.isNotEmpty())
             LassoLayer(
                 screenshot = screenshot,
                 points = points,
@@ -764,57 +817,36 @@ fun LookupOverlay(
                 textHighlights = textHighlights,
                 interactive = phase == Phase.Selecting && !closing,
                 showingResult = phase == Phase.Result,
+                hasAnnotations = hasLiveAnnotations,
                 // A drag takes the instruction away at once; a lasso that produced nothing puts it
                 // back, so the rail is never left blank just because a gesture ended.
                 onLassoStart = {
                     hideInstruction()
                     // A lasso takes over the gesture: a tap buffered before this must not fire later.
                     pendingTap = null
+                    selectedWord = null
                     points = listOf(it)
                 },
                 onLassoUpdate = { points = points + it },
                 onLassoEnd = { startLookup() },
                 onLassoCancel = {
                     points = emptyList()
-                    showNotice(instruction(scanState))
+                    if (!hasLiveAnnotations) showNotice(instruction(scanState))
                 },
                 onTap = { onTap(it) }
             )
 
-            EdgeOutline(
-                busy = busyText != null,
-                shown = phase != Phase.Result,
-                modifier = Modifier.fillMaxSize()
-            )
-
-            // The rail: opaque paper with a neutral hairline and its own rounded corners, so it reads
-            // over somebody else's screen without borrowing an accent from it. It sits below the real
-            // status-bar and cutout insets — the frozen frame still carries the app's own status bar,
-            // and a rail drawn over the clock reads as broken chrome — and only its opacity animates.
-            AnimatedVisibility(
-                visible = railUp,
-                enter = fadeIn(tween(Motion.SHORT, easing = Motion.emphasized)),
-                exit = fadeOut(tween(Motion.SHORT, easing = Motion.emphasized)),
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .windowInsetsPadding(
-                        WindowInsets.statusBarsIgnoringVisibility
-                            .union(WindowInsets.displayCutout)
-                            .only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
-                    )
-                    .padding(top = Spacing.l)
-            ) {
-                FloatingStatusRail(
-                    text = stringResource(railText),
-                    busy = busyText != null,
-                    glyph = railGlyph,
-                    tone = RailTone.Neutral,
-                    supporting = null,
-                    // The tap miss's own shake rides this layer: zero everywhere else, so the rail
-                    // moves only for a miss and nothing else on the overlay does.
-                    modifier = Modifier.graphicsLayer { translationX = shakeOffset.value }
+            val liveAnnotations = annotations
+            if (liveAnnotations != null && points.isEmpty() && !closing) {
+                ScreenAnnotationsLayer(
+                    annotations = liveAnnotations,
+                    mapping = mapping,
+                    selectedWord = if (phase == Phase.Result) selectedWord else null,
+                    modifier = Modifier.fillMaxSize()
                 )
             }
+
+            // Low-key mode: outer EdgeOutline bars and "Reading screen..." status rail removed.
 
             // The way out that needs no Back button, for a lookup the floating button did not start
             // (that one keeps the button itself up as its close): a round close disk at the bottom

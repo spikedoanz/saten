@@ -202,7 +202,7 @@ object ScreenTextScanner {
         vertical: Boolean,
         bounds: Box
     ): List<Box> {
-        val cells = InkProjection.charCells(gray, crop.width, crop.height, vertical, span, text.length)
+        val cells = InkProjection.charCells(gray, crop.width, crop.height, vertical, span, text.length, text)
             ?: return interpolateCharBoxes(text, bounds, vertical)
         val crossLow: Int
         val crossHigh: Int

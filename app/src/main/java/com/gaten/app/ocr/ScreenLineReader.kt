@@ -219,7 +219,7 @@ class ScreenLineReader(
         private const val TAG = "GatenOcr"
 
         /** How long a gesture waits for one line before falling back to ML Kit's text. */
-        const val READ_TIMEOUT_MS = 2_500L
+        const val READ_TIMEOUT_MS = 6_000L
     }
 }
 

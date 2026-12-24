@@ -143,6 +143,12 @@ android {
     buildFeatures {
         compose = true
     }
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/jni/CMakeLists.txt")
+        }
+    }
 }
 
 // React Native's JS bundling task takes the whole repo root as an input (`react { root = file("..") }`

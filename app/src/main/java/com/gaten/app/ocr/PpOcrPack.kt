@@ -120,6 +120,9 @@ internal object PpOcrPack {
      * handed to ONNX Runtime.
      */
     fun completeDir(context: Context, files: List<PpOcrModel.PackFile>): File? {
+        // Sideloaded local model directory (e.g. /sdcard/Android/data/com.gaten/files/pp-ocr/medium).
+        val localDir = File(context.getExternalFilesDir(null), ASSET_DIR)
+        if (files.all { it.isPresentIn(localDir) }) return localDir
         val manager = manager(context) ?: return null
         val assetsPath = try {
             manager.getPackLocation(PACK_NAME)?.assetsPath()

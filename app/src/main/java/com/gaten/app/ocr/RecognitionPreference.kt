@@ -37,8 +37,8 @@ enum class RecognitionMode(
     }
 
     companion object {
-        /** The default mode: the bundled ML Kit recognizer, ready on a fresh install. */
-        val DEFAULT = ML_KIT
+        /** Default to Enhanced PP-OCRv6 Medium when installed (falls back to ML Kit automatically). */
+        val DEFAULT = PP_MEDIUM
 
         /**
          * The persisted value as a mode. Only the two live ids are known; anything else is migrated

@@ -174,6 +174,7 @@ fun LassoLayer(
     textHighlights: List<Rect>,
     interactive: Boolean,
     showingResult: Boolean,
+    hasAnnotations: Boolean = false,
     onLassoStart: (Offset) -> Unit,
     onLassoUpdate: (Offset) -> Unit,
     onLassoEnd: () -> Unit,
@@ -284,7 +285,12 @@ fun LassoLayer(
             drawPath(loopScrim, scrim)
             drawPath(liveTrail, primary.copy(alpha = LoopFillAlpha))
         } else if (box == null) {
-            drawRect(scrim)
+            // Keep the frozen game crisp and clear when live word/furigana annotations are displayed.
+            if (hasAnnotations) {
+                drawRect(Color.Black.copy(alpha = 0.08f))
+            } else {
+                drawRect(scrim)
+            }
         } else {
             // One even-odd fill: the whole canvas less the rounded hole at the selection, so the
             // frozen pixels the reader chose stay exactly as captured instead of sitting under a

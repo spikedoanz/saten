@@ -103,8 +103,9 @@ object PpOcrModel {
      */
     fun isDetectorInstalled(context: Context): Boolean = detFile(context) != null
 
-    /** True when the pack's complete copy is on disk, which is the only way this engine exists. */
-    fun isInstalled(context: Context): Boolean = dir(context) != null
+    /** True when either the tinygrad GPU bundle or the ONNX pack is on disk. */
+    fun isInstalled(context: Context): Boolean =
+        TinygradOcrEngine.isBundlePresent(context) || dir(context) != null
 
     /**
      * Installs the engine, explicitly requested by the user, by driving Play's own asset-pack fetch.

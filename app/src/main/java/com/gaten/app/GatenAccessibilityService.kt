@@ -46,6 +46,7 @@ import com.gaten.app.media.MediaPauser
 import com.gaten.app.ocr.A11yCollection
 import com.gaten.app.ocr.AccessibilityText
 import com.gaten.app.ocr.OcrModels
+import com.gaten.app.ocr.TinygradOcrEngine
 import com.gaten.app.rn.AccessibilityReturn
 import com.gaten.app.rn.GatenBridgeEmitter
 import com.gaten.app.trigger.FloatingTriggerButton
@@ -241,6 +242,8 @@ class GatenAccessibilityService : AccessibilityService() {
             displayListenerRegistered = true
         }
         syncFloatingButton()
+        // Preload tinygrad Adreno OpenCL runtime & weights once so lookups never stall or spike CPU.
+        TinygradOcrEngine.preloadAsync(this)
         if (captionController == null) {
             captionController = CaptionWindowController(
                 service = this,

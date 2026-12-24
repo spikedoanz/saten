@@ -73,24 +73,56 @@ sealed interface ScanState {
  * [vertical] picks the axis: a tategaki line is cut into horizontal slices down its height (all of
  * them as wide as the line), an ordinary line into vertical slices across its width.
  */
+/**
+ * Visual advance weights for characters inside an ink-tightened line box.
+ *
+ * Opening brackets (`「『（【...`) carry ~half an em of empty leading bearing on the left, and
+ * closing/sentence punctuation (`」』）。、...`) carry ~half an em of empty trailing bearing on the
+ * right. When [InkProjection.tighten] trims the box to the ink strokes, those leading/trailing
+ * edge glyphs occupy ~0.42 em instead of 1.0 em; unweighted division shifts every following glyph
+ * right by half a character.
+ */
+internal fun trimmedCharWeights(text: String): DoubleArray {
+    val weights = DoubleArray(text.length) { i ->
+        val ch = text[i]
+        val code = ch.code
+        when {
+            code in 0x0020..0x007E -> 0.55
+            else -> 1.0
+        }
+    }
+    if (text.isNotEmpty() && isLeadingHalfInkPunct(text.first())) {
+        weights[0] = 0.42
+    }
+    if (text.length > 1 && isTrailingHalfInkPunct(text.last())) {
+        weights[text.lastIndex] = 0.42
+    }
+    return weights
+}
+
+private fun isLeadingHalfInkPunct(ch: Char): Boolean =
+    ch in "「『（【〈《〔［｛“‘"
+
+private fun isTrailingHalfInkPunct(ch: Char): Boolean =
+    ch in "」』）】〉》〕］｝。、．，”’"
+
 fun interpolateCharBoxes(text: String, bounds: Box, vertical: Boolean): List<Box> {
     if (text.isEmpty()) return emptyList()
-
+    val weights = trimmedCharWeights(text)
+    val totalWeight = weights.sum().coerceAtLeast(1e-6)
+    var cum = 0.0
     return List(text.length) { index ->
+        val startFrac = cum / totalWeight
+        cum += weights[index]
+        val endFrac = if (index == text.lastIndex) 1.0 else cum / totalWeight
         if (vertical) {
-            Box(
-                bounds.left,
-                bounds.top + bounds.height * index / text.length,
-                bounds.right,
-                bounds.top + bounds.height * (index + 1) / text.length
-            )
+            val s = bounds.top + (bounds.height * startFrac).toInt()
+            val e = (bounds.top + (bounds.height * endFrac).toInt()).coerceAtLeast(s + 1)
+            Box(bounds.left, s, bounds.right, e.coerceAtMost(bounds.bottom.coerceAtLeast(s + 1)))
         } else {
-            Box(
-                bounds.left + bounds.width * index / text.length,
-                bounds.top,
-                bounds.left + bounds.width * (index + 1) / text.length,
-                bounds.bottom
-            )
+            val s = bounds.left + (bounds.width * startFrac).toInt()
+            val e = (bounds.left + (bounds.width * endFrac).toInt()).coerceAtLeast(s + 1)
+            Box(s, bounds.top, e.coerceAtMost(bounds.right.coerceAtLeast(s + 1)), bounds.bottom)
         }
     }
 }
@@ -118,8 +150,20 @@ fun isFullWidthText(text: String): Boolean = text.isNotEmpty() && text.all { cha
  * `charBoxes.size == text.length`. An exact (accessibility) line, or the same text again, comes back
  * unchanged.
  */
-fun ScreenLine.withText(text: String): ScreenLine =
-    if (isExact || text == this.text) this else copy(text = text, charBoxes = CharBoxAlign.align(this.text, this.charBoxes, text, bounds, vertical))
+fun ScreenLine.withText(text: String): ScreenLine {
+    if (isExact || text == this.text) return this
+    val edgePunctChanged =
+        (text.firstOrNull()?.let(::isLeadingHalfInkPunct) ?: false) !=
+            (this.text.firstOrNull()?.let(::isLeadingHalfInkPunct) ?: false) ||
+        (text.lastOrNull()?.let(::isTrailingHalfInkPunct) ?: false) !=
+            (this.text.lastOrNull()?.let(::isTrailingHalfInkPunct) ?: false)
+    val boxes = if (isFullWidthText(text) && (!isFullWidthText(this.text) || edgePunctChanged)) {
+        interpolateCharBoxes(text, bounds, vertical)
+    } else {
+        CharBoxAlign.align(this.text, this.charBoxes, text, bounds, vertical)
+    }
+    return copy(text = text, charBoxes = boxes)
+}
 
 /** [screen] with the text of line [index] replaced, or [screen] itself when there is no such line. */
 fun ScreenText.withLineText(index: Int, text: String): ScreenText {

@@ -20,6 +20,8 @@ import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.view.WindowInsets
+import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityWindowInfo
 import android.window.OnBackInvokedCallback
@@ -562,13 +564,28 @@ private class OverlayRoot(
 
     private val backCallback = OnBackInvokedCallback { onBack() }
 
+    private fun hideSystemBars() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            windowInsetsController?.apply {
+                systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                hide(WindowInsets.Type.systemBars())
+            }
+        }
+    }
+
     override fun onWindowFocusChanged(hasWindowFocus: Boolean) {
         super.onWindowFocusChanged(hasWindowFocus)
-        if (hasWindowFocus) hadFocus = true else if (hadFocus) onFocusLost(this)
+        if (hasWindowFocus) {
+            hadFocus = true
+            hideSystemBars()
+        } else if (hadFocus) {
+            onFocusLost(this)
+        }
     }
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
+        hideSystemBars()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             findOnBackInvokedDispatcher()?.registerOnBackInvokedCallback(
                 OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCallback

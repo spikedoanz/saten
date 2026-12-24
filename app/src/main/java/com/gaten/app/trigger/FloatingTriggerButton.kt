@@ -13,9 +13,14 @@ import android.animation.ValueAnimator
 import android.content.Context
 import android.content.res.ColorStateList
 import android.content.res.Configuration
+import android.graphics.Canvas
+import android.graphics.ColorFilter
+import android.graphics.Paint
 import android.graphics.PixelFormat
 import android.graphics.Rect
+import android.graphics.RectF
 import android.graphics.Typeface
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Handler
@@ -54,44 +59,25 @@ import kotlin.math.sqrt
 
 private const val TAG = "Gaten"
 
-/** Bubble diameter; the mark sits centred inside on its own ink box. */
-private const val BUBBLE_DP = 48
+/** Bubble diameter — classic iPhone AssistiveTouch floating circle. */
+private const val BUBBLE_DP = 50
 
-/**
- * The Gaten mark's ink box inside the disk, in dp: wider than tall, because its two dakuten sit to
- * the right of the letter. The disk's padding centres this box on the 48 dp circle, not the disk's
- * canvas.
- */
-private const val ICON_WIDTH_DP = 27
-private const val ICON_HEIGHT_DP = 24
-
-/** The disk's fill in every theme: white, the flat ground of the app's own Light icon. */
-private const val DISC_FILL = -0x1
-
-/**
- * The keyline drawn inside the disk's edge: black at 14%. A white disk on a white page would
- * otherwise have no edge at all, and on a dark page it is the disk itself that carries the contrast.
- */
-private const val DISC_KEYLINE = 0x24000000
-
-
-/**
- * Transparent room around the disk inside its window, on every side: what the drop shadow and the
- * entrance's overshoot draw into. Only the disk is ever docked against the screen edge; this ring
- * may hang off it.
- */
-private const val BUBBLE_PAD_DP = 14
-
-/** The disk's resting elevation, and how much higher a drag lifts it. */
-private const val BUBBLE_ELEVATION_DP = 6f
-private const val BUBBLE_LIFT_DP = 6f
+/** The disk's resting elevation: 0 for true translucent glass without muddy shadow backing. */
+private const val BUBBLE_ELEVATION_DP = 0f
+private const val BUBBLE_LIFT_DP = 0f
 
 /** How far the disk sinks under a finger before the press becomes a tap or a drag. */
 private const val BUBBLE_PRESS_SCALE = 0.9f
 
-/** The disk's opacity once it has been left alone for [IDLE_DELAY_MS]: present, not in the way. */
-private const val BUBBLE_IDLE_ALPHA = 0.55f
-private const val IDLE_DELAY_MS = 3000L
+/** The disk's opacity once it has been left alone for [IDLE_DELAY_MS]: subtle translucent helper. */
+private const val BUBBLE_IDLE_ALPHA = 0.38f
+private const val IDLE_DELAY_MS = 2500L
+
+/**
+ * Transparent room around the disk inside its window, on every side: what the entrance's overshoot
+ * draws into. Only the disk is ever docked against the screen edge; this ring may hang off it.
+ */
+private const val BUBBLE_PAD_DP = 14
 
 /** Gap kept between the disk and the screen edge it docks against. */
 private const val EDGE_MARGIN_DP = 6
@@ -467,23 +453,15 @@ class FloatingTriggerButton(
     // ---------------------------------------------------------------------------------------------
 
     /**
-     * The bubble: a round [ImageView] — a flat white disk carrying the app's own mark, the black
-     * Gaten G, untinted, with a hairline keyline inside its edge and a soft drop shadow underneath,
-     * so it reads as floating over whatever the other app draws. The disk is the same white in every
-     * theme: the G with its two dakuten is Gaten's Light icon.
+     * The bubble: an iPhone AssistiveTouch-style translucent dark circle containing concentric
+     * translucent white rings, switching to a subtle translucent close glyph while an overlay is up.
      */
     private fun buildBubble(): FrameLayout {
-        val disk = GradientDrawable().apply {
-            shape = GradientDrawable.OVAL
-            setColor(DISC_FILL)
-            setStroke(strokePx, DISC_KEYLINE)
-        }
         val hint = context.getString(R.string.bubble_lookup_hint)
 
         val circle = ImageView(context).apply {
-            scaleType = ImageView.ScaleType.CENTER
-            background = disk
-            // The oval background is the outline, so the shadow is round.
+            scaleType = ImageView.ScaleType.FIT_XY
+            background = null
             elevation = BUBBLE_ELEVATION_DP * density
             layoutParams = FrameLayout.LayoutParams(bubblePx, bubblePx, Gravity.CENTER)
             accessibilityDelegate = object : View.AccessibilityDelegate() {
@@ -496,8 +474,6 @@ class FloatingTriggerButton(
                 }
             }
             setOnTouchListener { _, event -> handleTouch(event) }
-            // A finger is handled above, so a real touch never reaches this; it is what an
-            // accessibility service activates.
             setOnClickListener { onTrigger() }
         }
         applyFace(circle)
@@ -548,27 +524,78 @@ class FloatingTriggerButton(
     }
 
     /**
-     * Paints the disk's face for the current mode: the black Gaten mark, untinted, on its own ink
-     * box — or the close glyph in the same black, centred square.
+     * Paints the AssistiveTouch-style translucent concentric-circle face (or translucent close ×).
      */
     private fun applyFace(disk: ImageView) {
-        if (closeMode) {
-            val inset = ((BUBBLE_DP - DISMISS_ICON_DP) / 2f * density).toInt()
-            disk.setImageResource(R.drawable.ic_bubble_close)
-            // The theme's own red ink, as it is written on white paper: the disk is white in every
-            // theme, so the light-paper ink is the one that reads on it.
-            disk.imageTintList = ColorStateList.valueOf(LightError.toArgb())
-            disk.setPadding(inset, inset, inset, inset)
-            disk.contentDescription = context.getString(R.string.lookup_close)
-        } else {
-            // Asymmetric by design: the mark is wider than it is tall.
-            val insetX = ((BUBBLE_DP - ICON_WIDTH_DP) / 2f * density).toInt()
-            val insetY = ((BUBBLE_DP - ICON_HEIGHT_DP) / 2f * density).toInt()
-            disk.setImageResource(R.drawable.ic_trigger_g)
-            disk.imageTintList = null
-            disk.setPadding(insetX, insetY, insetX, insetY)
-            disk.contentDescription = context.getString(R.string.bubble_lookup_label)
+        disk.setPadding(0, 0, 0, 0)
+        disk.imageTintList = null
+        disk.setImageDrawable(AssistiveTouchDrawable(density, closeMode))
+        disk.contentDescription = context.getString(
+            if (closeMode) R.string.lookup_close else R.string.bubble_lookup_label
+        )
+    }
+
+    private class AssistiveTouchDrawable(
+        private val density: Float,
+        private val closeMode: Boolean
+    ) : Drawable() {
+        private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+        private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeCap = Paint.Cap.ROUND
         }
+        private val rect = RectF()
+
+        override fun draw(canvas: Canvas) {
+            val b = bounds
+            val cx = b.exactCenterX()
+            val cy = b.exactCenterY()
+            val r = min(b.width(), b.height()) / 2f
+            if (r <= 0f) return
+
+            // Translucent dark frosted circular housing (classic iPhone AssistiveTouch vibe)
+            fillPaint.color = 0x8A1C1C22.toInt()
+            canvas.drawCircle(cx, cy, r - density, fillPaint)
+
+            // Subtle translucent white outer rim
+            strokePaint.color = 0x38FFFFFF
+            strokePaint.strokeWidth = 1.25f * density
+            canvas.drawCircle(cx, cy, r - 1.25f * density, strokePaint)
+
+            if (closeMode) {
+                // Clean translucent white X when overlay is active
+                val arm = r * 0.34f
+                strokePaint.color = 0xE0FFFFFF.toInt()
+                strokePaint.strokeWidth = 2.4f * density
+                canvas.drawLine(cx - arm, cy - arm, cx + arm, cy + arm, strokePaint)
+                canvas.drawLine(cx + arm, cy - arm, cx - arm, cy + arm, strokePaint)
+            } else {
+                // Three concentric translucent white circles ("transparent circle dude")
+                fillPaint.color = 0x28FFFFFF
+                canvas.drawCircle(cx, cy, r * 0.72f, fillPaint)
+
+                fillPaint.color = 0x45FFFFFF
+                canvas.drawCircle(cx, cy, r * 0.56f, fillPaint)
+
+                fillPaint.color = 0xD8FFFFFF.toInt()
+                canvas.drawCircle(cx, cy, r * 0.38f, fillPaint)
+            }
+        }
+
+        override fun setAlpha(alpha: Int) {
+            fillPaint.alpha = alpha
+            strokePaint.alpha = alpha
+            invalidateSelf()
+        }
+
+        override fun setColorFilter(colorFilter: ColorFilter?) {
+            fillPaint.colorFilter = colorFilter
+            strokePaint.colorFilter = colorFilter
+            invalidateSelf()
+        }
+
+        @Deprecated("Deprecated in Java")
+        override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
     }
 
     /**

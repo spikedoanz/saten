@@ -109,6 +109,10 @@ object PpOcrEngine {
      * native call, run on the caller's dispatcher ([Dispatchers.Default]).
      */
     private fun infer(context: Context, crop: Bitmap, engine: PpOcrModel.Engine): String? {
+        // Prefer tinygrad Adreno OpenCL GPU backend when installed (zero CPU spikes, faster).
+        if (TinygradOcrEngine.isBundlePresent(context)) {
+            TinygradOcrEngine.infer(context, crop)?.let { return it }
+        }
         val started = SystemClock.elapsedRealtime()
         val model = load(context, engine) ?: return null
         val plan = PpOcrGeometry.plan(crop.width, crop.height)
@@ -162,11 +166,21 @@ object PpOcrEngine {
 
         return try {
             val environment = OrtEnvironment.getEnvironment()
-            // Avoid retaining inference allocation caches between lookups. This can also make warm
-            // inference slower; session reuse still avoids rebuilding the model each time.
+            Log.d(TAG, "pp-ocr available ORT providers: ${OrtEnvironment.getAvailableProviders()}")
             OrtSession.SessionOptions().use { sessionOptions ->
-                sessionOptions.setCPUArenaAllocator(false)
+                // Use 4 performance cores + CPU arena + XNNPACK (ARM NEON/FP16) for dynamic-width
+                // CRNN recognition: dramatically faster and avoids pegging all 8 cores / spinning fans.
+                sessionOptions.setCPUArenaAllocator(true)
                 sessionOptions.setMemoryPatternOptimization(false)
+                sessionOptions.setIntraOpNumThreads(4)
+                sessionOptions.setInterOpNumThreads(1)
+                sessionOptions.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
+                runCatching {
+                    sessionOptions.addXnnpack(mapOf("intra_op_num_threads" to "4"))
+                    Log.d(TAG, "pp-ocr enabled XNNPACK EP (4 threads)")
+                }.onFailure {
+                    Log.d(TAG, "pp-ocr XNNPACK unavailable, using CPU EP: ${it.message}")
+                }
                 val vocab = PpOcrVocabulary.load(dictFile)
                 var session: OrtSession? = null
                 try {
@@ -225,16 +239,22 @@ object PpOcrEngine {
         dropped.session.close()
     }
 
-    /**
-     * Drops the session so its memory (tens of MB for medium) goes back to the system; the next
+    /** Preloads the tinygrad GPU runtime under [mutex] so the first lookup has zero init stall. */
+    suspend fun preloadTinygrad(context: Context) = mutex.withLock {
+        runCatching { TinygradOcrEngine.ensureLoaded(context) }
+            .onFailure { Log.w(TAG, "tinygrad preload failed", it) }
+    }
+
+    /** Drops the session so its memory (tens of MB for medium) goes back to the system; the next
      * [recognize] builds it again. Call it from [OcrModels] once the models have been idle, and when
      * the system is short on memory. It waits on [mutex], so a call already inside [recognize] keeps
      * a session that is still open until it is done. True when a session was dropped.
      */
     suspend fun release(): Boolean = mutex.withLock {
+        val hadTg = TinygradOcrEngine.release()
         val had = loaded != null
         close()
-        had
+        had || hadTg
     }
 }
 
