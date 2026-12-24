@@ -53,8 +53,6 @@
          permission comes along with the API library. No network is involved: this is on-device IPC. -->
     <queries>
         <package android:name="com.ichi2.anki" />
-        <package android:name="com.google.android.apps.bard" />
-        <package android:name="com.google.android.googlequicksearchbox" />
     </queries>
 
     <!-- MainActivity's portrait lock makes the build imply android.hardware.screen.portrait as a
@@ -80,7 +78,6 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Gaten"
-        android:networkSecurityConfig="@xml/network_security_config"
         android:enableOnBackInvokedCallback="false"
         android:extractNativeLibs="true"
         tools:targetApi="31">
@@ -144,25 +141,6 @@
             android:screenOrientation="portrait"
             android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
             android:windowSoftInputMode="adjustResize" />
-
-        <!-- Borderless fullscreen Pi Roam wrapper for the AYN Thor bottom display. -->
-        <activity
-            android:name=".PiRoamActivity"
-            android:exported="true"
-            android:label="Pi"
-            android:icon="@drawable/ic_pi_launcher"
-            android:roundIcon="@drawable/ic_pi_launcher"
-            android:taskAffinity="com.gaten.pi"
-            android:launchMode="singleTask"
-            android:resizeableActivity="true"
-            android:theme="@android:style/Theme.Material.NoActionBar"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
 
         <!-- Keep the alias's task separate from MainActivity. Android may finish a disabled
              alias's activity/task even with DONT_KILL_APP; this dispatcher finishes before the

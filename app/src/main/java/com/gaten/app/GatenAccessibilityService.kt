@@ -8,7 +8,6 @@
 package com.gaten.app
 
 import android.accessibilityservice.AccessibilityService
-import android.app.ActivityOptions
 import android.app.KeyguardManager
 import android.app.Notification
 import android.content.BroadcastReceiver
@@ -50,13 +49,8 @@ import com.gaten.app.ocr.OcrModels
 import com.gaten.app.ocr.TinygradOcrEngine
 import com.gaten.app.rn.AccessibilityReturn
 import com.gaten.app.rn.GatenBridgeEmitter
-import com.gaten.app.trigger.BottomScreenshotWidget
 import com.gaten.app.trigger.FloatingTriggerButton
 import com.gaten.app.trigger.TriggerPreferences
-import java.io.ByteArrayOutputStream
-import java.net.HttpURLConnection
-import java.net.URL
-import kotlin.math.roundToInt
 import com.gaten.app.ui.captions.CaptionScreenCapturer
 import com.gaten.app.ui.captions.CaptionScreenshotResult
 import com.gaten.app.ui.captions.CaptionWindowController
@@ -124,7 +118,6 @@ class GatenAccessibilityService : AccessibilityService() {
     private lateinit var mediaPauser: MediaPauser
     private var captionController: CaptionWindowController? = null
     private var floatingButton: FloatingTriggerButton? = null
-    private var bottomScreenshotWidget: BottomScreenshotWidget? = null
     /** True once the system has connected the service; only then may a window be added. */
     private var serviceConnected = false
     /** True while the screen receiver is registered, so it is unregistered exactly once. */
@@ -169,26 +162,17 @@ class GatenAccessibilityService : AccessibilityService() {
     private val windowManager by lazy { getSystemService(WindowManager::class.java) }
 
     private val displayListener = object : DisplayManager.DisplayListener {
-        override fun onDisplayAdded(displayId: Int) {
-            if (displayId != Display.DEFAULT_DISPLAY) syncBottomScreenshotWidget()
-        }
+        override fun onDisplayAdded(displayId: Int) {}
 
         override fun onDisplayRemoved(displayId: Int) {
             if (displayId == Display.DEFAULT_DISPLAY) {
                 cancelLookup()
                 syncFloatingButton()
-            } else if (bottomScreenshotWidget?.displayId == displayId) {
-                bottomScreenshotWidget?.hide()
-                bottomScreenshotWidget = null
             }
         }
 
         override fun onDisplayChanged(displayId: Int) {
-            if (displayId == Display.DEFAULT_DISPLAY) {
-                checkDisplayGeometry(resources.configuration)
-            } else {
-                syncBottomScreenshotWidget()
-            }
+            if (displayId == Display.DEFAULT_DISPLAY) checkDisplayGeometry(resources.configuration)
         }
     }
 
@@ -201,22 +185,15 @@ class GatenAccessibilityService : AccessibilityService() {
                     // new may start while the screen is off: the button goes down with it.
                     cancelLookup()
                     floatingButton?.hide()
-                    bottomScreenshotWidget?.hide()
                 }
 
                 // The screen coming back is not necessarily an unlock, so this is only a chance to
                 // put the button back where the state allows it; USER_PRESENT is the reliable one.
-                Intent.ACTION_SCREEN_ON -> {
-                    syncFloatingButton()
-                    syncBottomScreenshotWidget()
-                }
+                Intent.ACTION_SCREEN_ON -> syncFloatingButton()
 
                 // User present means the keyguard was dismissed: that is an unlock, never a lock, so
                 // it only restores the button — never the lookup that a lock took down.
-                Intent.ACTION_USER_PRESENT -> {
-                    syncFloatingButton()
-                    syncBottomScreenshotWidget()
-                }
+                Intent.ACTION_USER_PRESENT -> syncFloatingButton()
             }
         }
     }
@@ -265,7 +242,6 @@ class GatenAccessibilityService : AccessibilityService() {
             displayListenerRegistered = true
         }
         syncFloatingButton()
-        syncBottomScreenshotWidget()
         // Preload tinygrad Adreno OpenCL runtime & weights once so lookups never stall or spike CPU.
         TinygradOcrEngine.preloadAsync(this)
         if (captionController == null) {
@@ -347,8 +323,6 @@ class GatenAccessibilityService : AccessibilityService() {
         unregisterDisplayListener()
         cancelLookup()
         floatingButton?.hide()
-        bottomScreenshotWidget?.hide()
-        bottomScreenshotWidget = null
         captionController?.destroy()
         captionController = null
         // A service on its way out does not need the OCR models, the largest thing the process
@@ -374,8 +348,6 @@ class GatenAccessibilityService : AccessibilityService() {
         accessibilityPass?.second?.cancel()
         accessibilityPass = null
         floatingButton?.hide()
-        bottomScreenshotWidget?.hide()
-        bottomScreenshotWidget = null
         captionController?.destroy()
         captionController = null
         mediaPauser.release()
@@ -638,131 +610,6 @@ class GatenAccessibilityService : AccessibilityService() {
             }
         } else {
             floatingButton?.hide()
-        }
-    }
-
-    /**
-     * Keeps the floating screenshot-to-paste widget attached on the secondary (bottom) display
-     * whenever one is available and the device is unlocked.
-     */
-    private fun syncBottomScreenshotWidget() {
-        if (!serviceConnected || !admissionAllowed()) {
-            bottomScreenshotWidget?.hide()
-            return
-        }
-        val secondary = displayManager.displays.firstOrNull { it.displayId != Display.DEFAULT_DISPLAY }
-        if (secondary == null) {
-            bottomScreenshotWidget?.hide()
-            bottomScreenshotWidget = null
-            return
-        }
-        val existing = bottomScreenshotWidget
-        if (existing != null && existing.displayId == secondary.displayId) {
-            if (!existing.isShowing) existing.show()
-            return
-        }
-        existing?.hide()
-        bottomScreenshotWidget = BottomScreenshotWidget(
-            serviceContext = this,
-            display = secondary,
-            onSnap = { _, onDone -> captureTopScreenToPiRoam(onDone) }
-        ).also { it.show() }
-    }
-
-    /**
-     * Captures the top display (`Display.DEFAULT_DISPLAY`), encodes a crisp JPEG, and POSTs it
-     * directly to the on-device Pi Roam `saten.snap` plugin (`http://127.0.0.1:8799/x/saten.snap/shot`),
-     * which attaches the screenshot to the active session and submits the turn immediately without
-     * touching the clipboard or soft keyboard.
-     */
-    private fun captureTopScreenToPiRoam(onDone: (Boolean) -> Unit) {
-        if (!serviceConnected || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
-            onDone(false)
-            return
-        }
-        try {
-            takeScreenshot(
-                Display.DEFAULT_DISPLAY,
-                screenshotCallbacks,
-                object : TakeScreenshotCallback {
-                    override fun onSuccess(screenshot: ScreenshotResult) {
-                        executor.execute {
-                            val bitmap = copyScreenshotBitmap(screenshot)
-                            if (bitmap == null) {
-                                mainHandler.post { onDone(false) }
-                                return@execute
-                            }
-                            val jpegBytes = try {
-                                encodeSnapJpeg(bitmap)
-                            } finally {
-                                bitmap.recycle()
-                            }
-                            val ok = jpegBytes != null && postScreenshotToPiRoam(jpegBytes)
-                            mainHandler.post { onDone(ok) }
-                        }
-                    }
-
-                    override fun onFailure(errorCode: Int) {
-                        Log.w(TAG, "Bottom-widget screenshot failed: errorCode=$errorCode")
-                        onDone(false)
-                    }
-                }
-            )
-        } catch (e: Exception) {
-            Log.w(TAG, "Bottom-widget screenshot threw", e)
-            onDone(false)
-        }
-    }
-
-    private fun encodeSnapJpeg(bitmap: Bitmap): ByteArray? = try {
-        val maxSide = PI_ROAM_SNAP_MAX_SIDE
-        val scaled = if (bitmap.width > maxSide || bitmap.height > maxSide) {
-            val scale = maxSide.toFloat() / maxOf(bitmap.width, bitmap.height)
-            Bitmap.createScaledBitmap(
-                bitmap,
-                (bitmap.width * scale).roundToInt().coerceAtLeast(1),
-                (bitmap.height * scale).roundToInt().coerceAtLeast(1),
-                true
-            )
-        } else {
-            bitmap
-        }
-        try {
-            val out = ByteArrayOutputStream()
-            scaled.compress(Bitmap.CompressFormat.JPEG, PI_ROAM_SNAP_JPEG_QUALITY, out)
-            out.toByteArray()
-        } finally {
-            if (scaled !== bitmap) scaled.recycle()
-        }
-    } catch (e: Exception) {
-        Log.w(TAG, "Failed to encode screenshot JPEG", e)
-        null
-    }
-
-    private fun postScreenshotToPiRoam(jpegBytes: ByteArray): Boolean {
-        var conn: HttpURLConnection? = null
-        return try {
-            conn = (URL(PI_ROAM_SNAP_URL).openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
-                doOutput = true
-                connectTimeout = 5_000
-                readTimeout = 20_000
-                setRequestProperty("Content-Type", "image/jpeg")
-                setRequestProperty("X-Saten-Snap", "1")
-                setFixedLengthStreamingMode(jpegBytes.size)
-            }
-            conn.outputStream.use { it.write(jpegBytes) }
-            val code = conn.responseCode
-            val body = (if (code in 200..299) conn.inputStream else conn.errorStream)
-                ?.bufferedReader()?.use { it.readText() }
-                .orEmpty()
-            Log.d(TAG, "Pi Roam snap POST -> HTTP $code (${jpegBytes.size} B): $body")
-            code in 200..299
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to POST screenshot to Pi Roam at $PI_ROAM_SNAP_URL", e)
-            false
-        } finally {
-            conn?.disconnect()
         }
     }
 
@@ -1215,9 +1062,6 @@ class GatenAccessibilityService : AccessibilityService() {
     companion object {
         private const val TAG = "Gaten"
         private const val SETTINGS_PAGE_CAPTION_STYLE = "caption-style"
-        private const val PI_ROAM_SNAP_URL = "http://127.0.0.1:8799/x/saten.snap/shot"
-        private const val PI_ROAM_SNAP_MAX_SIDE = 1280
-        private const val PI_ROAM_SNAP_JPEG_QUALITY = 88
 
         var instance: GatenAccessibilityService? = null
             private set
