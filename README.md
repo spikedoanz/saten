@@ -2,6 +2,16 @@
 
 A lean, low-latency Android Japanese OCR overlay fork of [Anurag-Raut/Gaten](https://github.com/Anurag-Raut/Gaten) (GPL-3.0-or-later).
 
+## Showcase
+
+| Visual Novel (*Mahoutsukai no Yoru*) | Retro RPG (*Chrono Trigger*) |
+| :---: | :---: |
+| ![Mahoutsukai no Yoru furigana overlay](screenshots/mahoyo.jpg) | ![Chrono Trigger word popup](screenshots/chrono-trigger.jpg) |
+
+| Web Content (Wikipedia) |
+| :---: |
+| ![Japanese Wikipedia furigana overlay](screenshots/web.jpg) |
+
 ## Highlights
 
 - **~8× faster end-to-end (~1.8 s → ~220 ms):** Eliminated capture, UI, and dictionary stalls by preloading engines in the background, overlapping detection/OCR/annotation with window creation, caching dictionary lookups, and removing transition delays.
