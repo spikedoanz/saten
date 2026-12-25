@@ -4,6 +4,10 @@ A lean, low-latency Android Japanese OCR overlay fork of [Anurag-Raut/Gaten](htt
 
 ## Showcase
 
+![Saten Demo](screenshots/demo.webp)
+
+*[Watch full 60 fps video (MP4)](screenshots/saten-demo.mp4)*
+
 | Visual Novel (*Mahoutsukai no Yoru*) | Retro RPG (*Chrono Trigger*) |
 | :---: | :---: |
 | ![Mahoutsukai no Yoru furigana overlay](screenshots/mahoyo.jpg) | ![Chrono Trigger word popup](screenshots/chrono-trigger.jpg) |
