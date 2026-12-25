@@ -429,8 +429,13 @@ class FloatingTriggerButton(
                 onGone()
             }
         }
+        if (current.alpha == 0f) {
+            finish.run()
+            return@onMain
+        }
+        // Frame commit guarantees the alpha=0 frame has reached SurfaceFlinger; no extra vsync wait.
         current.viewTreeObserver.registerFrameCommitCallback {
-            mainHandler.post { Choreographer.getInstance().postFrameCallback { finish.run() } }
+            mainHandler.post(finish)
         }
         // The opacity is written here and now, so nothing else may be writing it.
         stopAlpha()

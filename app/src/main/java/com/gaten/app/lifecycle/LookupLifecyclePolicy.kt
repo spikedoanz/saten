@@ -175,7 +175,9 @@ fun displayChanged(previous: DisplayGeometry, next: DisplayGeometry): Boolean =
  */
 class CaptureToken {
 
+    @Volatile
     private var generation = 0L
+    @Volatile
     private var inFlight = false
 
     /** The token a new capture runs under; every earlier token and callback is now stale. */

@@ -12,6 +12,11 @@ object SentenceFurigana {
     private const val MAX_WORDS = 256
     private val tokenizer: Tokenizer by lazy { Tokenizer() }
 
+    /** Warms Kuromoji IPADIC's ~15 MB double-array trie off the main thread at service connect. */
+    fun preload() {
+        tokenizer.tokenize("確認")
+    }
+
     fun annotate(
         text: String,
         lookup: (String) -> List<DictEntry>

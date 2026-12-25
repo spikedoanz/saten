@@ -68,12 +68,28 @@ internal data class ScreenAnnotations(
 )
 
 /**
+ * Per-line cache reused across incremental updates to avoid O(N^2) re-scanning of unchanged lines
+ * as lines stream in from OCR.
+ */
+internal class LineAnnotationCache {
+    data class CachedLine(
+        val rawText: String,
+        val boxesHash: Int,
+        val repairedText: String,
+        val aligned: com.gaten.app.ocr.ScreenLine,
+        val annotated: AnnotatedLine?
+    )
+    val byIndex = HashMap<Int, CachedLine>()
+}
+
+/**
  * Segments every detected Japanese line on [screen] into non-overlapping `[word]` spans via
  * [WordScanner] and annotates kanji spans with furigana via [SentenceFurigana] (Kuromoji + JMdict).
  */
 internal fun buildScreenAnnotations(
     screen: ScreenText,
-    repo: JmdictRepository
+    repo: JmdictRepository,
+    lineCache: LineAnnotationCache? = null
 ): ScreenAnnotations {
     val cache = HashMap<String, List<DictEntry>>()
     val lookup: (String) -> List<DictEntry> = { term -> cache.getOrPut(term) { repo.lookup(term) } }
@@ -86,8 +102,26 @@ internal fun buildScreenAnnotations(
 
     for ((lineIndex, rawLine) in screen.lines.withIndex()) {
         if (!repo.isOpen) break
-        if (rawLine.text.isBlank() || rawLine.charBoxes.isEmpty()) continue
-        if (!JapaneseText.isJapaneseLine(rawLine.text)) continue
+        if (rawLine.text.isBlank() || rawLine.charBoxes.isEmpty()) {
+            lineCache?.byIndex?.remove(lineIndex)
+            continue
+        }
+        if (!JapaneseText.isJapaneseLine(rawLine.text)) {
+            lineCache?.byIndex?.remove(lineIndex)
+            continue
+        }
+
+        val boxesHash = rawLine.charBoxes.hashCode()
+        val hit = lineCache?.byIndex?.get(lineIndex)
+        if (hit != null && hit.rawText == rawLine.text && hit.boxesHash == boxesHash) {
+            repairedTexts[lineIndex] = hit.repairedText
+            alignedLines.add(lineIndex to hit.aligned)
+            if (hit.annotated != null) {
+                lineMap[lineIndex] = hit.annotated
+                allWords.addAll(hit.annotated.words)
+            }
+            continue
+        }
 
         val text = if (rawLine.isExact) rawLine.text else OcrRepair.repair(rawLine.text, lookup)
         if (!JapaneseText.isJapaneseLine(text)) continue
@@ -115,9 +149,14 @@ internal fun buildScreenAnnotations(
             allWords.add(annotated)
             cursor = w.end
         }
-        if (lineWords.isNotEmpty()) {
-            lineMap[lineIndex] = AnnotatedLine(lineIndex, text, lineWords)
+        val annotatedLine = if (lineWords.isNotEmpty()) AnnotatedLine(lineIndex, text, lineWords) else null
+        if (annotatedLine != null) {
+            lineMap[lineIndex] = annotatedLine
         }
+        lineCache?.byIndex?.set(
+            lineIndex,
+            LineAnnotationCache.CachedLine(rawLine.text, boxesHash, text, aligned, annotatedLine)
+        )
     }
 
     // 2. Stitch neighboring lines into whole-sentence paragraphs so Kuromoji IPADIC chooses

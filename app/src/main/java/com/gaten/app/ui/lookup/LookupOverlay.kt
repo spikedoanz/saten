@@ -196,7 +196,7 @@ private data class RailNotice(val text: Int, val glyph: RailGlyph? = null, val t
  */
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
-fun LookupOverlay(
+internal fun LookupOverlay(
     screenshot: Bitmap?,
     /**
      * The capture's pixels -> this window's pixels. The frozen frame is drawn through it, and so is
@@ -210,6 +210,12 @@ fun LookupOverlay(
      * and taps and lassos wait for this one.
      */
     exactScan: Deferred<ScreenText?>? = null,
+    /** Live screen index from [OverlayWindowController.EarlyPipeline] (strip-packed GPU batch). */
+    earlyScreenFlow: StateFlow<ScreenText?>? = null,
+    /** Pre-computed annotations from [OverlayWindowController.EarlyPipeline] (zero Compose delay). */
+    earlyAnnotationsFlow: StateFlow<ScreenAnnotations?>? = null,
+    /** True when the headless pipeline ran batch tinygrad OCR so [ScreenLineReader] is unneeded. */
+    earlyBatchHandled: StateFlow<Boolean>? = null,
     /**
      * Whether the reader is typing in the overlay's own query field. The window keeps its focus while
      * they type and the keyboard takes the window focus instead, so the controller has to know that a
@@ -237,7 +243,9 @@ fun LookupOverlay(
     // settles once every nested enter/exit child — the sheet's animateEnterExit slide included —
     // has finished) instead of a fixed delay. The sheet's AnimatedVisibility animates nothing
     // itself; its Surface carries the slide.
-    val overlayState = remember { MutableTransitionState(false) }
+    // Start visible on frame 0 (no 1-frame LaunchedEffect hop or 150 ms fade-in). Closing still
+    // animates overlayState -> false and awaits settlement before calling onDismiss().
+    val overlayState = remember { MutableTransitionState(true) }
     val sheetState = remember { MutableTransitionState(false) }
     var closing by remember { mutableStateOf(false) }
     var phase by remember { mutableStateOf(Phase.Selecting) }
@@ -481,10 +489,16 @@ fun LookupOverlay(
         }
     }
 
-    // ML Kit supplies the initial geometry; the selected engine improves the index in the background.
+    // Collect headless strip-packed GPU pipeline outputs if provided.
+    val batchHandled by (earlyBatchHandled ?: remember { MutableStateFlow(false) }).collectAsState()
+    val pipelineScreen by (earlyScreenFlow ?: remember { MutableStateFlow<ScreenText?>(null) }).collectAsState()
+    val pipelineAnnotations by (earlyAnnotationsFlow ?: remember { MutableStateFlow<ScreenAnnotations?>(null) }).collectAsState()
+
+    // Fallback line-by-line reader ONLY when the headless tinygrad batch path is not active
+    // (e.g. ML Kit or ONNX CPU mode).
     val scannedScreen = (scanState as? ScanState.Ready)?.screen
-    val reader = remember(scannedScreen, screenshot) {
-        if (scannedScreen == null || screenshot == null) {
+    val reader = remember(scannedScreen, screenshot, batchHandled) {
+        if (batchHandled || scannedScreen == null || screenshot == null) {
             null
         } else {
             ScreenLineReader(
@@ -514,34 +528,36 @@ fun LookupOverlay(
 
     val readFlow: StateFlow<ScreenText?> = remember(reader) { reader?.text ?: MutableStateFlow(null) }
     val readScreen by key(reader) { readFlow.collectAsState() }
-    val screen = readScreen ?: scannedScreen
+    val screen = if (batchHandled) (pipelineScreen ?: scannedScreen) else (readScreen ?: scannedScreen)
 
-    // Read every detected line in the background with the selected engine (PP-OCRv6 Medium),
-    // biggest boxes first — including PP-OCRv6 detector boxes that start with empty text.
-    LaunchedEffect(reader, refining) {
-        if (refining) return@LaunchedEffect
+    // Read every detected line in the background ONLY when fallback ScreenLineReader is active.
+    LaunchedEffect(reader, refining, batchHandled) {
+        if (batchHandled || refining) return@LaunchedEffect
         val current = screen ?: return@LaunchedEffect
         reader?.prefetch(
             prefetchOrder(current).filter { !current.lines[it].isExact }
         )
     }
 
-    // Open the offline dictionary once and keep it warm for the whole overlay lifetime.
+    // Reuse the process-wide warm offline dictionary (persistent SQLite + Bloom + LRU cache).
     val repoState by produceState<RepoState>(RepoState.Loading, context) {
         value = try {
-            RepoState.Ready(JmdictRepository.open(context))
+            RepoState.Ready(withContext(Dispatchers.IO) { JmdictRepository.shared(context) })
         } catch (e: Exception) {
             Log.e(TAG, "Dictionary open failed", e)
             RepoState.Failed(e.message)
         }
     }
     val readyRepo = (repoState as? RepoState.Ready)?.repo
-    DisposableEffect(readyRepo) {
-        onDispose { readyRepo?.close() }
-    }
 
-    // Build Yomitan-style word segments and Kuromoji/JMdict furigana as soon as OCR + JMdict settle.
-    val annotations by produceState<ScreenAnnotations?>(null, screen, readyRepo) {
+    // Prefer annotations already built by the headless pipeline; fall back to incremental cached
+    // build only when running without tinygrad batch mode.
+    val lineCache = remember(screenshot) { LineAnnotationCache() }
+    val fallbackAnnotations by produceState<ScreenAnnotations?>(null, screen, readyRepo, batchHandled) {
+        if (batchHandled) {
+            value = null
+            return@produceState
+        }
         val currentScreen = screen
         val currentRepo = readyRepo
         if (currentScreen == null || currentRepo == null) {
@@ -549,17 +565,16 @@ fun LookupOverlay(
             return@produceState
         }
         value = withContext(Dispatchers.Default) {
-            runCatching { buildScreenAnnotations(currentScreen, currentRepo) }
+            runCatching { buildScreenAnnotations(currentScreen, currentRepo, lineCache) }
                 .onFailure { Log.w(TAG, "Screen annotation failed", it) }
                 .getOrNull()
         }
     }
+    val annotations = if (batchHandled) pipelineAnnotations else fallbackAnnotations
     var selectedWord by remember { mutableStateOf<AnnotatedWord?>(null) }
     val wordTapTolerancePx = with(LocalDensity.current) {
         (12.dp.toPx() / mapping.minScale).roundToInt()
     }
-
-    LaunchedEffect(Unit) { overlayState.targetState = true }
 
     // Closing runs both exits at once — the sheet leaves toward its dock while the dim and the rail
     // fade — and hands control back once they have both finished, so teardown never waits out a
@@ -691,25 +706,15 @@ fun LookupOverlay(
             }
             return
         }
-        if (refining) {
-            // The app's own text for this screen is still on its way: the tap resolves against it.
-            pendingTap = at
-            Log.d(TAG, "Tap queued until the app's text is merged in")
-            return
-        }
-        // Any tap that really ran supersedes a buffered one.
-        pendingTap = null
-        // The finger is in view pixels; the index, and everything it is hit-tested against, is in
-        // the capture's pixels.
+        // Yomitan-style fast path: if we already segmented the screen into [word] chips + furigana,
+        // tapping a word immediately opens the dictionary popup for that word without waiting on
+        // slow accessibility tree walks, while tapping empty space dismisses cleanly.
         val tapped = mapping.toBitmap(at.x, at.y)
         val x = tapped.x.toInt()
         val y = tapped.y.toInt()
-
-        // Yomitan-style fast path: if we already segmented the screen into [word] chips + furigana,
-        // tapping a word immediately opens the dictionary popup for that word, while tapping empty
-        // space dismisses the furigana overlay cleanly back to the game.
         val currentAnnotations = annotations
         if (currentAnnotations != null && currentAnnotations.words.isNotEmpty()) {
+            pendingTap = null
             val hit = hitTestAnnotatedWord(currentAnnotations, x, y, wordTapTolerancePx)
             if (hit == null) {
                 Log.d(TAG, "Tap outside segmented words — closing annotation overlay")
@@ -736,6 +741,14 @@ fun LookupOverlay(
             }
             return
         }
+        if (refining) {
+            // The app's own text for this screen is still on its way: the tap resolves against it.
+            pendingTap = at
+            Log.d(TAG, "Tap queued until the app's text is merged in")
+            return
+        }
+        // Any tap that really ran supersedes a buffered one.
+        pendingTap = null
 
         val tolerance = tapTolerancePx
         // Hit-test the indexed line bounds without drawing screen-wide box outlines.
@@ -806,13 +819,11 @@ fun LookupOverlay(
         onTap(at)
     }
 
-    // Fade in on open and fade out on close, so the overlay never pops. The frozen capture is not
-    // part of this: the window behind already shows the undimmed frame, and only the dim, the rail
-    // and the sheet ride this alpha — so 0 -> 0.40 is the dim's own entry, over SHORT/emphasized.
+    // Instant 0 ms reveal on open (no 150 ms fade delay), crisp 80 ms fade out on close.
     AnimatedVisibility(
         visibleState = overlayState,
-        enter = fadeIn(tween(Motion.SHORT, easing = Motion.emphasized)),
-        exit = fadeOut(tween(Motion.SHORT, easing = Motion.emphasized)),
+        enter = EnterTransition.None,
+        exit = fadeOut(tween(80, easing = Motion.emphasized)),
         modifier = Modifier.zIndex(3000f)
     ) {
         // The constraints are the full-screen overlay in view pixels — the same space the selection

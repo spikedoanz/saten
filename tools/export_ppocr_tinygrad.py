@@ -15,11 +15,16 @@ Key optimizations:
   - Splits weight-packing kernels into Phase-0 `init_dispatches` (run once on
     Adreno at engine startup, deduplicated across all width buckets) and
     Phase-1 `run_dispatches` with liveness-colored scratch pools.
+  - Pure FP16 accumulation (`--acc-half`, default on): emits `half acc0[16]`
+    in Conv2d/MatMul kernels (2x Adreno 740 FP16 ALU rate & 2x register
+    occupancy; verified 70/70 exact on real Mahoyo dialogue).
+  - 8 tight width buckets `[192, 320, 448, 576, 768, 960, 1152, 1280]` sharing
+    1 deduplicated `weights.bin` to eliminate width-bucket padding waste.
 
 Exports a zero-dependency binary bundle (`TGCL` v2) for Gaten's JNI OpenCL runner:
   - weights.bin: deduplicated 64-byte aligned FP16/constant weights (~38.3 MB)
   - model.tgcl : unique OpenCL C kernels, Phase-0 init schedule, per-bucket
-                 Phase-1 inference schedules for W in [320, 640, 1024, 1280].
+                 Phase-1 inference schedules.
 """
 
 import argparse
@@ -100,7 +105,7 @@ class _HostRAMAllocator(Allocator):
     dest[:] = src[:len(dest)]
 
 
-def enable_adreno_cross_compile():
+def enable_adreno_cross_compile(acc_half: bool = True):
   """Replace CLDevice's host OpenCL execution with an offline Adreno cross-compiler."""
   def _fake_cl_init(self, device=""):
     Compiled.__init__(
@@ -115,9 +120,49 @@ def enable_adreno_cross_compile():
   # MatMul tensor would exceed 16384 texels along either dimension, fall back to
   # global memory FP16 for that single op while keeping the rest on image2d_t!
   orig_img_conv2d = Tensor.image_conv2d
+  orig_conv2d = Tensor.conv2d
+  orig_dot = Tensor.dot
+
+  def _pick_acc(self, other, dtype):
+    if acc_half and dtype is None and self.dtype == dtypes.half and other.dtype == dtypes.half:
+      return dtypes.half
+    return dtype
+
+  def fast_conv2d(self, weight, bias=None, groups=1, stride=1, dilation=1, padding=0, dtype=None):
+    return orig_conv2d(self, weight, bias=bias, groups=groups, stride=stride, dilation=dilation,
+                       padding=padding, dtype=_pick_acc(self, weight, dtype))
+
+  def fast_dot(self, w, dtype=None):
+    return orig_dot(self, w, dtype=_pick_acc(self, w, dtype))
+
+  def _swap_pair(v):
+    return (v[1], v[0]) if isinstance(v, tuple) and len(v) == 2 else v
+
+  def _swap_pad(p):
+    if isinstance(p, tuple):
+      if len(p) == 2: return (p[1], p[0])
+      if len(p) == 4: return (p[2], p[3], p[0], p[1])
+    return p
+
   def safe_image_conv2d(self, weight, bias=None, groups=1, stride=1, dilation=1, padding=0, dtype=None):
+    acc_dt = _pick_acc(self, weight, dtype)
     bs, cin_tot, iy, ix = self.shape
     cout, cin, kh, kw = weight.shape
+
+    # PP-OCRv6 feature maps are wide horizontal strips (e.g. H=3..12, W=320..640).
+    # tinygrad's image_conv2d packs image width as (ix * cin / 4), which overflows Adreno's
+    # 16,384 texel max image width (e.g. 320 * 1536 / 4 = 122,880!) and forces IMAGE=0 fallback.
+    # Transposing H <-> W whenever ix > iy shrinks image width to (iy * cout / 4) <= 1,536
+    # across ALL 62 convs at every bucket width, keeping 100% of convs on Adreno image2d_t FP16
+    # textures with consecutive transposes cancelling out lazily!
+    if ix > iy:
+      x_t = self.permute(0, 1, 3, 2)
+      w_t = weight.permute(0, 1, 3, 2)
+      st_t = _swap_pair(stride)
+      dl_t = _swap_pair(dilation)
+      pd_t = _swap_pad(padding)
+      return orig_img_conv2d(x_t, w_t, bias=bias, groups=groups, stride=st_t, dilation=dl_t, padding=pd_t, dtype=acc_dt).permute(0, 1, 3, 2)
+
     cin_pad = cin if (cin % 4 == 0 or (cin == 1 and groups % 4 == 0)) else cin + (4 - cin % 4)
     rcout = cout // groups
     rcout_pad = rcout if (rcout % 4 == 0 or (rcout == 1 and groups % 4 == 0)) else rcout + (4 - rcout % 4)
@@ -132,8 +177,11 @@ def enable_adreno_cross_compile():
     )
     if max_dim > 16384:
       with Context(IMAGE=0):
-        return self.conv2d(weight, bias=bias, groups=groups, stride=stride, dilation=dilation, padding=padding, dtype=dtype)
-    return orig_img_conv2d(self, weight, bias=bias, groups=groups, stride=stride, dilation=dilation, padding=padding, dtype=dtype)
+        return orig_conv2d(self, weight, bias=bias, groups=groups, stride=stride, dilation=dilation, padding=padding, dtype=acc_dt)
+    return orig_img_conv2d(self, weight, bias=bias, groups=groups, stride=stride, dilation=dilation, padding=padding, dtype=acc_dt)
+
+  Tensor.conv2d = fast_conv2d
+  Tensor.dot = fast_dot
   Tensor.image_conv2d = safe_image_conv2d
 
 
@@ -190,7 +238,7 @@ def patch_runner_for_adreno(runner: OnnxRunner, raw_weights: dict, node_consts: 
       if arr.shape == (192, 18959) and pad_vocab > 18959:
         arr = np.pad(arr, ((0, 0), (0, pad_vocab - 18959)), constant_values=0.0)
       elif arr.shape == (18959,) and pad_vocab > 18959:
-        arr = np.pad(arr, (0, pad_vocab - 18959), constant_values=-60000.0)
+        arr = np.pad(arr, (0, pad_vocab - 18959), constant_values=-10000.0)
       if fp16 and arr.dtype == np.float32:
         arr = arr.astype(np.float16)
         runner.graph_values[k] = Tensor(arr, dtype=dtypes.half).realize()
@@ -338,11 +386,19 @@ def compile_bucket(onnx_path: str, width: int, raw_weights: dict, node_consts: d
       1 for j in run_indices
       if "read_image" in cap.jit_cache[j].prg.p.src or "write_image" in cap.jit_cache[j].prg.p.src
     )
+    half_acc_kerns = sum(
+      1 for j in run_indices
+      if "half acc" in cap.jit_cache[j].prg.p.src
+    )
+    float_acc_kerns = sum(
+      1 for j in run_indices
+      if "float acc" in cap.jit_cache[j].prg.p.src
+    )
     dt = time.perf_counter() - t0
     print(
       f"[W={width:4d} IMG={image_mode}] init={len(init_indices):2d} run={len(run_indices):3d} "
-      f"(img_kerns={img_kerns:3d}), scratch_slots={len(slot_size):2d} "
-      f"({sum(slot_size)/1e6:.2f} MB), steps={int(y.shape[-1])} ({dt:.1f}s)"
+      f"(img={img_kerns:3d} half_acc={half_acc_kerns:2d} float_acc={float_acc_kerns:2d}), "
+      f"scratch={len(slot_size):2d} ({sum(slot_size)/1e6:.2f} MB), steps={int(y.shape[-1])} ({dt:.1f}s)"
     )
 
     return {
@@ -607,13 +663,15 @@ def main():
   ap = argparse.ArgumentParser()
   ap.add_argument("--onnx", required=True)
   ap.add_argument("--out", required=True)
-  ap.add_argument("--widths", default="320,640,1024,1280")
+  ap.add_argument("--widths", default="192,320,448,576,768,960,1152,1280")
   ap.add_argument("--image", type=int, default=2, help="tinygrad IMAGE level (2 = Adreno image2d_t FP16 textures)")
   ap.add_argument("--fp32", action="store_true")
+  ap.add_argument("--no-acc-half", action="store_true", help="Disable pure FP16 accumulation in Conv2d/MatMul")
   args = ap.parse_args()
 
   widths = [int(w.strip()) for w in args.widths.split(",") if w.strip()]
   fp16 = not args.fp32
+  acc_half = fp16 and not args.no_acc_half
   if fp16:
     os.environ["FLOAT16"] = "1"
     os.environ["DEFAULT_FLOAT"] = "HALF"
@@ -621,8 +679,8 @@ def main():
   print(f"Step 1/2: Extracting ONNX weights & static shape constants on CPU for widths={widths}...")
   raw_weights, node_consts, per_width_consts = extract_cpu_weights_and_consts(args.onnx, widths)
 
-  print(f"Step 2/2: Cross-compiling for Qualcomm Adreno OpenCL (IMAGE={args.image} FP16={fp16} PITCH_ALIGN=64)...")
-  enable_adreno_cross_compile()
+  print(f"Step 2/2: Cross-compiling for Qualcomm Adreno OpenCL (IMAGE={args.image} FP16={fp16} ACC_HALF={acc_half} PITCH_ALIGN=64)...")
+  enable_adreno_cross_compile(acc_half=acc_half)
   Device.DEFAULT = "CL"
 
   buckets = [

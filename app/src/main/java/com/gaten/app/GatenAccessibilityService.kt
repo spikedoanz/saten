@@ -32,6 +32,8 @@ import android.widget.Toast
 import com.gaten.app.captions.CaptionProjectionActivity
 import com.gaten.app.captions.LiveCaptionService
 import com.gaten.app.data.BitmapRepository
+import com.gaten.app.dict.JmdictRepository
+import com.gaten.app.dict.SentenceFurigana
 import com.gaten.app.lifecycle.CaptureToken
 import com.gaten.app.lifecycle.DisplayGeometry
 import com.gaten.app.lifecycle.DisplayOrientation
@@ -45,6 +47,7 @@ import com.gaten.app.lifecycle.lookupAdmitted
 import com.gaten.app.media.MediaPauser
 import com.gaten.app.ocr.A11yCollection
 import com.gaten.app.ocr.AccessibilityText
+import com.gaten.app.ocr.JapaneseOcr
 import com.gaten.app.ocr.OcrModels
 import com.gaten.app.ocr.TinygradOcrEngine
 import com.gaten.app.rn.AccessibilityReturn
@@ -56,6 +59,10 @@ import com.gaten.app.ui.captions.CaptionScreenshotResult
 import com.gaten.app.ui.captions.CaptionWindowController
 import com.gaten.app.ui.overlay.OverlayWindowController
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import java.util.concurrent.Executor
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -109,6 +116,7 @@ class GatenAccessibilityService : AccessibilityService() {
     private val accessibilityExecutor: ExecutorService = Executors.newSingleThreadExecutor()
 
     /** The accessibility pass of the capture in flight, with the token it belongs to. */
+    private val accessibilityLock = Any()
     private var accessibilityPass: Pair<Long, CompletableDeferred<A11yCollection?>>? = null
     private val mainHandler = Handler(Looper.getMainLooper())
     // The platform can deliver a result after service teardown. Main-thread delivery still drains
@@ -242,8 +250,15 @@ class GatenAccessibilityService : AccessibilityService() {
             displayListenerRegistered = true
         }
         syncFloatingButton()
-        // Preload tinygrad Adreno OpenCL runtime & weights once so lookups never stall or spike CPU.
+        // Preload ALL 4 pipeline subsystems off the main thread once at service startup so the
+        // first tap has zero cold-start latency (no OpenCL load, no SQLite/Bloom build, no Kuromoji
+        // IPADIC unpack, no ML Kit init stall).
         TinygradOcrEngine.preloadAsync(this)
+        JmdictRepository.preloadAsync(this)
+        JapaneseOcr.preloadMlKitAsync()
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            runCatching { SentenceFurigana.preload() }
+        }
         if (captionController == null) {
             captionController = CaptionWindowController(
                 service = this,
@@ -680,22 +695,23 @@ class GatenAccessibilityService : AccessibilityService() {
         startAccessibilityPass(token)
         Log.d(TAG, "takeScreenshot requested (+${elapsedSinceTrigger()} ms since the trigger)")
         try {
+            // Deliver directly on the worker executor instead of bouncing through mainHandler first.
             takeScreenshot(
                 Display.DEFAULT_DISPLAY,
-                screenshotCallbacks,
+                executor,
                 object : TakeScreenshotCallback {
                     override fun onSuccess(screenshot: ScreenshotResult) {
-                        if (!captureToken.isCurrent(token) || !admissionAllowed()) {
+                        if (!captureToken.isCurrent(token)) {
                             screenshot.hardwareBuffer.close()
-                            finishCapture(token)
+                            mainHandler.post { finishCapture(token) }
                             return
                         }
-                        executor.execute { deliverScreenshot(screenshot, token) }
+                        deliverScreenshot(screenshot, token)
                     }
 
                     override fun onFailure(errorCode: Int) {
                         Log.e(TAG, "Screenshot failed with error code: $errorCode")
-                        finishCapture(token)
+                        mainHandler.post { finishCapture(token) }
                     }
                 }
             )
@@ -715,8 +731,10 @@ class GatenAccessibilityService : AccessibilityService() {
     private fun startAccessibilityPass(token: Long) {
         val pass = CompletableDeferred<A11yCollection?>()
         // A pass nobody picked up belongs to a capture that is over: stop its walk.
-        accessibilityPass?.second?.cancel()
-        accessibilityPass = token to pass
+        synchronized(accessibilityLock) {
+            accessibilityPass?.second?.cancel()
+            accessibilityPass = token to pass
+        }
         try {
             val bounds = getSystemService(android.view.WindowManager::class.java).maximumWindowMetrics.bounds
             accessibilityExecutor.execute {
@@ -738,17 +756,23 @@ class GatenAccessibilityService : AccessibilityService() {
 
     /** The accessibility pass that belongs to capture [token], once; null for any other capture. */
     private fun takeAccessibilityPass(token: Long): CompletableDeferred<A11yCollection?>? {
-        val pass = accessibilityPass
-        accessibilityPass = null
+        val pass = synchronized(accessibilityLock) {
+            val p = accessibilityPass
+            accessibilityPass = null
+            p
+        }
         if (pass != null && pass.first != token) pass.second.cancel()
         return pass?.takeIf { it.first == token }?.second
     }
 
     /** Stops an uncollected accessibility pass — either any pass, or only [token]'s. */
     private fun cancelAccessibilityPass(token: Long? = null) {
-        val pass = accessibilityPass ?: return
-        if (token != null && pass.first != token) return
-        accessibilityPass = null
+        val pass = synchronized(accessibilityLock) {
+            val p = accessibilityPass ?: return
+            if (token != null && p.first != token) return
+            accessibilityPass = null
+            p
+        }
         pass.second.cancel()
     }
 
@@ -914,14 +938,25 @@ class GatenAccessibilityService : AccessibilityService() {
     }
 
     private fun deliverScreenshot(screenshot: ScreenshotResult, token: Long) {
-        Log.d(TAG, "Screenshot delivered (+${elapsedSinceTrigger()} ms since the trigger)")
+        val deliveredAt = elapsedSinceTrigger()
+        val t0 = SystemClock.elapsedRealtime()
         val copy = copyScreenshotBitmap(screenshot)
+        val copyMs = SystemClock.elapsedRealtime() - t0
+        Log.d(TAG, "Screenshot delivered (+$deliveredAt ms), copied in $copyMs ms")
 
         if (copy == null) {
             mainHandler.post { finishCapture(token) }
             return
         }
-        mainHandler.post { acceptScreenshot(copy, token) }
+        if (!captureToken.isCurrent(token)) {
+            copy.recycle()
+            mainHandler.post { finishCapture(token) }
+            return
+        }
+        // Start headless det -> strip-packed GPU OCR -> JMdict/Kuromoji pipeline immediately on
+        // background threads so it overlaps 100% with main-thread window add and Compose mount.
+        val pipeline = overlay.startEarlyPipeline(copy, token, takeAccessibilityPass(token))
+        mainHandler.post { acceptScreenshot(copy, token, pipeline) }
     }
 
     /**
@@ -929,16 +964,20 @@ class GatenAccessibilityService : AccessibilityService() {
      * one and the screen allows it, otherwise its private copy is dropped. Nothing shared — the
      * repository, the window, the in-flight state — is touched by a stale capture.
      */
-    private fun acceptScreenshot(bitmap: Bitmap, token: Long) {
+    private fun acceptScreenshot(
+        bitmap: Bitmap,
+        token: Long,
+        pipeline: OverlayWindowController.EarlyPipeline
+    ) {
         if (!captureToken.isCurrent(token) || !admissionAllowed()) {
             Log.d(TAG, "Capture is stale or the screen is gone - dropping it")
-            bitmap.recycle()
+            pipeline.cancel()
             finishCapture(token)
             return
         }
         if (!overlay.show(
                 bitmap, token, showCloseButton = !lookupFromBubble,
-                accessibility = takeAccessibilityPass(token)
+                earlyPipeline = pipeline
             ) {
                 captureToken.isCurrent(token) && admissionAllowed()
             }

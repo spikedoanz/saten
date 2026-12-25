@@ -16,6 +16,10 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.TextRecognizer
 import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.util.concurrent.Executor
 import kotlin.coroutines.resume
@@ -43,6 +47,20 @@ object JapaneseOcr {
 
     /** The ML Kit client, kept across calls and dropped by [release] when the models go idle. */
     private val mlKit = MlKitClient()
+
+    /** Pre-warms ML Kit's Japanese recognizer client off the main thread so the first scan is fast. */
+    fun preloadMlKitAsync() {
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            runCatching {
+                val tiny = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)
+                try {
+                    mlKitResult(tiny)
+                } finally {
+                    tiny.recycle()
+                }
+            }
+        }
+    }
 
     /**
      * The raw ML Kit result for [bitmap], shared with callers that need a pass of their own
@@ -178,7 +196,7 @@ object JapaneseOcr {
 
     /**
      * Same as [readLine], also returning exact per-character boxes projected from PP-OCRv6's CTC
-     * timesteps back into [bitmap] pixels.
+     * timesteps back into [bitmap] pixels (zero-copy directly from [bitmap] on tinygrad).
      */
     suspend fun readLineDetailed(
         context: Context,
@@ -190,9 +208,8 @@ object JapaneseOcr {
         val engine = RecognitionPreference.mode(context).ppEngine() ?: return null
         if (!PpOcrModel.isInstalled(context)) return null
         val cropBox = LineCrop.cropFor(bounds, bitmap.width, bitmap.height)
-        val crop = cropBitmap(bitmap, cropBox) ?: return null
         val rec = try {
-            PpOcrEngine.recognizeDetailed(context, crop, engine, priority)
+            PpOcrEngine.recognizeRegionDetailed(context, bitmap, cropBox, engine, priority)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -201,8 +218,6 @@ object JapaneseOcr {
         } catch (e: OutOfMemoryError) {
             Log.w(TAG, "PP-OCR (${engine.id}) ran out of memory", e)
             null
-        } finally {
-            if (crop !== bitmap) crop.recycle()
         } ?: return null
 
         if (OcrLinePolicy.isUnreadable(rec.text) || !JapaneseText.isJapaneseLine(rec.text)) {
@@ -219,6 +234,28 @@ object JapaneseOcr {
             bitmapHeight = bitmap.height
         )
         return LineReading(rec.text, charBoxes)
+    }
+
+    /**
+     * Batch-reads all non-exact lines on [screen] using strip-packed tinygrad GPU inference
+     * (1–2 GPU passes instead of N serial passes). Returns null if tinygrad is not active.
+     */
+    suspend fun readLinesBatch(
+        context: Context,
+        bitmap: Bitmap,
+        screen: ScreenText
+    ): Map<Int, LineReading>? {
+        val engine = RecognitionPreference.mode(context).ppEngine() ?: return null
+        if (!TinygradOcrEngine.isBundlePresent(context)) return null
+        val inputs = ArrayList<TinygradOcrEngine.BatchLineInput>(screen.lines.size)
+        for (i in screen.lines.indices) {
+            val line = screen.lines[i]
+            if (line.isExact) continue
+            val cropBox = LineCrop.cropFor(line.bounds, bitmap.width, bitmap.height)
+            inputs.add(TinygradOcrEngine.BatchLineInput(i, line, cropBox))
+        }
+        if (inputs.isEmpty()) return emptyMap()
+        return PpOcrEngine.recognizeBatch(context, bitmap, inputs)
     }
 
     /**

@@ -435,11 +435,18 @@ bool Runner::Init(const std::string& model_dir, const std::string& cache_dir, st
   std::vector<cl_platform_id> plats(nplat);
   cl.clGetPlatformIDs(nplat, plats.data(), nullptr);
 
+  cl_platform_id chosen_plat = nullptr;
   cl_device_id dev = nullptr;
   for (cl_platform_id plat : plats) {
     cl_uint ndev = 0;
-    if (cl.clGetDeviceIDs(plat, CL_DEVICE_TYPE_GPU, 1, &dev, &ndev) == CL_SUCCESS && ndev > 0) break;
-    if (cl.clGetDeviceIDs(plat, CL_DEVICE_TYPE_DEFAULT, 1, &dev, &ndev) == CL_SUCCESS && ndev > 0) break;
+    if (cl.clGetDeviceIDs(plat, CL_DEVICE_TYPE_GPU, 1, &dev, &ndev) == CL_SUCCESS && ndev > 0) {
+      chosen_plat = plat;
+      break;
+    }
+    if (cl.clGetDeviceIDs(plat, CL_DEVICE_TYPE_DEFAULT, 1, &dev, &ndev) == CL_SUCCESS && ndev > 0) {
+      chosen_plat = plat;
+      break;
+    }
   }
   if (!dev) {
     if (err_out) *err_out = "No OpenCL GPU device found";
@@ -454,9 +461,19 @@ bool Runner::Init(const std::string& model_dir, const std::string& cache_dir, st
   cl.clGetDeviceInfo(dev, CL_DRIVER_VERSION, sizeof(info_buf) - 1, info_buf, nullptr);
   impl_->driver_version = info_buf;
 
-  // Use default/normal GPU perf hint so Adreno doesn't artificially spike voltage/fans.
+  // Request Adreno high-performance clock hint so short 20-90ms OCR bursts run at full GPU
+  // frequency (680 MHz instead of 220 MHz idle). Include CL_CONTEXT_PLATFORM (0x1084) as required
+  // by Qualcomm's OpenCL ICD; falls back cleanly on non-Qualcomm drivers.
   cl_int status = CL_SUCCESS;
-  impl_->context = cl.clCreateContext(nullptr, 1, &dev, nullptr, nullptr, &status);
+  const cl_context_properties qcom_props[] = {
+      0x1084 /* CL_CONTEXT_PLATFORM */, reinterpret_cast<cl_context_properties>(chosen_plat),
+      CL_CONTEXT_PERF_HINT_QCOM, CL_PERF_HINT_HIGH_QCOM,
+      0
+  };
+  impl_->context = cl.clCreateContext(qcom_props, 1, &dev, nullptr, nullptr, &status);
+  if (status != CL_SUCCESS || !impl_->context) {
+    impl_->context = cl.clCreateContext(nullptr, 1, &dev, nullptr, nullptr, &status);
+  }
   if (status != CL_SUCCESS || !impl_->context) {
     if (err_out) *err_out = "clCreateContext failed: " + std::to_string(status);
     return false;
@@ -885,6 +902,299 @@ bool Runner::RunFloat32(const float* planar_bgr, int src_width,
   double gpu_ms = MsSince(t_gpu);
 
   if (stats) {
+    stats->prep_ms = 0.0;
+    stats->upload_ms = upload_ms;
+    stats->enqueue_ms = enqueue_ms;
+    stats->gpu_ms = gpu_ms;
+    stats->readback_ms = 0.0;
+    stats->bucket_width = bw;
+    stats->steps = static_cast<int>(bkt->steps);
+  }
+  return true;
+}
+
+bool Runner::RunRgbaStrip(const uint8_t* rgba_pixels, int img_w, int img_h, int row_stride_bytes,
+                          const std::vector<StripItem>& items, int strip_width,
+                          std::vector<int32_t>& out_tokens,
+                          RunStats* stats,
+                          std::string* err_out) {
+  if (!impl_->initialized || impl_->buckets.empty()) {
+    if (err_out) *err_out = "Runner not initialized";
+    return false;
+  }
+  if (!rgba_pixels || img_w <= 0 || img_h <= 0 || strip_width <= 0 || items.empty()) {
+    if (err_out) *err_out = "Invalid strip arguments";
+    return false;
+  }
+
+  const Bucket* bkt = &impl_->buckets.back();
+  for (const auto& b : impl_->buckets) {
+    if (static_cast<int>(b.width) >= strip_width) {
+      bkt = &b;
+      break;
+    }
+  }
+
+  constexpr int H = 48;
+  constexpr int C = 3;
+  const int bw = static_cast<int>(bkt->width);
+  const float norm_scale = 2.0f / 255.0f;
+
+  auto t_prep = std::chrono::steady_clock::now();
+
+  if (impl_->fp16) {
+    impl_->staging_fp16.assign(static_cast<size_t>(C * H * bw), 0u);
+  } else {
+    impl_->staging_fp32.assign(static_cast<size_t>(C * H * bw), 0.0f);
+  }
+
+  // Bilinear-sample each crop directly from Android RGBA_8888 (R=0, G=1, B=2) into planar BGR
+  // (plane 0 = B, plane 1 = G, plane 2 = R) normalized to [-1, 1].
+  for (const auto& item : items) {
+    const int left = std::clamp(item.left, 0, img_w - 1);
+    const int top = std::clamp(item.top, 0, img_h - 1);
+    const int right = std::clamp(item.right, left + 1, img_w);
+    const int bottom = std::clamp(item.bottom, top + 1, img_h);
+    const int src_w = right - left;
+    const int src_h = bottom - top;
+    const int dst_x0 = item.dst_x;
+    const int dst_w = item.dst_w;
+    if (dst_w <= 0 || dst_x0 < 0 || dst_x0 + dst_w > bw) continue;
+
+    // Precompute source coordinates & weights along both axes
+    std::vector<int> x0_arr(dst_w), x1_arr(dst_w);
+    std::vector<float> wx_arr(dst_w);
+    int y0_arr[H], y1_arr[H];
+    float wy_arr[H];
+
+    if (!item.rotated) {
+      const float sx_ratio = static_cast<float>(src_w) / static_cast<float>(dst_w);
+      const float sy_ratio = static_cast<float>(src_h) / static_cast<float>(H);
+      for (int dx = 0; dx < dst_w; ++dx) {
+        float fx = (static_cast<float>(dx) + 0.5f) * sx_ratio - 0.5f;
+        if (fx < 0.0f) fx = 0.0f;
+        float max_x = static_cast<float>(src_w - 1);
+        if (fx > max_x) fx = max_x;
+        int ix = static_cast<int>(fx);
+        x0_arr[dx] = left + ix;
+        x1_arr[dx] = left + std::min(ix + 1, src_w - 1);
+        wx_arr[dx] = fx - static_cast<float>(ix);
+      }
+      for (int dy = 0; dy < H; ++dy) {
+        float fy = (static_cast<float>(dy) + 0.5f) * sy_ratio - 0.5f;
+        if (fy < 0.0f) fy = 0.0f;
+        float max_y = static_cast<float>(src_h - 1);
+        if (fy > max_y) fy = max_y;
+        int iy = static_cast<int>(fy);
+        y0_arr[dy] = top + iy;
+        y1_arr[dy] = top + std::min(iy + 1, src_h - 1);
+        wy_arr[dy] = fy - static_cast<float>(iy);
+      }
+
+      if (impl_->fp16) {
+        uint16_t* dst_b_base = impl_->staging_fp16.data();
+        uint16_t* dst_g_base = dst_b_base + H * bw;
+        uint16_t* dst_r_base = dst_g_base + H * bw;
+        for (int dy = 0; dy < H; ++dy) {
+          const uint8_t* row0 = rgba_pixels + static_cast<size_t>(y0_arr[dy]) * row_stride_bytes;
+          const uint8_t* row1 = rgba_pixels + static_cast<size_t>(y1_arr[dy]) * row_stride_bytes;
+          const float wy1 = wy_arr[dy];
+          const float wy0 = 1.0f - wy1;
+          const size_t row_off = static_cast<size_t>(dy) * bw + dst_x0;
+          uint16_t* db = dst_b_base + row_off;
+          uint16_t* dg = dst_g_base + row_off;
+          uint16_t* dr = dst_r_base + row_off;
+          for (int dx = 0; dx < dst_w; ++dx) {
+            const int sx0 = x0_arr[dx] * 4;
+            const int sx1 = x1_arr[dx] * 4;
+            const float wx1 = wx_arr[dx];
+            const float wx0 = 1.0f - wx1;
+            const float w00 = wy0 * wx0;
+            const float w01 = wy0 * wx1;
+            const float w10 = wy1 * wx0;
+            const float w11 = wy1 * wx1;
+            const uint8_t* p00 = row0 + sx0;
+            const uint8_t* p01 = row0 + sx1;
+            const uint8_t* p10 = row1 + sx0;
+            const uint8_t* p11 = row1 + sx1;
+            const float r = p00[0] * w00 + p01[0] * w01 + p10[0] * w10 + p11[0] * w11;
+            const float g = p00[1] * w00 + p01[1] * w01 + p10[1] * w10 + p11[1] * w11;
+            const float b = p00[2] * w00 + p01[2] * w01 + p10[2] * w10 + p11[2] * w11;
+            db[dx] = FloatToHalf(b * norm_scale - 1.0f);
+            dg[dx] = FloatToHalf(g * norm_scale - 1.0f);
+            dr[dx] = FloatToHalf(r * norm_scale - 1.0f);
+          }
+        }
+      } else {
+        float* dst_b_base = impl_->staging_fp32.data();
+        float* dst_g_base = dst_b_base + H * bw;
+        float* dst_r_base = dst_g_base + H * bw;
+        for (int dy = 0; dy < H; ++dy) {
+          const uint8_t* row0 = rgba_pixels + static_cast<size_t>(y0_arr[dy]) * row_stride_bytes;
+          const uint8_t* row1 = rgba_pixels + static_cast<size_t>(y1_arr[dy]) * row_stride_bytes;
+          const float wy1 = wy_arr[dy];
+          const float wy0 = 1.0f - wy1;
+          const size_t row_off = static_cast<size_t>(dy) * bw + dst_x0;
+          float* db = dst_b_base + row_off;
+          float* dg = dst_g_base + row_off;
+          float* dr = dst_r_base + row_off;
+          for (int dx = 0; dx < dst_w; ++dx) {
+            const int sx0 = x0_arr[dx] * 4;
+            const int sx1 = x1_arr[dx] * 4;
+            const float wx1 = wx_arr[dx];
+            const float wx0 = 1.0f - wx1;
+            const float w00 = wy0 * wx0;
+            const float w01 = wy0 * wx1;
+            const float w10 = wy1 * wx0;
+            const float w11 = wy1 * wx1;
+            const uint8_t* p00 = row0 + sx0;
+            const uint8_t* p01 = row0 + sx1;
+            const uint8_t* p10 = row1 + sx0;
+            const uint8_t* p11 = row1 + sx1;
+            db[dx] = (p00[2] * w00 + p01[2] * w01 + p10[2] * w10 + p11[2] * w11) * norm_scale - 1.0f;
+            dg[dx] = (p00[1] * w00 + p01[1] * w01 + p10[1] * w10 + p11[1] * w11) * norm_scale - 1.0f;
+            dr[dx] = (p00[0] * w00 + p01[0] * w01 + p10[0] * w10 + p11[0] * w11) * norm_scale - 1.0f;
+          }
+        }
+      }
+    } else {
+      // 90 deg CCW rotation for vertical tategaki crops:
+      // dstX [0..dst_w) traverses source Y [top..bottom),
+      // dstY [0..H) traverses source X [right-1..left].
+      const float sy_ratio = static_cast<float>(src_h) / static_cast<float>(dst_w);
+      const float sx_ratio = static_cast<float>(src_w) / static_cast<float>(H);
+      for (int dx = 0; dx < dst_w; ++dx) {
+        float fy = (static_cast<float>(dx) + 0.5f) * sy_ratio - 0.5f;
+        if (fy < 0.0f) fy = 0.0f;
+        float max_y = static_cast<float>(src_h - 1);
+        if (fy > max_y) fy = max_y;
+        int iy = static_cast<int>(fy);
+        x0_arr[dx] = top + iy;
+        x1_arr[dx] = top + std::min(iy + 1, src_h - 1);
+        wx_arr[dx] = fy - static_cast<float>(iy);
+      }
+      for (int dy = 0; dy < H; ++dy) {
+        float fx = static_cast<float>(src_w) - (static_cast<float>(dy) + 0.5f) * sx_ratio - 0.5f;
+        if (fx < 0.0f) fx = 0.0f;
+        float max_x = static_cast<float>(src_w - 1);
+        if (fx > max_x) fx = max_x;
+        int ix = static_cast<int>(fx);
+        y0_arr[dy] = left + ix;
+        y1_arr[dy] = left + std::min(ix + 1, src_w - 1);
+        wy_arr[dy] = fx - static_cast<float>(ix);
+      }
+
+      if (impl_->fp16) {
+        uint16_t* dst_b_base = impl_->staging_fp16.data();
+        uint16_t* dst_g_base = dst_b_base + H * bw;
+        uint16_t* dst_r_base = dst_g_base + H * bw;
+        for (int dy = 0; dy < H; ++dy) {
+          const int sx0 = y0_arr[dy] * 4;
+          const int sx1 = y1_arr[dy] * 4;
+          const float wx1 = wy_arr[dy];
+          const float wx0 = 1.0f - wx1;
+          const size_t row_off = static_cast<size_t>(dy) * bw + dst_x0;
+          uint16_t* db = dst_b_base + row_off;
+          uint16_t* dg = dst_g_base + row_off;
+          uint16_t* dr = dst_r_base + row_off;
+          for (int dx = 0; dx < dst_w; ++dx) {
+            const uint8_t* row0 = rgba_pixels + static_cast<size_t>(x0_arr[dx]) * row_stride_bytes;
+            const uint8_t* row1 = rgba_pixels + static_cast<size_t>(x1_arr[dx]) * row_stride_bytes;
+            const float wy1 = wx_arr[dx];
+            const float wy0 = 1.0f - wy1;
+            const float w00 = wy0 * wx0;
+            const float w01 = wy0 * wx1;
+            const float w10 = wy1 * wx0;
+            const float w11 = wy1 * wx1;
+            const uint8_t* p00 = row0 + sx0;
+            const uint8_t* p01 = row0 + sx1;
+            const uint8_t* p10 = row1 + sx0;
+            const uint8_t* p11 = row1 + sx1;
+            const float r = p00[0] * w00 + p01[0] * w01 + p10[0] * w10 + p11[0] * w11;
+            const float g = p00[1] * w00 + p01[1] * w01 + p10[1] * w10 + p11[1] * w11;
+            const float b = p00[2] * w00 + p01[2] * w01 + p10[2] * w10 + p11[2] * w11;
+            db[dx] = FloatToHalf(b * norm_scale - 1.0f);
+            dg[dx] = FloatToHalf(g * norm_scale - 1.0f);
+            dr[dx] = FloatToHalf(r * norm_scale - 1.0f);
+          }
+        }
+      } else {
+        float* dst_b_base = impl_->staging_fp32.data();
+        float* dst_g_base = dst_b_base + H * bw;
+        float* dst_r_base = dst_g_base + H * bw;
+        for (int dy = 0; dy < H; ++dy) {
+          const int sx0 = y0_arr[dy] * 4;
+          const int sx1 = y1_arr[dy] * 4;
+          const float wx1 = wy_arr[dy];
+          const float wx0 = 1.0f - wx1;
+          const size_t row_off = static_cast<size_t>(dy) * bw + dst_x0;
+          float* db = dst_b_base + row_off;
+          float* dg = dst_g_base + row_off;
+          float* dr = dst_r_base + row_off;
+          for (int dx = 0; dx < dst_w; ++dx) {
+            const uint8_t* row0 = rgba_pixels + static_cast<size_t>(x0_arr[dx]) * row_stride_bytes;
+            const uint8_t* row1 = rgba_pixels + static_cast<size_t>(x1_arr[dx]) * row_stride_bytes;
+            const float wy1 = wx_arr[dx];
+            const float wy0 = 1.0f - wy1;
+            const float w00 = wy0 * wx0;
+            const float w01 = wy0 * wx1;
+            const float w10 = wy1 * wx0;
+            const float w11 = wy1 * wx1;
+            const uint8_t* p00 = row0 + sx0;
+            const uint8_t* p01 = row0 + sx1;
+            const uint8_t* p10 = row1 + sx0;
+            const uint8_t* p11 = row1 + sx1;
+            db[dx] = (p00[2] * w00 + p01[2] * w01 + p10[2] * w10 + p11[2] * w11) * norm_scale - 1.0f;
+            dg[dx] = (p00[1] * w00 + p01[1] * w01 + p10[1] * w10 + p11[1] * w11) * norm_scale - 1.0f;
+            dr[dx] = (p00[0] * w00 + p01[0] * w01 + p10[0] * w10 + p11[0] * w11) * norm_scale - 1.0f;
+          }
+        }
+      }
+    }
+  }
+  double prep_ms = MsSince(t_prep);
+
+  auto t_up = std::chrono::steady_clock::now();
+  auto& cl = impl_->cl;
+  const void* upload_ptr = impl_->fp16
+      ? static_cast<const void*>(impl_->staging_fp16.data())
+      : static_cast<const void*>(impl_->staging_fp32.data());
+  cl_int err = cl.clEnqueueWriteBuffer(impl_->queue, impl_->input_buf, CL_FALSE,
+                                       0, bkt->input_bytes, upload_ptr, 0, nullptr, nullptr);
+  if (err != CL_SUCCESS) {
+    if (err_out) *err_out = "clEnqueueWriteBuffer failed: " + std::to_string(err);
+    return false;
+  }
+  double upload_ms = MsSince(t_up);
+
+  auto t_enq = std::chrono::steady_clock::now();
+  for (size_t di = 0; di < bkt->dispatches.size(); ++di) {
+    const auto& d = bkt->dispatches[di];
+    const size_t* lws_ptr = d.has_local ? d.lws : nullptr;
+    err = cl.clEnqueueNDRangeKernel(impl_->queue, bkt->bound_kernels[di],
+                                    d.work_dim, nullptr, d.gws, lws_ptr,
+                                    0, nullptr, nullptr);
+    if (err != CL_SUCCESS) {
+      if (err_out) *err_out = "clEnqueueNDRangeKernel failed (" + std::to_string(err) + ") at dispatch " + std::to_string(di);
+      return false;
+    }
+  }
+  cl.clFlush(impl_->queue);
+  double enqueue_ms = MsSince(t_enq);
+
+  auto t_gpu = std::chrono::steady_clock::now();
+  out_tokens.resize(bkt->steps);
+  err = cl.clEnqueueReadBuffer(impl_->queue, impl_->scratch_bufs[bkt->out_scratch_idx],
+                               CL_TRUE, 0, bkt->output_bytes, out_tokens.data(),
+                               0, nullptr, nullptr);
+  if (err != CL_SUCCESS) {
+    if (err_out) *err_out = "clEnqueueReadBuffer failed: " + std::to_string(err);
+    return false;
+  }
+  double gpu_ms = MsSince(t_gpu);
+
+  if (stats) {
+    stats->prep_ms = prep_ms;
     stats->upload_ms = upload_ms;
     stats->enqueue_ms = enqueue_ms;
     stats->gpu_ms = gpu_ms;

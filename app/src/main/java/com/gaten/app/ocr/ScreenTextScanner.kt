@@ -49,12 +49,37 @@ object ScreenTextScanner {
      * successful scan that read no line at all is still an index, an empty one. On failure the
      * region path still works, so nothing is logged as a crash. Never throws.
      */
+    /** Longest side used for fast ML Kit box detection when PP-OCRv6 tinygrad will read every line. */
+    private const val FAST_DETECT_MAX_SIDE = 960
+
     suspend fun scan(context: Context, bitmap: Bitmap): ScreenText? {
         val startedAt = SystemClock.elapsedRealtime()
+        val fastTinygradDetect = RecognitionPreference.mode(context) == RecognitionMode.PP_MEDIUM &&
+            TinygradOcrEngine.isBundlePresent(context)
         val lines = try {
             val boxes = JapaneseOcr.detectBoxesWithPpOcr(context, bitmap)
             if (boxes != null) {
                 boxes.map { boxOnlyLine(it) }
+            } else if (fastTinygradDetect) {
+                // Fast box-detection pass: downscale 1920x1080 -> 960x540 (4x fewer pixels!) for
+                // ML Kit line geometry, and skip InkProjection since tinygrad CTC immediately
+                // supplies exact glyph-anchored character boxes for every line.
+                val longest = maxOf(bitmap.width, bitmap.height)
+                val scale = if (longest > FAST_DETECT_MAX_SIDE) FAST_DETECT_MAX_SIDE.toFloat() / longest else 1f
+                val detW = (bitmap.width * scale).toInt().coerceAtLeast(64)
+                val detH = (bitmap.height * scale).toInt().coerceAtLeast(64)
+                val detBmp = if (scale < 0.99f) Bitmap.createScaledBitmap(bitmap, detW, detH, true) else bitmap
+                val invX = bitmap.width.toFloat() / detBmp.width.toFloat()
+                val invY = bitmap.height.toFloat() / detBmp.height.toFloat()
+                try {
+                    JapaneseOcr.mlKitResult(detBmp).textBlocks
+                        .flatMapIndexed { blockIndex, block ->
+                            val blockId = blockIndex + 1
+                            block.lines.mapNotNull { toFastScreenLine(it, invX, invY, bitmap.width, bitmap.height, blockId) }
+                        }
+                } finally {
+                    if (detBmp !== bitmap) detBmp.recycle()
+                }
             } else {
                 JapaneseOcr.mlKitResult(bitmap).textBlocks
                     .flatMapIndexed { blockIndex, block ->
@@ -68,8 +93,36 @@ object ScreenTextScanner {
             Log.w(TAG, "Full-screen OCR failed", e)
             return null
         }
-        Log.d(TAG, "Indexed ${lines.size} lines in ${SystemClock.elapsedRealtime() - startedAt} ms")
+        Log.d(TAG, "Indexed ${lines.size} lines in ${SystemClock.elapsedRealtime() - startedAt} ms (fastDet=$fastTinygradDetect)")
         return ScreenText(lines, bitmap.width, bitmap.height)
+    }
+
+    /** Fast detector-only line conversion (unscaled from downsampled ML Kit pass, zero InkProjection). */
+    private fun toFastScreenLine(
+        line: Text.Line,
+        invX: Float,
+        invY: Float,
+        bitmapWidth: Int,
+        bitmapHeight: Int,
+        blockId: Int
+    ): ScreenLine? {
+        val text = line.text.trim()
+        if (text.isEmpty()) return null
+        val rect = line.boundingBox ?: return null
+        val left = (rect.left * invX).toInt().coerceIn(0, bitmapWidth - 1)
+        val top = (rect.top * invY).toInt().coerceIn(0, bitmapHeight - 1)
+        val right = kotlin.math.ceil(rect.right * invX).toInt().coerceIn(left + 1, bitmapWidth)
+        val bottom = kotlin.math.ceil(rect.bottom * invY).toInt().coerceIn(top + 1, bitmapHeight)
+        val box = Box(left, top, right, bottom)
+        val vertical = box.height > box.width * 1.5 && text.length > 1
+        return ScreenLine(
+            text = text,
+            bounds = box,
+            vertical = vertical,
+            charBoxes = interpolateCharBoxes(text, box, vertical),
+            detectorBounds = box,
+            blockId = blockId
+        )
     }
 
     /**

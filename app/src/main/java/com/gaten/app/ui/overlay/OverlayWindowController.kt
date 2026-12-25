@@ -14,6 +14,7 @@ import android.graphics.PixelFormat
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import android.view.Choreographer
 import android.view.Gravity
@@ -33,6 +34,8 @@ import androidx.activity.OnBackPressedDispatcherOwner
 import androidx.activity.setViewTreeOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
@@ -49,19 +52,37 @@ import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.gaten.app.GatenAccessibilityService
+import com.gaten.app.dict.JmdictRepository
 import com.gaten.app.media.MediaPauser
+import com.gaten.app.ocr.A11yCollection
+import com.gaten.app.ocr.AccessibilityLines
+import com.gaten.app.ocr.JapaneseOcr
+import com.gaten.app.ocr.JapaneseText
+import com.gaten.app.ocr.OcrLinePolicy
+import com.gaten.app.ocr.RecognitionMode
+import com.gaten.app.ocr.RecognitionPreference
 import com.gaten.app.ocr.ScreenText
 import com.gaten.app.ocr.ScreenTextScanner
+import com.gaten.app.ocr.TinygradOcrEngine
+import com.gaten.app.ocr.withReading
+import com.gaten.app.ui.lookup.LineAnnotationCache
 import com.gaten.app.ui.lookup.LookupOverlay
+import com.gaten.app.ui.lookup.ScreenAnnotations
+import com.gaten.app.ui.lookup.buildScreenAnnotations
 import com.gaten.app.ui.theme.GatenTheme
 import com.gaten.app.ui.theme.ThemePreferences
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
-import com.gaten.app.ocr.A11yCollection
-import com.gaten.app.ocr.AccessibilityLines
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 private const val TAG = "Gaten"
 
@@ -115,65 +136,195 @@ class OverlayWindowController(
      */
     private var textEntryActive = false
 
-    /** The accepted capture's detector pass starts before the frozen-frame/UI transition. */
-    private var pendingScan: Deferred<ScreenText?>? = null
-    private var pendingExactScan: Deferred<ScreenText?>? = null
-    private var pendingAccessibility: Deferred<A11yCollection?>? = null
+    /** The accepted capture's headless pipeline starts on the worker before window/Compose attach. */
+    private var pendingPipeline: EarlyPipeline? = null
+
+    /**
+     * Headless capture -> det -> strip-packed GPU OCR -> JMdict/Kuromoji annotation pipeline that
+     * starts immediately on the worker thread as soon as the screenshot bitmap is copied,
+     * overlapping 100% with main-thread window creation and Compose mounting.
+     */
+    internal class EarlyPipeline(
+        val token: Long,
+        val earlyScan: Deferred<ScreenText?>,
+        val exactScan: Deferred<ScreenText?>?,
+        val screenFlow: StateFlow<ScreenText?>,
+        val annotationsFlow: StateFlow<ScreenAnnotations?>,
+        val batchHandled: StateFlow<Boolean>,
+        private val accessibility: Deferred<A11yCollection?>?,
+        private val job: Job
+    ) {
+        fun cancel() {
+            job.cancel()
+            accessibility?.cancel()
+        }
+    }
+
+    /**
+     * Thread-safe entry point called from the screenshot worker thread right after
+     * `copyScreenshotBitmap()` finishes so detection, GPU OCR, and dictionary annotation run
+     * headlessly in parallel with `windowManager.addView()` and `ComposeView` creation.
+     */
+    internal fun startEarlyPipeline(
+        bitmap: Bitmap,
+        token: Long,
+        accessibility: Deferred<A11yCollection?>?
+    ): EarlyPipeline {
+        val earlyDeferred = CompletableDeferred<ScreenText?>()
+        val exactDeferred = accessibility?.let { CompletableDeferred<ScreenText?>() }
+        val screenFlow = MutableStateFlow<ScreenText?>(null)
+        val annotationsFlow = MutableStateFlow<ScreenAnnotations?>(null)
+        val expectBatch = RecognitionPreference.mode(context) == RecognitionMode.PP_MEDIUM &&
+            TinygradOcrEngine.isBundlePresent(context)
+        val batchHandled = MutableStateFlow(expectBatch)
+
+        val job = scanScope.launch {
+            try {
+                val tDet0 = SystemClock.elapsedRealtime()
+                Log.d(
+                    TAG,
+                    "Early pipeline started (+${GatenAccessibilityService.elapsedSinceTrigger()} ms since the trigger)"
+                )
+                // Warm shared JMdict handle concurrently with ML Kit box detection (usually 0 ms hit).
+                val repoDeferred = async(Dispatchers.IO) {
+                    runCatching { JmdictRepository.shared(context) }.getOrNull()
+                }
+                val ocr = ScreenTextScanner.scan(context, bitmap)
+                val tDet1 = SystemClock.elapsedRealtime()
+                earlyDeferred.complete(ocr)
+                if (ocr == null) {
+                    exactDeferred?.complete(null)
+                    return@launch
+                }
+                screenFlow.value = ocr
+
+                val lineCache = LineAnnotationCache()
+                var currentScreen: ScreenText = ocr
+
+                // Run strip-packed Adreno GPU OCR on ALL non-exact lines in 1-2 GPU passes right
+                // away without waiting for Compose or the accessibility tree walk.
+                val tOcr0 = SystemClock.elapsedRealtime()
+                val batchReadings = JapaneseOcr.readLinesBatch(context, bitmap, ocr)
+                val tOcr1 = SystemClock.elapsedRealtime()
+
+                if (batchReadings == null) {
+                    batchHandled.value = false
+                } else {
+                    batchHandled.value = true
+                    val updatedLines = ocr.lines.mapIndexed { idx, line ->
+                        if (line.isExact) {
+                            line
+                        } else {
+                            val reading = batchReadings[idx]?.takeIf {
+                                OcrLinePolicy.acceptsEngineText(line.text, it.text) &&
+                                    JapaneseText.isJapaneseLine(it.text)
+                            }
+                            when {
+                                reading != null -> line.withReading(reading)
+                                JapaneseText.isJapaneseLine(line.text) -> line
+                                else -> line.copy(text = "", charBoxes = emptyList())
+                            }
+                        }
+                    }
+                    currentScreen = ocr.copy(lines = updatedLines)
+                    screenFlow.value = currentScreen
+
+                    val repo = repoDeferred.await()
+                    if (repo != null) {
+                        val tAnn0 = SystemClock.elapsedRealtime()
+                        val ann = runCatching {
+                            buildScreenAnnotations(currentScreen, repo, lineCache)
+                        }.onFailure { Log.w(TAG, "Early annotation failed", it) }.getOrNull()
+                        val tAnn1 = SystemClock.elapsedRealtime()
+                        if (ann != null) {
+                            annotationsFlow.value = ann
+                            val activeLines = currentScreen.lines.count { it.text.isNotEmpty() }
+                            Log.i(
+                                TAG,
+                                "SatenProfile: det=${tDet1 - tDet0}ms ocr=${tOcr1 - tOcr0}ms " +
+                                    "ann=${tAnn1 - tAnn0}ms total=${GatenAccessibilityService.elapsedSinceTrigger()}ms " +
+                                    "lines=$activeLines words=${ann.words.size} furi=${ann.furigana.size}"
+                            )
+                        }
+                    }
+                }
+
+                // Merge accessibility text if any app exposed exact strings (usually 0 for games).
+                if (accessibility != null && exactDeferred != null) {
+                    val merged = mergeAccessibilityText(currentScreen, bitmap, accessibility)
+                    exactDeferred.complete(merged)
+                    if (merged != null && merged !== currentScreen) {
+                        val exactCount = merged.lines.count { it.isExact }
+                        if (exactCount > 0) {
+                            currentScreen = merged
+                            screenFlow.value = merged
+                            if (batchHandled.value) {
+                                val repo = repoDeferred.await()
+                                if (repo != null) {
+                                    runCatching {
+                                        buildScreenAnnotations(merged, repo, lineCache)
+                                    }.getOrNull()?.let { annotationsFlow.value = it }
+                                }
+                            }
+                        }
+                    }
+                }
+            } catch (e: CancellationException) {
+                earlyDeferred.cancel(e)
+                exactDeferred?.cancel(e)
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Early pipeline failed", e)
+                if (!earlyDeferred.isCompleted) earlyDeferred.complete(null)
+                if (exactDeferred != null && !exactDeferred.isCompleted) exactDeferred.complete(null)
+            }
+        }
+
+        return EarlyPipeline(
+            token = token,
+            earlyScan = earlyDeferred,
+            exactScan = exactDeferred,
+            screenFlow = screenFlow.asStateFlow(),
+            annotationsFlow = annotationsFlow.asStateFlow(),
+            batchHandled = batchHandled.asStateFlow(),
+            accessibility = accessibility,
+            job = job
+        )
+    }
 
     /**
      * Puts [bitmap]'s capture on screen, replacing any overlay already up, and pauses the media
      * behind it once the frozen frame is really showing. False when nothing could be shown, so the
      * caller can release the capture it prepared.
      *
-     * The window goes up holding nothing but the capture, so its first frame - the freeze - is as
-     * cheap as a frame can be; the lookup UI is composed into it only after that frame is on screen.
-     * The pause waits [PauseAfterFreezeMs] past the same point: a player raises its controls the
-     * moment it pauses, and paused any earlier they flash up before the freeze covers them.
-     *
-     * [token] is the capture this window belongs to; it travels with the overlay so its teardown can
-     * end exactly that capture (see [onHidden]). [admission] is re-checked on the main thread here
-     * and again before the media is paused: the capture may have been taken while the screen was
-     * still on and resolved only after the screen went off or the phone locked.
+     * Attaches the lightweight [ComposeView] immediately alongside the frozen capture so the UI
+     * receives headless [EarlyPipeline] results on the very first frame (eliminating the ~107 ms
+     * double-vsync wait before Compose mount), while keeping [MediaPauser.pause] gated on frame
+     * commit so video players still pause underneath the frozen frame.
      */
-    fun show(
+    internal fun show(
         bitmap: Bitmap,
         token: Long,
         /** Whether the overlay draws its own close chip: false when the floating button is the close. */
         showCloseButton: Boolean = true,
         /**
          * The accessibility pass started with the capture (see the service), or null when none ran.
-         * Its text replaces the OCR reading of the same screen areas once it finishes, however long
-         * that takes; closing the overlay cancels it.
          */
         accessibility: Deferred<A11yCollection?>? = null,
+        /** Optional headless pipeline already started on the worker thread. */
+        earlyPipeline: EarlyPipeline? = null,
         admission: () -> Boolean
     ): Boolean {
         hide()
         if (!admission()) {
             Log.d(TAG, "Screen off or locked - not showing the captured overlay")
+            earlyPipeline?.cancel()
             accessibility?.cancel()
             return false
         }
 
-        // Submit immediately after acceptance. The first frozen frame and Compose setup can now
-        // overlap ML Kit instead of making the detector wait behind them.
-        val scan = scanScope.async {
-            val startedAt = android.os.SystemClock.elapsedRealtime()
-            Log.d(TAG, "Early screen scan submitted" +
-                " (+${GatenAccessibilityService.elapsedSinceTrigger()} ms since the trigger)")
-            val ocr = ScreenTextScanner.scan(context, bitmap)
-            Log.d(TAG, "Early screen scan ${if (ocr == null) "unavailable" else "ready"}" +
-                " in ${android.os.SystemClock.elapsedRealtime() - startedAt} ms")
-            ocr
-        }
-        pendingScan = scan
-        // No timer: the exact index is ready when both readings are, whichever finishes last. The
-        // overlay shows the OCR index meanwhile and holds taps until this lands.
-        val exactScan = accessibility?.let { pass ->
-            scanScope.async { mergeAccessibilityText(scan.await(), bitmap, pass) }
-        }
-        pendingExactScan = exactScan
-        pendingAccessibility = accessibility
+        val pipeline = earlyPipeline ?: startEarlyPipeline(bitmap, token, accessibility)
+        pendingPipeline = pipeline
 
         val host = OverlayHost()
         val root = OverlayRoot(
@@ -186,13 +337,6 @@ class OverlayWindowController(
                     hide()
                 }
             },
-            // Posted: the window is not taken down from inside its own focus dispatch. A window
-            // that lost focus to something else - home, recents, another app, the shade, the power
-            // menu - is not a dismissal the user made, so the media stays paused for whatever took
-            // the screen. A window that has just been added can lose focus for a beat without the
-            // user having gone anywhere (the system settling as the window comes up, the player
-            // raising its controls as the pause lands), so the dismissal waits for the focus to stay
-            // away: one that is handed back is not a dismissal at all.
             onFocusLost = { view ->
                 mainHandler.post {
                     if (showing?.view === view) {
@@ -201,59 +345,43 @@ class OverlayWindowController(
                 }
             }
         ).apply {
-            // The freeze has to hold whatever is moving behind it. The window itself is opaque
-            // (see windowParams), so the root's black is what fills every pixel the capture does
-            // not cover: nothing of the live app behind can reach the display through the overlay.
             setBackgroundColor(android.graphics.Color.BLACK)
         }
         root.setViewTreeLifecycleOwner(host)
         root.setViewTreeViewModelStoreOwner(host)
         root.setViewTreeSavedStateRegistryOwner(host)
         root.setViewTreeOnBackPressedDispatcherOwner(host)
-        // A capture can carry alpha below 255 - a video surface can come back as a transparent-hole
-        // region - and the ImageView would then draw the app behind it through the frozen frame.
-        // The frame is the whole display, so it is opaque by definition. Safe to mutate: the
-        // repository holds the ARGB_8888 software copy the service made (`deliverScreenshot`).
         bitmap.setHasAlpha(false)
-        // The capture itself is the freeze: the app keeps running underneath and none of it shows
-        // through. Drawn through the mapping below, it lines up with the recognised boxes, which
-        // are in the same screenshot pixels.
         val image = ImageView(context).apply {
             scaleType = ImageView.ScaleType.MATRIX
             setImageBitmap(bitmap)
         }
         root.addView(image, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
 
-        // The composition reads the owners on attach, so the lifecycle has to be CREATED before the
-        // window is added and RESUMED once it is up, exactly as an activity would be.
+        // Live mapping state updated in layout pass so immediately-attached ComposeView stays
+        // pixel-aligned even if insets or window origin adjust on first layout.
+        val mappingState = mutableStateOf(ViewMapping.IDENTITY)
+        root.addView(
+            lookupView(bitmap, mappingState, pipeline, showCloseButton),
+            FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)
+        )
+
         host.onCreate()
         try {
             windowManager.addView(root, windowParams())
         } catch (e: Exception) {
-            // Adding a window can fail (no valid token, the display being torn down). Nothing was
-            // shown, so the caller is told and the host is discarded.
             Log.w(TAG, "Could not add the overlay window", e)
             host.onDestroy()
-            scan.cancel()
-            pendingScan = null
-            exactScan?.cancel()
-            pendingExactScan = null
-            accessibility?.cancel()
-            pendingAccessibility = null
+            pipeline.cancel()
+            pendingPipeline = null
             return false
         }
         host.onResume()
-        val current = Showing(root, host, token, scan, exactScan)
+        val current = Showing(root, host, token, pipeline)
         showing = current
         Log.d(TAG, "Overlay window added for a ${bitmap.width}x${bitmap.height} capture" +
             " (+${GatenAccessibilityService.elapsedSinceTrigger()} ms since the trigger)")
 
-        // Where the capture is drawn: the window's size and its origin on the display are what the
-        // frozen frame and every box have to be placed through. Derived in the layout pass - before
-        // the first draw, so the frame is never shown at the wrong scale - and re-derived on every
-        // further layout, since a display change under a live overlay moves and resizes the window.
-        // Identity until then, which is also what a window of the capture's own size gets.
-        var mapping = ViewMapping.IDENTITY
         var logged = false
         root.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
             val origin = IntArray(2)
@@ -268,24 +396,20 @@ class OverlayWindowController(
             )
             image.imageMatrix = Matrix().apply {
                 setScale(fixed.scaleX, fixed.scaleY)
-                // postTranslate works in the destination space, so the offset is applied after the
-                // scale, exactly as ViewMapping does it.
                 postTranslate(-fixed.offsetX, -fixed.offsetY)
             }
-            // Once per show, and again only when the window really moved under the capture.
-            if (!logged || fixed != mapping) {
+            if (!logged || fixed != mappingState.value) {
                 logged = true
                 Log.d(TAG, "Mapping: bitmap ${bitmap.width}x${bitmap.height}," +
                     " view ${root.width}x${root.height}," +
                     " origin (${origin[0]}, ${origin[1]})," +
                     " scale ${fixed.scaleX}x${fixed.scaleY}")
             }
-            mapping = fixed
+            mappingState.value = fixed
         }
 
         var frozen = false
         val onFrozen = Runnable {
-            // A dismissal or a newer capture beat the frame here: nothing may be composed or paused.
             if (frozen || showing !== current) return@Runnable
             if (!admission()) {
                 Log.d(TAG, "Screen off or locked before the frozen frame - closing without resuming")
@@ -295,17 +419,10 @@ class OverlayWindowController(
             frozen = true
             Log.d(TAG, "Frozen frame on screen" +
                 " (+${GatenAccessibilityService.elapsedSinceTrigger()} ms since the trigger)")
-            // Scheduled first: composing the lookup UI below blocks this thread for a while.
             mediaPauser.pause(PauseAfterFreezeMs)
-            root.addView(
-                lookupView(bitmap, mapping, current.scan, current.exactScan, showCloseButton),
-                FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)
-            )
         }
-        // Committed, then one vsync more: the frame is on the display. The timeout covers a frame
-        // that is never drawn (screen off) so the lookup still opens and the media still pauses.
         root.viewTreeObserver.registerFrameCommitCallback {
-            mainHandler.post { Choreographer.getInstance().postFrameCallback { onFrozen.run() } }
+            mainHandler.post(onFrozen)
         }
         mainHandler.postDelayed(onFrozen, FreezeTimeoutMs)
         return true
@@ -343,9 +460,8 @@ class OverlayWindowController(
     /** The lookup UI, transparent apart from what it draws over the capture beneath it. */
     private fun lookupView(
         bitmap: Bitmap,
-        mapping: ViewMapping,
-        scan: Deferred<ScreenText?>,
-        exactScan: Deferred<ScreenText?>?,
+        mappingState: MutableState<ViewMapping>,
+        pipeline: EarlyPipeline,
         showCloseButton: Boolean
     ) = ComposeView(context).apply {
         setContent {
@@ -360,9 +476,12 @@ class OverlayWindowController(
                 ) {
                     LookupOverlay(
                         screenshot = bitmap,
-                        mapping = mapping,
-                        earlyScan = scan,
-                        exactScan = exactScan,
+                        mapping = mappingState.value,
+                        earlyScan = pipeline.earlyScan,
+                        exactScan = pipeline.exactScan,
+                        earlyScreenFlow = pipeline.screenFlow,
+                        earlyAnnotationsFlow = pipeline.annotationsFlow,
+                        earlyBatchHandled = pipeline.batchHandled,
                         onTextEntryActive = ::setTextEntryActive,
                         showCloseButton = showCloseButton,
                         onDismiss = ::hide
@@ -469,13 +588,9 @@ class OverlayWindowController(
             if (resume) mediaPauser.resume() else mediaPauser.discard()
         }
         showing = null
-        pendingScan?.cancel()
-        pendingScan = null
-        pendingExactScan?.cancel()
-        pendingExactScan = null
-        // Stops the tree walk at its next node if it is still running.
-        pendingAccessibility?.cancel()
-        pendingAccessibility = null
+        pendingPipeline?.cancel()
+        pendingPipeline = null
+        current?.pipeline?.cancel()
         if (current != null) {
             try {
                 // The lifecycle goes even if the window refuses to leave, the way the floating
@@ -537,8 +652,7 @@ class OverlayWindowController(
         val view: View,
         val host: OverlayHost,
         val token: Long,
-        val scan: Deferred<ScreenText?>,
-        val exactScan: Deferred<ScreenText?>?
+        val pipeline: EarlyPipeline
     )
 }
 

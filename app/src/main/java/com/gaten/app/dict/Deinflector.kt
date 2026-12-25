@@ -277,6 +277,17 @@ object Deinflector {
     /** The complete rule table; for equal keys the declaration order above decides. */
     private val RULES: List<Rule> = buildRules()
 
+    /**
+     * Rules indexed by the last character of [Rule.from] for O(1) candidate lookup instead of
+     * scanning all ~550 suffix rules on every substring probe. Empty-suffix rules (bare ichidan
+     * continuative stem) are kept separate and only checked at depth 0 when allowed.
+     */
+    private val RULES_BY_LAST_CHAR: Map<Char, List<Rule>> = RULES
+        .filter { it.from.isNotEmpty() }
+        .groupBy { it.from.last() }
+
+    private val EMPTY_SUFFIX_RULES: List<Rule> = RULES.filter { it.from.isEmpty() }
+
     /** One rule applied to one form, with everything needed to rank it. */
     private data class Match(
         val base: String,
@@ -380,29 +391,42 @@ object Deinflector {
             val next = ArrayList<Deinflection>(8)
             for (node in frontier) {
                 val form = node.base
+                if (form.isEmpty()) continue
                 matches.clear()
-                for (rule in RULES) {
-                    if (rule.continuativeStem && (!allowContinuativeStem || depth > 0)) continue
-                    val from = rule.from
-                    if (from.length > form.length || !form.endsWith(from)) continue
-                    val base = form.dropLast(from.length) + rule.to
-                    if (base.isEmpty() || base == form || base == surface) continue
-                    val wordTypes = if (rule.wordTypes.isNotEmpty()) rule.wordTypes else node.wordTypes
-                    // The rule either consumed the whole form (くる in きます) or kept a stem in
-                    // front of it (くる inside 書きます), and the surface tells which kind to trust.
-                    val pureSuffix = from.length == form.length
-                    matches.add(
-                        Match(
-                            base,
-                            wordTypes,
-                            from.length,
-                            if (pureSuffix == rule.wholeWord) 0 else 1,
-                            rule.priority
+                val lastCharRules = RULES_BY_LAST_CHAR[form[form.length - 1]]
+                if (lastCharRules != null) {
+                    for (i in lastCharRules.indices) {
+                        val rule = lastCharRules[i]
+                        if (rule.continuativeStem && (!allowContinuativeStem || depth > 0)) continue
+                        val from = rule.from
+                        if (from.length > form.length || !form.endsWith(from)) continue
+                        val base = form.dropLast(from.length) + rule.to
+                        if (base.isEmpty() || base == form || base == surface) continue
+                        val wordTypes = if (rule.wordTypes.isNotEmpty()) rule.wordTypes else node.wordTypes
+                        val pureSuffix = from.length == form.length
+                        matches.add(
+                            Match(
+                                base,
+                                wordTypes,
+                                from.length,
+                                if (pureSuffix == rule.wholeWord) 0 else 1,
+                                rule.priority
+                            )
                         )
-                    )
+                    }
                 }
-                matches.sortWith(MATCH_ORDER)
-                for (match in matches) {
+                if (depth == 0 && allowContinuativeStem) {
+                    for (i in EMPTY_SUFFIX_RULES.indices) {
+                        val rule = EMPTY_SUFFIX_RULES[i]
+                        val base = form + rule.to
+                        if (base == form || base == surface) continue
+                        val wordTypes = if (rule.wordTypes.isNotEmpty()) rule.wordTypes else node.wordTypes
+                        matches.add(Match(base, wordTypes, 0, 1, rule.priority))
+                    }
+                }
+                if (matches.size > 1) matches.sortWith(MATCH_ORDER)
+                for (i in matches.indices) {
+                    val match = matches[i]
                     val candidate = Deinflection(match.base, match.wordTypes)
                     if (seen.add(candidate)) next.add(candidate)
                 }

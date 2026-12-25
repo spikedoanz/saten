@@ -258,6 +258,82 @@ object PpOcrEngine {
         dropped.session.close()
     }
 
+    /**
+     * Zero-copy single-line recognition directly from [bitmap]'s [cropBox] on tinygrad when
+     * installed, falling back to cropped ONNX Runtime otherwise.
+     */
+    internal suspend fun recognizeRegionDetailed(
+        context: Context,
+        bitmap: Bitmap,
+        cropBox: Box,
+        engine: PpOcrModel.Engine,
+        priority: OcrJobPriority = OcrJobPriority.FOREGROUND
+    ): PpOcrRecognition? = withContext(Dispatchers.Default) {
+        if (!TinygradOcrEngine.isBundlePresent(context)) {
+            val crop = if (cropBox.left == 0 && cropBox.top == 0 &&
+                cropBox.width == bitmap.width && cropBox.height == bitmap.height
+            ) bitmap else Bitmap.createBitmap(bitmap, cropBox.left, cropBox.top, cropBox.width, cropBox.height)
+            return@withContext try {
+                recognizeDetailed(context, crop, engine, priority)
+            } finally {
+                if (crop !== bitmap) crop.recycle()
+            }
+        }
+        OcrModels.begin()
+        if (priority == OcrJobPriority.FOREGROUND) OcrPriority.beginForeground()
+        try {
+            while (true) {
+                if (priority == OcrJobPriority.BACKGROUND) OcrPriority.awaitBackgroundTurn()
+                mutex.lock()
+                if (priority == OcrJobPriority.BACKGROUND && OcrPriority.foregroundPending()) {
+                    mutex.unlock()
+                    continue
+                }
+                break
+            }
+            try {
+                TinygradOcrEngine.inferDetailedRegion(context, bitmap, cropBox)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "tinygrad region inference failed", e)
+                null
+            } finally {
+                mutex.unlock()
+            }
+        } finally {
+            if (priority == OcrJobPriority.FOREGROUND) OcrPriority.endForeground()
+            OcrModels.end()
+        }
+    }
+
+    /**
+     * Strip-packed batch recognition of multiple screen lines in 1–2 Adreno GPU passes under
+     * [mutex]. Returns null when tinygrad is unavailable so callers fall back to line-by-line reads.
+     */
+    internal suspend fun recognizeBatch(
+        context: Context,
+        bitmap: Bitmap,
+        items: List<TinygradOcrEngine.BatchLineInput>
+    ): Map<Int, LineReading>? = withContext(Dispatchers.Default) {
+        if (items.isEmpty() || !TinygradOcrEngine.isBundlePresent(context)) return@withContext null
+        OcrModels.begin()
+        try {
+            mutex.withLock {
+                try {
+                    TinygradOcrEngine.inferBatchStripPacked(context, bitmap, items)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w(TAG, "tinygrad batch inference failed", e)
+                    null
+                }
+            }
+        } finally {
+            OcrModels.end()
+        }
+    }
+
     /** Preloads the tinygrad GPU runtime under [mutex] so the first lookup has zero init stall. */
     suspend fun preloadTinygrad(context: Context) = mutex.withLock {
         runCatching { TinygradOcrEngine.ensureLoaded(context) }

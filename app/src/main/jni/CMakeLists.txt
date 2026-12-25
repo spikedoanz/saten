@@ -14,4 +14,4 @@ add_library(tinygrad_ocr SHARED
 target_include_directories(tinygrad_ocr PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tinygrad)
 target_compile_features(tinygrad_ocr PRIVATE cxx_std_17)
 target_compile_options(tinygrad_ocr PRIVATE -O3 -fvisibility=hidden)
-target_link_libraries(tinygrad_ocr PRIVATE dl log)
+target_link_libraries(tinygrad_ocr PRIVATE dl log jnigraphics)

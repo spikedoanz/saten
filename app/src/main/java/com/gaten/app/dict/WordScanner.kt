@@ -74,6 +74,10 @@ object WordScanner {
         val words = ArrayList<ScannedWord>(minOf(maxWords, 8))
         var index = 0
         while (index < text.length && words.size < candidateLimit) {
+            if (isSkippableBreak(text[index])) {
+                index++
+                continue
+            }
             val word = matchAt(text, index, lookup, allowContinuativeStem)
             if (word == null || isLoneKana(word.surface) || !hasJapanese(word.surface)) {
                 index++
@@ -157,13 +161,28 @@ object WordScanner {
      * inside 振り返った, 話し inside 話した). At equal length the dictionary form still wins, so
      * した stays 下 and きた stays 北.
      */
+    /** Characters that never start or span across a Japanese dictionary word. */
+    private fun isSkippableBreak(ch: Char): Boolean =
+        ch.isWhitespace() ||
+            ch == '。' || ch == '、' || ch == '「' || ch == '」' ||
+            ch == '『' || ch == '』' || ch == '（' || ch == '）' ||
+            ch == '【' || ch == '】' || ch == '！' || ch == '？' ||
+            ch == '!' || ch == '?' || ch == ',' || ch == '.' ||
+            ch == '…' || ch == '─' || ch == '—'
+
     private fun matchAt(
         text: String,
         start: Int,
         lookup: (String) -> List<DictEntry>,
         allowContinuativeStem: Boolean
     ): ScannedWord? {
-        val maxLength = minOf(MAX_MATCH_LENGTH, text.length - start)
+        var maxLength = minOf(MAX_MATCH_LENGTH, text.length - start)
+        for (i in 1 until maxLength) {
+            if (isSkippableBreak(text[start + i])) {
+                maxLength = i
+                break
+            }
+        }
 
         for (length in maxLength downTo 1) {
             val surface = text.substring(start, start + length)
