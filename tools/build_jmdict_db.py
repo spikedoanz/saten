@@ -654,6 +654,8 @@ def write_data_md(archive_path, archive_sha, names_archive_path, names_archive_s
                 lines.append(f"| {pass_name} | {entry_id} | {_cell(kanji_cell)} | "
                              f"{_cell(kana_cell)} | {_cell(pos)} | {common} | {_cell(gloss)} |")
         lines.append("")
+    if not os.path.isdir(os.path.join(REPO_ROOT, "docs")):
+        return
     os.makedirs(os.path.dirname(DATA_MD_PATH), exist_ok=True)
     with open(DATA_MD_PATH, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines).rstrip() + "\n")

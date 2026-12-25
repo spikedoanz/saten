@@ -1,13 +1,12 @@
-# Gradle / Kotlin
+# Gradle / Kotlin / CMake
 .gradle/
 .kotlin/
 build/
-/captures
-.externalNativeBuild
-.cxx
+.externalNativeBuild/
+.cxx/
 local.properties
 
-# IDE
+# IDE / OS
 .idea/
 *.iml
 .DS_Store
@@ -17,32 +16,11 @@ local.properties
 *.aab
 *.dm
 
-# Generated dictionary: build it with tools/build_jmdict_db.py
+# Generated SQLite assets (build with tools/build_*_db.py)
 app/src/main/assets/db/jmdict.sqlite
-
-# Generated example sentences: build it with tools/build_examples_db.py
 app/src/main/assets/db/examples.sqlite
-
-# Generated Remembering the Kanji reference: build it with tools/build_rtk_db.py.
-# Generated rather than committed because the bundled prose is third-party content whose
-# redistribution rights have not been cleared (docs/jp-prototype/rtk/DATA.md).
 app/src/main/assets/db/rtk.sqlite
 
-# Stale manga-ocr weights: the reader no longer carries that engine, and nothing fetches these. The
-# entry just keeps an old ~117 MB local copy out of history; the build also excludes the directory
-# from packaging (app/build.gradle.kts, androidResources.ignoreAssetsPattern).
-app/src/main/assets/manga-ocr/
-
-# The PP-OCRv6 Medium weights staged into the :ppocr fast-follow asset pack by its
-# stagePpOcrAssets task (ppocr/build.gradle.kts). They are fetched from the pinned upstream sources
-# at bundle-build time and are never committed.
-ppocr/src/main/assets/pp-ocr/
-speech/src/main/assets/speech/
-
-# Device evidence screenshots stay out of history
-docs/jp-prototype/**/*.png
-docs/jp-prototype/**/*.jpg
-
-# Python bytecode from the dictionary tooling
+# Python / Node
 __pycache__/
 node_modules/

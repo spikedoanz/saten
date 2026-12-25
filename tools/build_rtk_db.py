@@ -269,7 +269,9 @@ def verify(database: sqlite3.Connection, rows: list) -> None:
 
 
 def write_data_doc(rows: list, size_bytes: int) -> None:
-    """The asset's provenance page, regenerated with every build."""
+    """The asset's provenance page, regenerated only when docs/ is present."""
+    if not os.path.isdir("docs"):
+        return
     with_story = sum(1 for row in rows if row["story"])
     with_primitive = sum(1 for row in rows if row["primitive"])
     with_mnemonics = sum(1 for row in rows if row["mnemonics"])

@@ -62,8 +62,6 @@ kuromoji-ipadic = { group = "com.atilika.kuromoji", name = "kuromoji-ipadic", ve
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-# The asset-pack module plugin (`:ppocr`), from the same AGP release as the application plugin.
-android-asset-pack = { id = "com.android.asset-pack", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

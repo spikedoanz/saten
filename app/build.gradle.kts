@@ -13,7 +13,6 @@ plugins {
     id("com.facebook.react")
 }
 
-val playBundle = providers.gradleProperty("playBundle").map { it.toBoolean() }.getOrElse(false)
 val reactAbis = providers.gradleProperty("reactNativeArchitectures")
     .map { raw -> raw.split(",").map(String::trim).filter(String::isNotEmpty) }
     .getOrElse(listOf("arm64-v8a", "armeabi-v7a", "x86_64"))
@@ -47,12 +46,10 @@ android {
             localeFilters += "en"
         }
 
-        if (!playBundle) {
-            externalNativeBuild {
-                cmake {
-                    abiFilters.clear()
-                    abiFilters.addAll(reactAbis)
-                }
+        externalNativeBuild {
+            cmake {
+                abiFilters.clear()
+                abiFilters.addAll(reactAbis)
             }
         }
     }
@@ -108,25 +105,11 @@ android {
 
     splits {
         abi {
-            isEnable = !playBundle
+            isEnable = true
             reset()
             include(*reactAbis.toTypedArray())
             isUniversalApk = false
         }
-    }
-
-    // The PP-OCRv6 Medium fast-follow asset pack (`:ppocr`), which carries the optional recogniser
-    // on a Play install. Only a bundle can carry an asset pack, so it is declared only for the
-    // bundle build — the same condition that puts `:ppocr` in the build graph at all
-    // (settings.gradle.kts). An APK build therefore produces no pack and never touches the model.
-    //
-    // Side effect of the same flag: `-PplayBundle=true` also disables the ABI splits below, so the
-    // APK variants built under it are universal. Those APKs would carry this `assetPacks` entry too
-    // (an entry is inert without an asset-pack plugin in the same build, and it is only set when the
-    // pack is in the graph), but they are never the shipped artifact: the bundle is. If an APK is
-    // ever wanted with the pack declared, the split flag needs its own condition first.
-    if (playBundle) {
-        assetPacks += ":ppocr"
     }
 
     packaging {
@@ -160,17 +143,6 @@ android {
         cmake {
             path = file("src/main/jni/CMakeLists.txt")
         }
-    }
-}
-
-// React Native's JS bundling task takes the whole repo root as an input (`react { root = file("..") }`
-// below), so Gradle's implicit-dependency check flags any task that writes anywhere inside it. The
-// pack's staging task is the only such writer, and it is put in order before the bundle rather than
-// declared a dependency of it: the JS bundling does not read the pack's files, so an edge would only
-// force a 76 MB fetch on a JS-only invocation.
-if (playBundle) {
-    tasks.matching { it.name.startsWith("createBundle") }.configureEach {
-        mustRunAfter(":ppocr:stagePpOcrAssets")
     }
 }
 
