@@ -1,6 +1,6 @@
 # Saten
 
-A lean, low-latency Android Japanese OCR overlay fork of [Anurag-Raut/Gaten](https://github.com/Anurag-Raut/Gaten) (GPL-3.0-or-later).
+It's like [yomitan](https://yomitan.wiki/) but for everything on your phone!
 
 ## Showcase
 
