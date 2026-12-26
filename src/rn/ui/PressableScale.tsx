@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -22,7 +22,7 @@ import Animated, {
   useReducedMotion,
   withTiming,
 } from "react-native-reanimated";
-import * as GatenHaptics from "../native/GatenHaptics";
+import * as SatenHaptics from "../native/SatenHaptics";
 import {PRESS_EASING_REANIMATED} from "./tokens";
 import {useTheme} from "./theme";
 
@@ -146,7 +146,7 @@ export function PressableScale({
         // scroll is never a click, and must not tick. Every enabled control ticks; a disabled one
         // reports no click at all.
         if (!disabled) {
-          void GatenHaptics.play("tick").catch(() => {});
+          void SatenHaptics.play("tick").catch(() => {});
         }
         onPress?.(event);
       }}

@@ -1,4 +1,4 @@
-# Gaten release shrinking rules (wired up in app/build.gradle.kts).
+# Saten release shrinking rules (wired up in app/build.gradle.kts).
 
 # ML Kit builds its recognizer through a component registrar that R8 cannot follow statically; keep
 # the SDK intact rather than risk stripping a reflectively loaded class.

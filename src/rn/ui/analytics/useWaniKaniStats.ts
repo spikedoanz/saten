@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -27,8 +27,8 @@
  */
 import {useCallback, useEffect, useSyncExternalStore} from "react";
 import {AppState} from "react-native";
-import * as GatenWaniKani from "../../native/GatenWaniKani";
-import type {WaniKaniFailure, WaniKaniStatsSnapshot} from "../../native/GatenWaniKani";
+import * as SatenWaniKani from "../../native/SatenWaniKani";
+import type {WaniKaniFailure, WaniKaniStatsSnapshot} from "../../native/SatenWaniKani";
 
 /** What the WaniKani cards of the dashboard can say. */
 export type WaniKaniStatsStatus =
@@ -136,7 +136,7 @@ export function loadWaniKaniStats(force = false): Promise<void> {
     message: null,
   });
   const mine = generation;
-  const tracked = (force ? GatenWaniKani.refreshStats() : GatenWaniKani.stats())
+  const tracked = (force ? SatenWaniKani.refreshStats() : SatenWaniKani.stats())
     .then((result) => {
       // A reset while this was in flight (a disconnect, or another account's token) owns the state
       // now: this answer describes an account that is no longer connected, so it is dropped.

@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -27,7 +27,7 @@ import {
   type GestureResponderEvent,
   type Permission,
 } from "react-native";
-import * as GatenAnki from "../../native/GatenAnki";
+import * as SatenAnki from "../../native/SatenAnki";
 import type {
   AnkiCardStyle,
   AnkiDeckResult,
@@ -36,8 +36,8 @@ import type {
   AnkiReviewButtons,
   AnkiSettingsError,
   AnkiStatus,
-} from "../../native/GatenAnki";
-import * as GatenPlatform from "../../native/GatenPlatform";
+} from "../../native/SatenAnki";
+import * as SatenPlatform from "../../native/SatenPlatform";
 import {Button, Icon} from "../components";
 import {DialogShell} from "../DialogShell";
 import {Collapsible, DisclosureChevron} from "../Collapsible";
@@ -142,7 +142,7 @@ export function AnkiSettingsScreen({
   const [draft, setDraft] = useState<AnkiPreferencesResult | null>(null);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [status, setStatus] = useState<AnkiStatus>("notInstalled");
-  const [collection, setCollection] = useState<GatenAnki.AnkiCollectionResult | null>(null);
+  const [collection, setCollection] = useState<SatenAnki.AnkiCollectionResult | null>(null);
   const [studyDecks, setStudyDecks] = useState<AnkiDeckResult[]>([]);
   const [studyDeckIds, setStudyDeckIds] = useState<number[] | null>(null);
   const [preferencesRefresh, setPreferencesRefresh] = useState(0);
@@ -170,7 +170,7 @@ export function AnkiSettingsScreen({
     savedStudyDeckIdsRef.current = null;
     setDraft(null);
     setStudyDeckIds(null);
-    void Promise.all([GatenAnki.getPreferences(), GatenAnki.getStudyDeckIds()]).then(
+    void Promise.all([SatenAnki.getPreferences(), SatenAnki.getStudyDeckIds()]).then(
       ([saved, savedDeckIds]) => {
         if (cancelled) return;
         savedRef.current = saved;
@@ -191,7 +191,7 @@ export function AnkiSettingsScreen({
 
   useEffect(() => {
     let cancelled = false;
-    void GatenAnki.status().then((v) => {
+    void SatenAnki.status().then((v) => {
       if (!cancelled) setStatus(v);
     });
     return () => {
@@ -218,7 +218,7 @@ export function AnkiSettingsScreen({
     setLoading(false);
     if (status === "ready") {
       setLoading(true);
-      void Promise.all([GatenAnki.collection(), GatenAnki.decks()]).then(
+      void Promise.all([SatenAnki.collection(), SatenAnki.decks()]).then(
         ([result, decks]) => {
           if (cancelled) return;
           setCollection(result);
@@ -287,7 +287,7 @@ export function AnkiSettingsScreen({
     void (async () => {
       try {
         if (draftDirty) {
-          const nativeError = await GatenAnki.savePreferences({...draft, validationError: error});
+          const nativeError = await SatenAnki.savePreferences({...draft, validationError: error});
           if (nativeError != null) {
             setSaveValidationError(nativeError);
             return;
@@ -296,11 +296,11 @@ export function AnkiSettingsScreen({
           reviewStore.setReviewButtons(draft.reviewButtons);
         }
         if (studyDecksDirty) {
-          await GatenAnki.saveStudyDeckIds(studyDeckIds);
+          await SatenAnki.saveStudyDeckIds(studyDeckIds);
           savedStudyDeckIdsRef.current = normalizeDeckIds(studyDeckIds);
           reviewStore.studyDeckSelectionChanged(savedStudyDeckIdsRef.current);
         }
-        void GatenPlatform.toast("Anki settings saved");
+        void SatenPlatform.toast("Anki settings saved");
         onClose();
       } catch {
         setSaveFailed(true);
@@ -321,11 +321,11 @@ export function AnkiSettingsScreen({
   const requestPermission = async () => {
     const permission = ANKI_PERMISSION as Permission;
     const granted = await PermissionsAndroid.request(permission);
-    const nextStatus = await GatenAnki.status();
+    const nextStatus = await SatenAnki.status();
     setStatus(nextStatus);
     setRefresh((n) => n + 1);
     if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
-      void GatenPlatform.toast("Anki did not allow writing to its database");
+      void SatenPlatform.toast("Anki did not allow writing to its database");
     }
   };
 
@@ -338,7 +338,7 @@ export function AnkiSettingsScreen({
     const models = collection?.models ?? {};
     if (models[String(modelId)] == null) return;
     setLoadingFields(true);
-    void GatenAnki.modelFields(modelId).then(
+    void SatenAnki.modelFields(modelId).then(
       (fields) => {
         // The previous mapping, by field name, is reused when it already named this model's
         // fields; the rest fall back to the field whose name matches a source, else EMPTY.
@@ -367,7 +367,7 @@ export function AnkiSettingsScreen({
         setLoadingFields(false);
       },
       () => {
-        void GatenPlatform.toast("Could not read Anki. Open Anki, then try Refresh.");
+        void SatenPlatform.toast("Could not read Anki. Open Anki, then try Refresh.");
         setLoadingFields(false);
       }
     );
@@ -595,12 +595,12 @@ export function AnkiSettingsScreen({
                   label="Note type"
                   value={
                     draft.modelId == null
-                      ? "Gaten cards (customizable)"
+                      ? "Saten cards (customizable)"
                       : collection?.models[String(draft.modelId)] ??
                         "Saved note type (unavailable)"
                   }
                   options={[
-                    {id: null, name: "Gaten cards (customizable)"},
+                    {id: null, name: "Saten cards (customizable)"},
                     ...Object.entries(collection?.models ?? {}).map(([id, name]) => ({
                       id: Number(id),
                       name,

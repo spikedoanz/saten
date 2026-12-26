@@ -44,11 +44,11 @@ PYTHONPATH=/path/to/tinygrad python3 tools/export_ppocr_tinygrad.py \
     --onnx /path/to/rec.onnx \
     --out ./tg_ppocr_fast
 
-adb shell mkdir -p /sdcard/Android/data/com.gaten/files/pp-ocr/tinygrad
+adb shell mkdir -p /sdcard/Android/data/com.saten/files/pp-ocr/tinygrad
 adb push ./tg_ppocr_fast/model.tgcl ./tg_ppocr_fast/weights.bin /path/to/dict.txt \
-    /sdcard/Android/data/com.gaten/files/pp-ocr/tinygrad/
-adb shell chmod 755 /sdcard/Android/data/com.gaten/files/pp-ocr \
-    /sdcard/Android/data/com.gaten/files/pp-ocr/tinygrad
+    /sdcard/Android/data/com.saten/files/pp-ocr/tinygrad/
+adb shell chmod 755 /sdcard/Android/data/com.saten/files/pp-ocr \
+    /sdcard/Android/data/com.saten/files/pp-ocr/tinygrad
 ```
 
 ## License

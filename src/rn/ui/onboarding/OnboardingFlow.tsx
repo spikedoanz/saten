@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -58,12 +58,12 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import {Gesture, GestureDetector} from "react-native-gesture-handler";
-import * as GatenAnki from "../../native/GatenAnki";
-import * as GatenAppInfo from "../../native/GatenAppInfo";
-import * as GatenHaptics from "../../native/GatenHaptics";
-import * as GatenPlatform from "../../native/GatenPlatform";
-import * as GatenWaniKani from "../../native/GatenWaniKani";
-import type {WaniKaniFailure} from "../../native/GatenWaniKani";
+import * as SatenAnki from "../../native/SatenAnki";
+import * as SatenAppInfo from "../../native/SatenAppInfo";
+import * as SatenHaptics from "../../native/SatenHaptics";
+import * as SatenPlatform from "../../native/SatenPlatform";
+import * as SatenWaniKani from "../../native/SatenWaniKani";
+import type {WaniKaniFailure} from "../../native/SatenWaniKani";
 import {downloadAnkiDroid} from "../anki/anki-actions";
 import {Button, Icon, IconButton} from "../components";
 import {BusySpinner} from "../review/review-ui";
@@ -151,7 +151,7 @@ const PAGES = [
  * pause falls back to media keys, which cannot tell a paused video from a playing one.
  */
 const MEDIA_PAUSE_DETAIL =
-  "Gaten pauses what's playing while you look a word up, then resumes it. Notification access lets it see whether a video is playing or paused, so a paused video stays paused.";
+  "Saten pauses what's playing while you look a word up, then resumes it. Notification access lets it see whether a video is playing or paused, so a paused video stays paused.";
 
 /** The scene clock's three stops, one per page. */
 const STOPS: number[] = [0, 1, 2];
@@ -746,7 +746,7 @@ export function OnboardingFlow({
   const reducedMotion = useReducedMotion();
   const {width} = useWindowDimensions();
   // The Welcome screen: the state before page 1, never a step of its own and never persisted. It is
-  // shown while the stored step is still 0, and once "Set up Gaten" is pressed it hands the frame to
+  // shown while the stored step is still 0, and once "Set up Saten" is pressed it hands the frame to
   // the flow's own first page on the flow's page-transition clock — the same duration and curve a
   // step change uses, so the reader arrives on page 1 exactly as they would from a page change.
   const [welcome, setWelcome] = useState(() => shouldShowWelcome(step));
@@ -1158,7 +1158,7 @@ export function OnboardingFlow({
     // page that really moves — never to a stale, cancelled or retried timer, and never alongside a
     // manual Done, which has already ticked from its own press.
     autoFiredVisit.current = inputs.navRun;
-    void GatenHaptics.play("confirm").catch(() => {});
+    void SatenHaptics.play("confirm").catch(() => {});
     write(nextStep(inputs.step));
   }, [write, swipePose, contentProgress]);
 
@@ -1980,7 +1980,7 @@ function LookupPage({step, onAdvance, saveError, onRetry, report}: PageProps) {
     const seq = readSeq.current;
     if (showChecking) setLookup("checking");
     else setRevalidating(true);
-    void GatenAppInfo.isLookupModeActive()
+    void SatenAppInfo.isLookupModeActive()
       .then((active) => {
         if (!mounted.current || seq !== readSeq.current) return;
         setLookup(active ? "on" : "off");
@@ -1998,7 +1998,7 @@ function LookupPage({step, onAdvance, saveError, onRetry, report}: PageProps) {
     const seq = mediaPauseSeq.current;
     if (showChecking) setMediaPause("checking");
     else setMediaPauseRevalidating(true);
-    void GatenPlatform.isNotificationAccessEnabled()
+    void SatenPlatform.isNotificationAccessEnabled()
       .then(
         (enabled) => (enabled ? "allowed" : "notAllowed") as MediaPauseFact,
         // A failed read is not a grant: the row stays open and the reader can still allow it.
@@ -2013,12 +2013,12 @@ function LookupPage({step, onAdvance, saveError, onRetry, report}: PageProps) {
 
   const openMediaPauseSettings = useCallback(() => {
     setMediaPauseTrip("away");
-    void GatenPlatform.openNotificationListenerSettings()
+    void SatenPlatform.openNotificationListenerSettings()
       .then((opened) => {
-        if (!opened) void GatenPlatform.toast("Could not open Notification Access settings");
+        if (!opened) void SatenPlatform.toast("Could not open Notification Access settings");
       })
       .catch(() => {
-        void GatenPlatform.toast("Could not open Notification Access settings");
+        void SatenPlatform.toast("Could not open Notification Access settings");
       });
   }, []);
 
@@ -2247,11 +2247,11 @@ function LookupPage({step, onAdvance, saveError, onRetry, report}: PageProps) {
           total={3}
           status={steps.step1}
           title={steps.step1 === "done" ? "Lookup mode is on" : "Turn on lookup mode"}
-          detail="Android needs Gaten as an accessibility service."
+          detail="Android needs Saten as an accessibility service."
         >
           {returned && lookup === "off" && (
             <Text style={[typeScale.description, {color: colors.onSurfaceVariant}]}>
-              Still off. Turn on Gaten in accessibility settings.
+              Still off. Turn on Saten in accessibility settings.
             </Text>
           )}
         </StepRow>
@@ -2266,8 +2266,8 @@ function LookupPage({step, onAdvance, saveError, onRetry, report}: PageProps) {
         >
           <Text style={[typeScale.description, {color: colors.onSurfaceVariant}]}>
             {mediaPauseTrip === "returned" && mediaPause === "notAllowed"
-              ? "Still off. Turn on Gaten in Notification access."
-              : "Gaten doesn't read your notifications."}
+              ? "Still off. Turn on Saten in Notification access."
+              : "Saten doesn't read your notifications."}
           </Text>
         </StepRow>
         <StepRow
@@ -2363,7 +2363,7 @@ function ankiFailureOf(error: unknown): AnkiFailure {
 
 /** Opens AnkiDroid itself, for the collection it has not set up or the failure a read hit. */
 function openAnkiDroid() {
-  void GatenAnki.openAnkiDroid().catch(() => {});
+  void SatenAnki.openAnkiDroid().catch(() => {});
 }
 
 /**
@@ -2401,14 +2401,14 @@ function AnkiPage({step, onAdvance, saveError, onRetry, report}: PageProps) {
       // revalidation flag to the read that actually lands.
       let next: AnkiPageState;
       try {
-        const status = await GatenAnki.status();
+        const status = await SatenAnki.status();
         if (!mounted.current || seq !== readSeq.current) return;
         if (status === "notInstalled") {
           next = {kind: "notInstalled"};
         } else if (status === "needsPermission") {
           next = {kind: "needsPermission"};
         } else {
-          const collection = await GatenAnki.collection();
+          const collection = await SatenAnki.collection();
           if (!mounted.current || seq !== readSeq.current) return;
           next = {kind: "connected", empty: collection.decks.length === 0};
         }
@@ -2448,7 +2448,7 @@ function AnkiPage({step, onAdvance, saveError, onRetry, report}: PageProps) {
   }, [read]);
 
   const grant = () => {
-    void GatenAnki.requestPermission()
+    void SatenAnki.requestPermission()
       .then((granted) => {
         if (granted) read(false);
         else if (mounted.current) setState({kind: "denied"});
@@ -2489,7 +2489,7 @@ function AnkiPage({step, onAdvance, saveError, onRetry, report}: PageProps) {
   if (state.kind === "needsPermission") {
     step2Note = (
       <Text style={[typeScale.description, {color: colors.onSurfaceVariant}]}>
-        Allow Gaten to read your AnkiDroid collection.
+        Allow Saten to read your AnkiDroid collection.
       </Text>
     );
   } else if (state.kind === "notSetUp") {
@@ -2580,7 +2580,7 @@ function waniKaniFailureOf(error: unknown): WaniKaniFailure {
 /** The token check the WaniKani page hands the bridge. */
 async function connectWaniKani(token: string): Promise<WaniKaniConnectOutcome> {
   try {
-    const result = await GatenWaniKani.connect(token);
+    const result = await SatenWaniKani.connect(token);
     if (result.status === "invalidToken") {
       return {status: "invalidToken"};
     }
@@ -2661,7 +2661,7 @@ function WaniKaniPage({
     readSeq.current += 1;
     const seq = readSeq.current;
     let live = true;
-    void GatenWaniKani.isConfigured()
+    void SatenWaniKani.isConfigured()
       .then((configured) => {
         if (live && seq === readSeq.current) {
           setConnected(configured);
@@ -2806,7 +2806,7 @@ function WaniKaniPage({
             accessibilityLabel="Open wanikani.com"
             accessibilityHint="Opens your WaniKani personal access tokens in the browser"
             onPress={() => {
-              void GatenPlatform.openUrl(WANIKANI_TOKEN_URL).catch(() => {});
+              void SatenPlatform.openUrl(WANIKANI_TOKEN_URL).catch(() => {});
             }}
             style={{
               flexDirection: "row",

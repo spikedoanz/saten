@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,13 +9,13 @@
  * day counts as studied — can be tested without a phone.
  *
  * A day counts as studied when Anki OR the WaniKani ledger has activity on it. The ledger is what
- * Gaten itself sent to WaniKani, so it can say "reviewed" but never "did not review" for a day before
+ * Saten itself sent to WaniKani, so it can say "reviewed" but never "did not review" for a day before
  * its first entry: those days are unknown to it, and an unknown WaniKani day never turns a day that
  * Anki answered into anything but what Anki said. With no ledger — WaniKani not connected, or never
  * read — every day is Anki's alone and the result is the Anki-only streak it always was.
  */
 import {ledgerActivity} from "../analytics/model";
-import type {WaniKaniLedgerSummary} from "../../native/GatenWaniKani";
+import type {WaniKaniLedgerSummary} from "../../native/SatenWaniKani";
 
 /** How many study days Home's week and its streak are drawn from, today first. */
 export const STUDY_DAYS = 7;
@@ -40,7 +40,7 @@ export interface HomeStreakState {
   capped: boolean;
   /** Monday through Sunday for the local week; future days are null. */
   weekdays: HomeWeekday[];
-  /** Cards reviewed today in Anki plus reviews Gaten sent to WaniKani today. */
+  /** Cards reviewed today in Anki plus reviews Saten sent to WaniKani today. */
   completedToday: number | null;
   error: string | null;
   /** True when Anki's study-day counts were part of this streak. */
@@ -67,7 +67,7 @@ export interface HomeStreakInput {
 
 /**
  * One day's activity from the two sources. Anki's count and the ledger's are summed when either shows
- * activity; a zero needs Anki's own answer (the ledger's zero is only "none sent through Gaten"); and
+ * activity; a zero needs Anki's own answer (the ledger's zero is only "none sent through Saten"); and
  * a day neither source can speak for stays null.
  */
 export function combineDay(anki: number | null, wanikani: number | null): number | null {
@@ -264,10 +264,10 @@ export function resolveHomeStreak(input: HomeStreakInput): HomeStreakState {
 /** Honest-state accessibility description naming which sources contribute to the streak. */
 export function streakBannerLabel(streak: Pick<HomeStreakState, "status" | "includesAnki" | "includesWaniKani">): string {
   if (streak.includesAnki && streak.includesWaniKani) {
-    return "Daily streak. A day counts when Anki or the WaniKani reviews Gaten sent show activity. Anki study days follow your collection's rollover.";
+    return "Daily streak. A day counts when Anki or the WaniKani reviews Saten sent show activity. Anki study days follow your collection's rollover.";
   }
   if (streak.includesWaniKani) {
-    return "Daily streak. A day counts when the WaniKani reviews Gaten sent show activity.";
+    return "Daily streak. A day counts when the WaniKani reviews Saten sent show activity.";
   }
   if (streak.includesAnki) {
     return "Daily streak. Anki study days follow your collection's rollover.";

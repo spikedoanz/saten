@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * Portions derived from CircleToSearch, Copyright (C) 2025 AKS-Labs
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -20,7 +20,7 @@
    - sharedpref .                  every setting, lookup frequency counts, dictionary history,
                                    WaniKani preferences
    - file anki_held_ratings.json   Anki ratings not yet handed to AnkiDroid (anki/AnkiHeldRatings.kt)
-   - file anki_media/              Gaten's display copies of card images, newest first and kept under
+   - file anki_media/              Saten's display copies of card images, newest first and kept under
                                    18 MB by anki/AnkiMediaStore.kt; older copies stay on the phone
                                    in noBackupFilesDir
    - file wanikani/                per account: answers not yet sent, the ledger of accepted reviews

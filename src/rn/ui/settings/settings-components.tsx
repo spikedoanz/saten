@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -32,7 +32,7 @@ import {
   markAwaitingAccessibilityReturn,
   openAccessibilitySettings,
   toast,
-} from "../../native/GatenPlatform";
+} from "../../native/SatenPlatform";
 import {
   Button,
   Icon,
@@ -42,7 +42,7 @@ import {
 import {DialogShell} from "../DialogShell";
 import {DisclosureChevron} from "../Collapsible";
 import {PressableScale} from "../PressableScale";
-import * as GatenHaptics from "../../native/GatenHaptics";
+import * as SatenHaptics from "../../native/SatenHaptics";
 import {InkIcon, type InkIconName} from "../InkIcon";
 import {ScreenHeader} from "../ScreenHeader";
 import {useTheme} from "../theme";
@@ -192,9 +192,9 @@ export function SettingsRow({
  * The lookup-mode dialog's summary: one lead line and three check rows, in plain words. `**…**`
  * marks the bold lead phrase of a row; the screen-reader label is the same text without markers.
  */
-export const DISCLOSURE_SUMMARY_LEAD = "To look things up, Gaten needs Android's accessibility access.";
+export const DISCLOSURE_SUMMARY_LEAD = "To look things up, Saten needs Android's accessibility access.";
 export const DISCLOSURE_SUMMARY_ROWS: string[] = [
-  "**Only when you ask.** Gaten looks at the screen when you start a lookup.",
+  "**Only when you ask.** Saten looks at the screen when you start a lookup.",
   "**Stays on your phone.** Nothing from your screen is sent anywhere, and the screenshot is deleted right after.",
   "**Private by design.** It never reads your notifications or types for you.",
 ];
@@ -375,7 +375,7 @@ export function SwitchRow({
         // The switch is the control, so it plays the tick here rather than each screen doing it in
         // its own handler; a disabled switch never reports a change and so never ticks.
         onValueChange={(next) => {
-          void GatenHaptics.play("tick").catch(() => {});
+          void SatenHaptics.play("tick").catch(() => {});
           onValueChange(next);
         }}
         disabled={disabled}
@@ -565,8 +565,8 @@ export function useLookupModeRequest() {
       onAccept={() => {
         setShowDisclosure(false);
         // The only switch that exists is Android's own accessibility service list, so this is the
-        // screen the reader enables Gaten on. `false` means nothing on the device took the intent.
-        // Arm the return first: the next time the service connects, Gaten comes back to the page
+        // screen the reader enables Saten on. `false` means nothing on the device took the intent.
+        // Arm the return first: the next time the service connects, Saten comes back to the page
         // that sent the reader here. A build without the bridge resolves quietly, and a marker
         // failure must never keep the Settings screen from opening.
         void markAwaitingAccessibilityReturn()

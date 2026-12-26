@@ -7,8 +7,8 @@
 
 #include "tinygrad_cl_runner.h"
 
-#define JNI_LOGI(...) __android_log_print(ANDROID_LOG_INFO, "GatenOcr", __VA_ARGS__)
-#define JNI_LOGW(...) __android_log_print(ANDROID_LOG_WARN, "GatenOcr", __VA_ARGS__)
+#define JNI_LOGI(...) __android_log_print(ANDROID_LOG_INFO, "SatenOcr", __VA_ARGS__)
+#define JNI_LOGW(...) __android_log_print(ANDROID_LOG_WARN, "SatenOcr", __VA_ARGS__)
 
 namespace {
 
@@ -26,13 +26,13 @@ std::string FromJString(JNIEnv* env, jstring s) {
 extern "C" {
 
 JNIEXPORT jlong JNICALL
-Java_com_gaten_app_ocr_TinygradClBridge_nativeCreate(JNIEnv*, jclass) {
+Java_com_saten_app_ocr_TinygradClBridge_nativeCreate(JNIEnv*, jclass) {
   auto* runner = new tinygrad_cl::Runner();
   return reinterpret_cast<jlong>(runner);
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_gaten_app_ocr_TinygradClBridge_nativeInit(
+Java_com_saten_app_ocr_TinygradClBridge_nativeInit(
     JNIEnv* env, jclass, jlong handle, jstring model_dir_j, jstring cache_dir_j) {
   auto* runner = reinterpret_cast<tinygrad_cl::Runner*>(handle);
   if (!runner) return env->NewStringUTF("Null native handle");
@@ -47,14 +47,14 @@ Java_com_gaten_app_ocr_TinygradClBridge_nativeInit(
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_gaten_app_ocr_TinygradClBridge_nativeDeviceInfo(JNIEnv* env, jclass, jlong handle) {
+Java_com_saten_app_ocr_TinygradClBridge_nativeDeviceInfo(JNIEnv* env, jclass, jlong handle) {
   auto* runner = reinterpret_cast<tinygrad_cl::Runner*>(handle);
   if (!runner) return env->NewStringUTF("");
   return env->NewStringUTF(runner->DeviceInfo().c_str());
 }
 
 JNIEXPORT jintArray JNICALL
-Java_com_gaten_app_ocr_TinygradClBridge_nativeSupportedWidths(JNIEnv* env, jclass, jlong handle) {
+Java_com_saten_app_ocr_TinygradClBridge_nativeSupportedWidths(JNIEnv* env, jclass, jlong handle) {
   auto* runner = reinterpret_cast<tinygrad_cl::Runner*>(handle);
   if (!runner) return nullptr;
   auto widths = runner->SupportedWidths();
@@ -68,7 +68,7 @@ Java_com_gaten_app_ocr_TinygradClBridge_nativeSupportedWidths(JNIEnv* env, jclas
 }
 
 JNIEXPORT jintArray JNICALL
-Java_com_gaten_app_ocr_TinygradClBridge_nativeRecognize(
+Java_com_saten_app_ocr_TinygradClBridge_nativeRecognize(
     JNIEnv* env, jclass, jlong handle, jfloatArray input_arr, jint src_width) {
   auto* runner = reinterpret_cast<tinygrad_cl::Runner*>(handle);
   if (!runner || !input_arr || src_width <= 0) return nullptr;
@@ -103,7 +103,7 @@ Java_com_gaten_app_ocr_TinygradClBridge_nativeRecognize(
 }
 
 JNIEXPORT jintArray JNICALL
-Java_com_gaten_app_ocr_TinygradClBridge_nativeRecognizeStrip(
+Java_com_saten_app_ocr_TinygradClBridge_nativeRecognizeStrip(
     JNIEnv* env, jclass, jlong handle, jobject bitmap, jintArray item_specs, jint strip_width) {
   auto* runner = reinterpret_cast<tinygrad_cl::Runner*>(handle);
   if (!runner || !bitmap || !item_specs || strip_width <= 0) return nullptr;
@@ -176,7 +176,7 @@ Java_com_gaten_app_ocr_TinygradClBridge_nativeRecognizeStrip(
 }
 
 JNIEXPORT void JNICALL
-Java_com_gaten_app_ocr_TinygradClBridge_nativeDestroy(JNIEnv*, jclass, jlong handle) {
+Java_com_saten_app_ocr_TinygradClBridge_nativeDestroy(JNIEnv*, jclass, jlong handle) {
   auto* runner = reinterpret_cast<tinygrad_cl::Runner*>(handle);
   delete runner;
 }

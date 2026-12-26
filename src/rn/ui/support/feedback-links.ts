@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,10 +8,10 @@
  * User-initiated feedback destinations and diagnostic formatting. Nothing is sent automatically:
  * the reader chooses whether to open a pre-filled GitHub issue.
  */
-import * as GatenPlatform from "../../native/GatenPlatform";
-import type {DiagnosticsInfo} from "../../native/GatenAppInfo";
+import * as SatenPlatform from "../../native/SatenPlatform";
+import type {DiagnosticsInfo} from "../../native/SatenAppInfo";
 
-export const GITHUB_NEW_ISSUE_URL = "https://github.com/Anurag-Raut/Gaten/issues/new";
+export const GITHUB_NEW_ISSUE_URL = "https://github.com/spikedoanz/saten/issues/new";
 
 export const FEEDBACK_OPEN_FAILED = "Couldn't open the page. Try again.";
 
@@ -23,19 +23,19 @@ export interface FeedbackBridge {
 }
 
 const defaultBridge: FeedbackBridge = {
-  openUrl: (url) => GatenPlatform.openUrl(url),
-  toast: (message) => GatenPlatform.toast(message),
+  openUrl: (url) => SatenPlatform.openUrl(url),
+  toast: (message) => SatenPlatform.toast(message),
 };
 
 /** Formats non-PII build and device facts into a compact, readable block. */
 export function formatDiagnostics(info: DiagnosticsInfo | null | undefined): string {
-  if (info == null) return "App: Gaten";
+  if (info == null) return "App: Saten";
   const lines: string[] = [];
   const versionParts = [
     info.appVersion ? info.appVersion : "",
     info.versionCode > 0 ? `(${info.versionCode})` : "",
   ].filter(Boolean);
-  lines.push(`App: Gaten${versionParts.length > 0 ? ` ${versionParts.join(" ")}` : ""}`);
+  lines.push(`App: Saten${versionParts.length > 0 ? ` ${versionParts.join(" ")}` : ""}`);
   if (info.androidRelease || info.androidSdk > 0) {
     const release = info.androidRelease || "unknown";
     const sdk = info.androidSdk > 0 ? ` (API ${info.androidSdk})` : "";
@@ -53,9 +53,9 @@ export function formatDiagnostics(info: DiagnosticsInfo | null | undefined): str
 
 /** One-line summary shown inside the feedback sheet so the reader sees what gets included. */
 export function diagnosticsSummaryLine(info: DiagnosticsInfo | null | undefined): string {
-  if (info == null) return "Gaten";
+  if (info == null) return "Saten";
   const parts: string[] = [];
-  parts.push(info.appVersion ? `Gaten ${info.appVersion}` : "Gaten");
+  parts.push(info.appVersion ? `Saten ${info.appVersion}` : "Saten");
   if (info.androidRelease) {
     parts.push(`Android ${info.androidRelease}`);
   } else if (info.androidSdk > 0) {

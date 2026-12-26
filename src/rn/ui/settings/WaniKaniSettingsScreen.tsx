@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -22,9 +22,9 @@
  */
 import React, {useCallback, useEffect, useState} from "react";
 import {KeyboardAvoidingView, ScrollView, Text, View, useWindowDimensions} from "react-native";
-import * as GatenPlatform from "../../native/GatenPlatform";
-import * as GatenWaniKani from "../../native/GatenWaniKani";
-import type {WaniKaniFailure, WaniKaniVoice} from "../../native/GatenWaniKani";
+import * as SatenPlatform from "../../native/SatenPlatform";
+import * as SatenWaniKani from "../../native/SatenWaniKani";
+import type {WaniKaniFailure, WaniKaniVoice} from "../../native/SatenWaniKani";
 import {Button, Icon} from "../components";
 import {BusySpinner} from "../review/review-ui";
 import {reloadKanjiReferenceSource} from "../kanjiReference";
@@ -65,7 +65,7 @@ const VOICES: {value: WaniKaniVoice; label: string}[] = [
 
 /**
  * What connecting buys the reader: the one line the plainly disconnected state carries. It says
- * only what Gaten reads — WaniKani's own pages and the account's study progress — because nothing
+ * only what Saten reads — WaniKani's own pages and the account's study progress — because nothing
  * here is written back to the account.
  */
 const CONNECTION_HINT = "Connect to read WaniKani's kanji pages and your study progress.";
@@ -77,7 +77,7 @@ export const FAILURE_LABELS: Record<WaniKaniFailure, string> = {
   RATE_LIMITED: "WaniKani is limiting requests just now",
   SERVER: "WaniKani reported a server error",
   TOO_LARGE: "the answer was too large to keep",
-  MALFORMED: "WaniKani sent something Gaten could not read",
+  MALFORMED: "WaniKani sent something Saten could not read",
   STORAGE: "this device could not save the answer",
 };
 
@@ -103,7 +103,7 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
   const [busy, setBusy] = useState(false);
   // The last answer from WaniKani, and the outcome of a disconnect: null while nothing was
   // disconnected, true when the token and the whole cache went, false when part of it did not.
-  const [answer, setAnswer] = useState<GatenWaniKani.WaniKaniConnectionResult | null>(null);
+  const [answer, setAnswer] = useState<SatenWaniKani.WaniKaniConnectionResult | null>(null);
   /** A rejected or unreachable request, kept apart from the two answers above. */
   const [failure, setFailure] = useState<WaniKaniFailure | null>(null);
   const [cleared, setCleared] = useState<boolean | null>(null);
@@ -129,7 +129,7 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
   // The token's state is storage, not memory: read it on every arrival.
   useEffect(() => {
     let cancelled = false;
-    void GatenWaniKani.isConfigured().then((v) => {
+    void SatenWaniKani.isConfigured().then((v) => {
       if (!cancelled) setConnected(v);
     });
     return () => {
@@ -141,7 +141,7 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
     let cancelled = false;
     setPreferenceLoading(true);
     setPreferenceLoadFailed(false);
-    void GatenWaniKani.getLearningPreferences()
+    void SatenWaniKani.getLearningPreferences()
       .then((preferences) => {
         if (cancelled) return;
         setDailyLimitInput(String(preferences.dailyLimit));
@@ -163,7 +163,7 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
 
   useEffect(() => {
     let cancelled = false;
-    void GatenWaniKani.getLookupProgressEnabled()
+    void SatenWaniKani.getLookupProgressEnabled()
       .then((stored) => {
         if (!cancelled) setLookupProgress(stored);
       })
@@ -177,7 +177,7 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
   // not take reads back as what the device now has.
   const changeLookupProgress = useCallback((enabled: boolean) => {
     setLookupProgress(enabled);
-    void GatenWaniKani.setLookupProgressEnabled(enabled)
+    void SatenWaniKani.setLookupProgressEnabled(enabled)
       .then((stored) => {
         setLookupProgress(stored);
         notifyLookupProgressChanged();
@@ -190,7 +190,7 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
 
   useEffect(() => {
     let cancelled = false;
-    void GatenWaniKani.getReviewPreferences()
+    void SatenWaniKani.getReviewPreferences()
       .then((stored) => {
         if (cancelled) return;
         setSessionSize(stored.sessionSize);
@@ -205,7 +205,7 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
 
   useEffect(() => {
     let cancelled = false;
-    void GatenWaniKani.getLessonPreferences()
+    void SatenWaniKani.getLessonPreferences()
       .then((stored) => {
         if (cancelled) return;
         setApprenticePause(stored.apprenticePause);
@@ -243,7 +243,7 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
     if (writeLimit) {
       setPreferenceBusy(true);
       setPreferenceError(null);
-      void GatenWaniKani.setDailyLessonLimit(limit)
+      void SatenWaniKani.setDailyLessonLimit(limit)
         .then((preferences) => {
           setDailyLimitInput(String(preferences.dailyLimit));
         })
@@ -253,7 +253,7 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
     if (sessionSize != null) {
       setPreferenceBusy(true);
       setReviewPrefsError(null);
-      void GatenWaniKani.setReviewPreferences(sessionSize)
+      void SatenWaniKani.setReviewPreferences(sessionSize)
         .then((stored) => {
           setSessionSize(stored.sessionSize);
         })
@@ -263,7 +263,7 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
     if (apprenticePause != null) {
       setPreferenceBusy(true);
       setLessonPrefsError(null);
-      void GatenWaniKani.setLessonPreferences(apprenticePause, voice, autoplay)
+      void SatenWaniKani.setLessonPreferences(apprenticePause, voice, autoplay)
         .then((stored) => {
           setApprenticePause(stored.apprenticePause);
           setVoice(stored.voice);
@@ -298,7 +298,7 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
     connectionNote =
       answer.maxLevelGranted < WANIKANI_LEVELS
         ? `Connected. Your account covers WaniKani's first ${answer.maxLevelGranted} levels; kanji beyond them are shown as outside your subscription.`
-        : "Connected. Gaten can read WaniKani's reference content.";
+        : "Connected. Saten can read WaniKani's reference content.";
   } else {
     tokenError = "WaniKani rejected that token. Check it was copied in full.";
   }
@@ -308,7 +308,7 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
     setBusy(true);
     setCleared(null);
     setFailure(null);
-    void GatenWaniKani.connect(tokenDraft)
+    void SatenWaniKani.connect(tokenDraft)
       .then((result) => {
         if (result.status === "connected") {
           setToken("");
@@ -321,7 +321,7 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
         if (result.status === "connected") resetWaniKaniStats();
         // Read back rather than assumed: a storage failure clears what was there, so an answer
         // that is not Connected can leave the device without a token.
-        return GatenWaniKani.isConfigured().then((configured) => {
+        return SatenWaniKani.isConfigured().then((configured) => {
           setConnected(configured);
           setAnswer(result);
           // A device that never chose follows the connection, so the reference moves with it.
@@ -341,9 +341,9 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
     setBusy(true);
     setCleared(null);
     setFailure(null);
-    void GatenWaniKani.reconnect()
+    void SatenWaniKani.reconnect()
       .then((result) => {
-        return GatenWaniKani.isConfigured().then((configured) => {
+        return SatenWaniKani.isConfigured().then((configured) => {
           setConnected(configured);
           setAnswer(result);
           void reloadKanjiReferenceSource();
@@ -361,12 +361,12 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
   const disconnect = () => {
     setBusy(true);
     setAnswer(null);
-    void GatenWaniKani.disconnect()
+    void SatenWaniKani.disconnect()
       .then((fullyCleared) => {
         // False when the token, or part of the cache, could not be cleared: the screen says so,
         // and what is left is read back rather than assumed gone.
         setCleared(fullyCleared);
-        return GatenWaniKani.isConfigured().then((configured) => {
+        return SatenWaniKani.isConfigured().then((configured) => {
           setConnected(configured);
           setToken("");
           void reloadKanjiReferenceSource();
@@ -407,7 +407,7 @@ export function WaniKaniSettingsScreen({onClose}: {onClose: () => void}) {
   const connectionDetail = connectionNote ?? (connected === false ? CONNECTION_HINT : null);
   const connectionDetailFailed = connectionNote != null && cleared === false;
   const openTokenPage = () => {
-    void GatenPlatform.openUrl(WANIKANI_TOKEN_URL);
+    void SatenPlatform.openUrl(WANIKANI_TOKEN_URL);
   };
 
   // The keyboard is turned into layout here, as it is on the search and Anki screens: from

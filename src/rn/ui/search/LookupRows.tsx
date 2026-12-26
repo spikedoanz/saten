@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -22,7 +22,7 @@ import Svg, {Path} from "react-native-svg";
 import {useTheme} from "../theme";
 import {PressableScale} from "../PressableScale";
 import {spacing, typeScale} from "../tokens";
-import {displayHeadword, type SearchResult} from "../../native/GatenDict";
+import {displayHeadword, type SearchResult} from "../../native/SatenDict";
 import {lookupCountLabel, lookupCountText} from "./frequentLookups";
 
 /** One more thing a row can do, which a screen reader reaches by name from the row's actions. */

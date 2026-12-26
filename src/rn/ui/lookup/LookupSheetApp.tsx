@@ -1,5 +1,5 @@
 /**
- * Saten / Gaten — compact single-word dictionary popup inside the lookup overlay.
+ * Saten — compact single-word dictionary popup inside the lookup overlay.
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -41,13 +41,13 @@ import {AnkiCardCustomizer, type AnkiCardSentenceContext} from "../search/AnkiCa
 import {RemoveFromAnkiConfirm} from "../search/RemoveFromAnkiConfirm";
 import {useAnkiExport, type AnkiExport, type ExportContext, type ExportState} from "../search/useAnkiExport";
 import {BusySpinner, LoadingLine} from "../review/review-ui";
-import {displayHeadword, type SearchResult} from "../../native/GatenDict";
-import * as GatenAnki from "../../native/GatenAnki";
-import type {AnkiDeckResult} from "../../native/GatenAnki";
-import * as GatenDict from "../../native/GatenDict";
-import * as GatenWaniKani from "../../native/GatenWaniKani";
+import {displayHeadword, type SearchResult} from "../../native/SatenDict";
+import * as SatenAnki from "../../native/SatenAnki";
+import type {AnkiDeckResult} from "../../native/SatenAnki";
+import * as SatenDict from "../../native/SatenDict";
+import * as SatenWaniKani from "../../native/SatenWaniKani";
 import * as store from "../search/searchStore";
-import * as bridge from "../../native/GatenLookupSheet";
+import * as bridge from "../../native/SatenLookupSheet";
 import {sheetCounting} from "./lookupCounting";
 
 /** A nested reference page opened from a kanji tile, popped by Back before closing the popup. */
@@ -145,7 +145,7 @@ function LookupSheetRoot({initialProps}: {initialProps: Record<string, unknown>}
   useEffect(() => {
     if (displayedEntry == null) return;
     setCustomizerOpen(false);
-    void GatenWaniKani.isConfigured().then(setWanikaniConfigured);
+    void SatenWaniKani.isConfigured().then(setWanikaniConfigured);
     void anki.prepareExport(
       displayedEntry,
       selectedWord != null
@@ -180,13 +180,13 @@ function LookupSheetRoot({initialProps}: {initialProps: Record<string, unknown>}
           });
     if (counting.remember && !rememberedIds.current.has(entry.id)) {
       rememberedIds.current.add(entry.id);
-      void GatenDict.rememberLookup(entry).catch((error: unknown) => {
+      void SatenDict.rememberLookup(entry).catch((error: unknown) => {
         rememberedIds.current.delete(entry.id);
         console.warn("Could not save the recent word lookup", error);
       });
     }
     const readCount = () => {
-      void GatenDict.lookupCount(entry.id)
+      void SatenDict.lookupCount(entry.id)
         .then((count) => {
           if (!cancelled) setLookupCount({entryId: entry.id, count});
         })
@@ -194,7 +194,7 @@ function LookupSheetRoot({initialProps}: {initialProps: Record<string, unknown>}
     };
     if (counting.tally != null && !countedIds.current.has(entry.id)) {
       countedIds.current.add(entry.id);
-      void GatenDict.recordLookup(entry, counting.tally)
+      void SatenDict.recordLookup(entry, counting.tally)
         .catch((error: unknown) => {
           countedIds.current.delete(entry.id);
           console.warn("Could not count the word lookup", error);
@@ -633,7 +633,7 @@ function CompactAnkiBar({
 
   const loadDecks = () => {
     setDeckLoadFailed(false);
-    void GatenAnki.decks()
+    void SatenAnki.decks()
       .then((list) => setDecks(list))
       .catch(() => setDeckLoadFailed(true));
   };
@@ -651,7 +651,7 @@ function CompactAnkiBar({
     setDeckSaving(true);
     setDeckError(null);
     try {
-      const refused = await GatenAnki.savePreferences({...anki.ankiSettings, deckName});
+      const refused = await SatenAnki.savePreferences({...anki.ankiSettings, deckName});
       if (refused) {
         setDeckError("Anki didn't accept that deck.");
         return;

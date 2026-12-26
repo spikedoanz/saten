@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -41,7 +41,7 @@ import {
   type DistributionPart,
 } from "../analytics/ink";
 import type {WaniKaniHubState} from "./review-store";
-import type {WaniKaniLearningPreferences} from "../../native/GatenWaniKani";
+import type {WaniKaniLearningPreferences} from "../../native/SatenWaniKani";
 import {deriveWaniKaniHub, hubLevelLabel, type HubModuleModel} from "./wanikani-hub-model";
 import {BusySpinner, SectionCaption, StudyRow, SuccessCheck} from "./review-ui";
 import {ProviderSetupHelp} from "./provider-setup-help";
@@ -509,7 +509,7 @@ export function WaniKaniHome({
           }
         >
           <Text style={[styles.dialogParagraph, {color: colors.onSurfaceVariant}]}>
-            Counts include distinct items reviewed and lessons learned in Gaten on this device today.
+            Counts include distinct items reviewed and lessons learned in Saten on this device today.
             Repeated reviews of an item count once.
           </Text>
           <Text style={[styles.dialogParagraph, {color: colors.onSurfaceVariant}]}>

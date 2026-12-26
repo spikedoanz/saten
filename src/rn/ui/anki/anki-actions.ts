@@ -1,9 +1,9 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
-import {openUrl, toast} from "../../native/GatenPlatform";
+import {openUrl, toast} from "../../native/SatenPlatform";
 
 /**
  * AnkiDroid's store listing. One address for the two controls that hand the reader to it: this

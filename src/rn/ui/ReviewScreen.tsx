@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -13,11 +13,11 @@
  * is no landing page underneath it to come back to.
  *
  * Anki is AnkiDroid's own: the queue, the intervals on the rating buttons and the answer itself all
- * come from its content provider, and Gaten keeps no progress of its own. The RN port of
+ * come from its content provider, and Saten keeps no progress of its own. The RN port of
  * AnkiReviewScreen.kt; the session's state lives in review-store, outside any component, so leaving
  * the page mid-session keeps the card, its timer and its open WaniKani details.
  *
- * The flow is AnkiDroid's: pick a deck (the deck Gaten exports to first, if it is there), see the
+ * The flow is AnkiDroid's: pick a deck (the deck Saten exports to first, if it is there), see the
  * question, reveal the answer, rate it once. Each rating is sent once and only once; the next card
  * always comes from a fresh query. WaniKani rides on the answer side only, from the note's own raw
  * fields — the card the reader is being graded on cannot leak its answer through a kanji page.
@@ -27,7 +27,7 @@
  * mockup of a five-word card, and the card's own template decides where its text goes — what the
  * chrome fixes is where the deck's name, the reader's place and the one action they have live.
  *
- * Gaten's own sentence cards are the exception: they are drawn from the note's fields, because
+ * Saten's own sentence cards are the exception: they are drawn from the note's fields, because
  * AnkiDroid's answer-only HTML leaves out the question side, which is where the sentence lives.
  */
 import React, {useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from "react";
@@ -47,12 +47,12 @@ import {
 import {useIsFocused} from "@react-navigation/native";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 import {Collapsible, DisclosureChevron} from "./Collapsible";
-import * as Anki from "../native/GatenAnki";
+import * as Anki from "../native/SatenAnki";
 import {downloadAnkiDroid} from "./anki/anki-actions";
-import * as GatenWaniKani from "../native/GatenWaniKani";
-import * as GatenHaptics from "../native/GatenHaptics";
-import {lookupFurigana, type FuriganaSpan} from "../native/GatenDict";
-import {GatenCardWebView} from "../native/GatenCardWebView";
+import * as SatenWaniKani from "../native/SatenWaniKani";
+import * as SatenHaptics from "../native/SatenHaptics";
+import {lookupFurigana, type FuriganaSpan} from "../native/SatenDict";
+import {SatenCardWebView} from "../native/SatenCardWebView";
 import {Button, distinctIdeographs, Icon} from "./components";
 import {PressableScale} from "./PressableScale";
 import {CONTENT_COLUMN, MAX_CONTENT_WIDTH, contentInsetFor, shape, spacing, typeScale} from "./tokens";
@@ -116,7 +116,7 @@ import {
   SubHeader,
 } from "./review/review-ui";
 import {OverflowMenu} from "./OverflowMenu";
-import type {WaniKaniFailure} from "../native/GatenWaniKani";
+import type {WaniKaniFailure} from "../native/SatenWaniKani";
 
 /** How long a rating's answer flash lasts: half fading in, half fading out. */
 const FLASH_MS = 250;
@@ -136,13 +136,13 @@ function failureMessage(failure: ReviewFailure, detail?: string): string {
     case "NOT_INSTALLED":
       return "Install Anki and finish setup, then return to review.";
     case "PERMISSION":
-      return "Allow Gaten to read and answer Anki cards.";
+      return "Allow Saten to read and answer Anki cards.";
     case "NOT_SET_UP":
       return "Finish setup in Anki, then return to review.";
     case "NOT_FOUND":
       return "That card is no longer in Anki.";
     case "MALFORMED":
-      return "Gaten couldn't read Anki's response.";
+      return "Saten couldn't read Anki's response.";
     default:
       return "Anki couldn't complete the request.";
   }
@@ -150,12 +150,12 @@ function failureMessage(failure: ReviewFailure, detail?: string): string {
 
 /** Why a WaniKani read failed, in the same words the rest of the app uses for it. */
 const WANIKANI_FAILURE_LABELS: Record<WaniKaniFailure, string> = {
-  OFFLINE: "Gaten could not reach WaniKani",
+  OFFLINE: "Saten could not reach WaniKani",
   TIMEOUT: "the request timed out",
   RATE_LIMITED: "WaniKani is limiting requests just now",
   SERVER: "WaniKani reported a server error",
   TOO_LARGE: "the answer was too large to keep",
-  MALFORMED: "WaniKani sent something Gaten could not read",
+  MALFORMED: "WaniKani sent something Saten could not read",
   STORAGE: "this device could not save the answer",
 };
 
@@ -214,7 +214,7 @@ function leaveQuestion(step: ConfirmableStep): {title: string; body: string} {
  * The review flow's page, as the shell mounts it. `onExit` is the pop that leaves it.
  *
  * The setup help's dialog is held here rather than inside the screen it stands over: the reader
- * leaves Gaten to install or set up AnkiDroid, and the screen behind the help is re-read and
+ * leaves Saten to install or set up AnkiDroid, and the screen behind the help is re-read and
  * replaced on the way back. Held here, the dialog and the block the reader was reading stay put.
  */
 export function ReviewScreen({
@@ -263,7 +263,7 @@ export function ReviewScreen({
 
   /**
    * The page's own route into WaniKani's settings, marking the detour on the way: the settings
-   * page's Get a token leaves Gaten for the browser, and the card must not move while the reader is
+   * page's Get a token leaves Saten for the browser, and the card must not move while the reader is
    * away — nor may the reference they tapped Connect from close under them.
    */
   const openWaniKaniSettings =
@@ -640,7 +640,7 @@ function BlockedView({
   );
 }
 
-/** One card: its rendered HTML (or, for a Gaten sentence card, its sentence and image), the kanji
+/** One card: its rendered HTML (or, for a Saten sentence card, its sentence and image), the kanji
  *  section under it, and the actions pinned at the bottom. WaniKani opens in place: a kanji expands
  *  its details as a page of its own, and a radical inside opens one level deeper. */
 function AnkiSession({
@@ -772,7 +772,7 @@ function AnkiSession({
   const [wanikaniConfigured, setWanikaniConfigured] = useState(false);
   useEffect(() => {
     let cancelled = false;
-    void GatenWaniKani.isConfigured().then((configured) => {
+    void SatenWaniKani.isConfigured().then((configured) => {
       if (!cancelled) setWanikaniConfigured(configured);
     });
     return () => {
@@ -1111,14 +1111,14 @@ function AnkiSession({
         {session.revealed && card.typedAnswer && (
           <>
             <Text style={[typeScale.bodySmall, styles.note, {color: colors.onSurfaceVariant}]}>
-              This card expects typed input. Gaten shows the answer as Anki renders it, but the
+              This card expects typed input. Saten shows the answer as Anki renders it, but the
               interactive comparison is not supported here, so rate it yourself.
             </Text>
             <View style={styles.gapS} />
           </>
         )}
         {/* A card this app cannot draw — one whose content is media — is complete in AnkiDroid, so
-            the way there is offered exactly when there is something Gaten is not showing. */}
+            the way there is offered exactly when there is something Saten is not showing. */}
         {showMediaNote && (
           <PressableScale
             accessibilityRole="button"
@@ -1144,7 +1144,7 @@ function AnkiSession({
               // The rating that goes back is also what the card flashes with: "Again" is
               // the one answer that means the card was not known.
               const sound = ratingSoundFor(ease, session.buttonLabels.length);
-              if (sound != null) void GatenHaptics.play(sound).catch(() => {});
+              if (sound != null) void SatenHaptics.play(sound).catch(() => {});
               setFlashTint(ease === 1 ? colors.error : colors.accent);
               onGrade(ease);
             }}
@@ -1432,7 +1432,7 @@ function SentenceCardImage({
   );
   return (
     <View accessible accessibilityLabel="Card image">
-      <GatenCardWebView
+      <SatenCardWebView
         document={document}
         backgroundColor={colors.background}
         mode="card"
@@ -1443,7 +1443,7 @@ function SentenceCardImage({
   );
 }
 
-/** The card's own HTML, drawn by AnkiDroid's renderer on Gaten's surface rather than AnkiDroid's
+/** The card's own HTML, drawn by AnkiDroid's renderer on Saten's surface rather than AnkiDroid's
  *  white one. The view can do nothing but draw; the document is built once per side and cached
  *  by the native view, so recomposing never reloads the card. */
 function CardHtml({
@@ -1487,7 +1487,7 @@ function CardHtml({
   );
   return (
     <View accessible accessibilityLabel="Card">
-      <GatenCardWebView
+      <SatenCardWebView
         document={document}
         backgroundColor={colors.background}
         mode="card"
@@ -1800,7 +1800,7 @@ function WaniKaniFailedView({
           note={
             step.retryAfterSeconds == null
               ? undefined
-              : `WaniKani asked Gaten to wait ${step.retryAfterSeconds} seconds before asking again.`
+              : `WaniKani asked Saten to wait ${step.retryAfterSeconds} seconds before asking again.`
           }
         >
           <FilledAction label="Try again" disabled={busy} onPress={onRetry} />
@@ -1845,7 +1845,7 @@ function FailedView({
           body={failureMessage(step.failure, step.detail)}
           note={
             step.unsent > 0
-              ? "Ratings not yet sent to Anki are saved on this phone. Gaten will try them again."
+              ? "Ratings not yet sent to Anki are saved on this phone. Saten will try them again."
               : undefined
           }
         >

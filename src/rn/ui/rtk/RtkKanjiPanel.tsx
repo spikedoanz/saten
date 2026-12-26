@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -18,8 +18,8 @@
  */
 import React, {useEffect, useState} from "react";
 import {Linking, ScrollView, StyleSheet, Text, View, useWindowDimensions} from "react-native";
-import * as GatenRtk from "../../native/GatenRtk";
-import type {RtkLookupResult, RtkMnemonic} from "../../native/GatenRtk";
+import * as SatenRtk from "../../native/SatenRtk";
+import type {RtkLookupResult, RtkMnemonic} from "../../native/SatenRtk";
 import {Collapsible} from "../Collapsible";
 import {IconButton} from "../components";
 import {ReferenceExpandToggle} from "../reference/ReferenceExpandToggle";
@@ -91,7 +91,7 @@ export function RtkKanjiPanel({
 
   useEffect(() => {
     let cancelled = false;
-    void GatenRtk.lookupKanji(character)
+    void SatenRtk.lookupKanji(character)
       .then((result) => {
         if (!cancelled) setAnswer({key: character, result, failed: false});
       })
@@ -166,7 +166,7 @@ export function RtkKanjiPanel({
   );
 }
 
-function EntryContent({entry, embedded}: {entry: GatenRtk.RtkEntry; embedded: boolean}) {
+function EntryContent({entry, embedded}: {entry: SatenRtk.RtkEntry; embedded: boolean}) {
   const {colors} = useTheme();
   const [expanded, setExpanded] = useState(false);
   const [first, ...others] = entry.mnemonics;

@@ -1,4 +1,4 @@
-import type {AnkiCardResult, AnkiPreferencesResult} from "../../native/GatenAnki";
+import type {AnkiCardResult, AnkiPreferencesResult} from "../../native/SatenAnki";
 
 export interface SentenceSegment {
   text: string;
@@ -68,7 +68,7 @@ export function isRubyNode(node: SentenceNode): node is SentenceRuby {
   return "reading" in node;
 }
 
-export const GATEN_SIX_FIELDS = [
+export const SATEN_SIX_FIELDS = [
   "Expression",
   "Reading",
   "Meaning",
@@ -77,8 +77,8 @@ export const GATEN_SIX_FIELDS = [
   "SentenceFront",
 ] as const;
 
-const GATEN_LEGACY_THREE = ["Expression", "Reading", "Meaning"] as const;
-const GATEN_LEGACY_FOUR = ["Expression", "Reading", "Meaning", "Sentence"] as const;
+const SATEN_LEGACY_THREE = ["Expression", "Reading", "Meaning"] as const;
+const SATEN_LEGACY_FOUR = ["Expression", "Reading", "Meaning", "Sentence"] as const;
 const HAN_CODE_POINT = /\p{Script=Han}/u;
 const LATIN_OR_DIGIT = /[\p{Script=Latin}\p{Number}]/u;
 const COMBINING_MARK = /^\p{Mark}+$/u;
@@ -201,19 +201,19 @@ export function sameFieldNames(
   return actual.length === expected.length && actual.every((name, index) => name === expected[index]);
 }
 
-export function isGatenSixFieldSchema(fieldNames: readonly string[]): boolean {
-  return sameFieldNames(fieldNames, GATEN_SIX_FIELDS);
+export function isSatenSixFieldSchema(fieldNames: readonly string[]): boolean {
+  return sameFieldNames(fieldNames, SATEN_SIX_FIELDS);
 }
 
-export function isGatenLegacySchema(fieldNames: readonly string[]): boolean {
+export function isSatenLegacySchema(fieldNames: readonly string[]): boolean {
   return (
-    sameFieldNames(fieldNames, GATEN_LEGACY_THREE) ||
-    sameFieldNames(fieldNames, GATEN_LEGACY_FOUR)
+    sameFieldNames(fieldNames, SATEN_LEGACY_THREE) ||
+    sameFieldNames(fieldNames, SATEN_LEGACY_FOUR)
   );
 }
 
-export function hasUnsupportedFieldMarkup(value: string, allowGatenMeaning = false): boolean {
-  const markup = allowGatenMeaning
+export function hasUnsupportedFieldMarkup(value: string, allowSatenMeaning = false): boolean {
+  const markup = allowSatenMeaning
     ? value.replace(/<\/?(?:br|small)\s*\/?>/gi, "")
     : value;
   return /<[^>]*>|\[(?:sound|anki:play):|\{\{c\d+::/i.test(markup);
@@ -353,7 +353,7 @@ export function sentenceCardFor(
 ): SentenceCard | null {
   if (preferences?.modelId != null) return null;
   if (card.fieldNames.length !== card.fields.length) return null;
-  if (!isGatenSixFieldSchema(card.fieldNames)) return null;
+  if (!isSatenSixFieldSchema(card.fieldNames)) return null;
 
   const [expression, reading, meaning, sentence, image, sentenceFront] = card.fields;
   if (sentenceFront.trim() === "" || sentence.trim() === "" || expression.trim() === "") {
@@ -392,7 +392,7 @@ export function kanjiSourceFor(
   if (
     preferences?.modelId == null &&
     card.fieldNames.length === card.fields.length &&
-    (isGatenSixFieldSchema(card.fieldNames) || isGatenLegacySchema(card.fieldNames))
+    (isSatenSixFieldSchema(card.fieldNames) || isSatenLegacySchema(card.fieldNames))
   ) {
     const expression = card.fields[0] ?? "";
     return expression

@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -75,8 +75,8 @@ import {
   type SettingsPageParams,
   type SettingsStackParamList,
 } from "./navigation";
-import * as ShellBridge from "../native/GatenShell";
-import * as GatenAppInfo from "../native/GatenAppInfo";
+import * as ShellBridge from "../native/SatenShell";
+import * as SatenAppInfo from "../native/SatenAppInfo";
 import {primeOnboardingStep, resetOnboardingStepPrime} from "./boot";
 import {HandoffReadinessProvider, useHandoffReadiness} from "./handoff";
 import {OnboardingFlow} from "./onboarding/OnboardingFlow";
@@ -543,7 +543,7 @@ export function AppShell() {
         prewarmedAtEntry.current = readyRef.current.home && readyRef.current.bar;
       }
       try {
-        await GatenAppInfo.setOnboardingStep(next);
+        await SatenAppInfo.setOnboardingStep(next);
         // The primed read now answers with the step from before this write; drop it so a later shell
         // remount under the same JS runtime reads the step just persisted instead of the old one. A
         // failed write keeps the primed read for the flow's own retry, which reads fresh.
@@ -667,7 +667,7 @@ export function AppShell() {
       .then((pending) => handle(pending))
       .catch(() => {});
     const subscription = DeviceEventEmitter.addListener(
-      "gaten.settingsPageRequest",
+      "saten.settingsPageRequest",
       (event: {page?: string} | undefined) => handle(event?.page ?? null),
     );
     return () => {

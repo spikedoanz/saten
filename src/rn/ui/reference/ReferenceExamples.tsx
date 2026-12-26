@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -11,7 +11,7 @@
  */
 import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import * as GatenDict from "../../native/GatenDict";
+import * as SatenDict from "../../native/SatenDict";
 import { LoadingLine } from "../review/review-ui";
 import { useTheme } from "../theme";
 import { spacing, typeScale } from "../tokens";
@@ -49,12 +49,12 @@ export function ReferenceExampleList({ examples }: { examples: readonly ExampleL
  * the read is unanswered and stays null when it failed; a null or empty term has none.
  */
 export function useExampleSentences(term: string | null): {
-  examples: GatenDict.SentenceExample[] | null;
+  examples: SatenDict.SentenceExample[] | null;
   failed: boolean;
 } {
   const [answer, setAnswer] = useState<{
     term: string;
-    examples: GatenDict.SentenceExample[] | null;
+    examples: SatenDict.SentenceExample[] | null;
     failed: boolean;
   } | null>(null);
 
@@ -62,7 +62,7 @@ export function useExampleSentences(term: string | null): {
     if (term == null || term.length === 0) return;
     let cancelled = false;
     setAnswer(null);
-    void GatenDict.lookupExamples(term)
+    void SatenDict.lookupExamples(term)
       .then((examples) => {
         if (!cancelled) setAnswer({ term, examples, failed: false });
       })

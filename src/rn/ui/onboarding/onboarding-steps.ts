@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -154,7 +154,7 @@ function stepSet(step1Done: boolean, step2Done: boolean): StepSet {
 
 export type LookupFact = "checking" | "on" | "off" | "failed";
 export type MediumFact = "checking" | "absent" | "downloading" | "installed";
-/** Notification access, as the device reports it: what lets Gaten read each player's own state. */
+/** Notification access, as the device reports it: what lets Saten read each player's own state. */
 export type MediaPauseFact = "checking" | "allowed" | "notAllowed";
 
 export interface LookupFacts {
@@ -234,7 +234,7 @@ export interface WaniKaniFacts {
 }
 
 /**
- * Page 3: the token is checked against WaniKani, not against anything Gaten can see, so both rows
+ * Page 3: the token is checked against WaniKani, not against anything Saten can see, so both rows
  * are done only once the account is really connected. There is no partial state: a rejected token
  * and a network failure leave the page exactly where it was.
  *

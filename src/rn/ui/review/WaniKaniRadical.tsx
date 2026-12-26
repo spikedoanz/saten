@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -14,8 +14,8 @@
  */
 import React, {useEffect, useMemo, useState} from "react";
 import {StyleSheet, View} from "react-native";
-import * as GatenWaniKani from "../../native/GatenWaniKani";
-import {GatenCardWebView} from "../../native/GatenCardWebView";
+import * as SatenWaniKani from "../../native/SatenWaniKani";
+import {SatenCardWebView} from "../../native/SatenCardWebView";
 import {svgDocument} from "../wanikani/WaniKaniPanel";
 import {useTheme} from "../theme";
 
@@ -26,7 +26,7 @@ export function RadicalDrawing({subjectId}: {subjectId: number}) {
   useEffect(() => {
     let cancelled = false;
     setSvg(null);
-    void GatenWaniKani.lookupRadical(subjectId)
+    void SatenWaniKani.lookupRadical(subjectId)
       .then((result) => {
         if (cancelled) return;
         setSvg(
@@ -49,7 +49,7 @@ export function RadicalDrawing({subjectId}: {subjectId: number}) {
   if (document == null) return <View style={styles.drawing} />;
   return (
     <View style={styles.drawing} accessibilityLabel="Radical">
-      <GatenCardWebView
+      <SatenCardWebView
         document={document}
         backgroundColor={colors.background}
         mode="svg"

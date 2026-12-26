@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useState} from "react";
-import * as GatenWaniKani from "../../native/GatenWaniKani";
+import * as SatenWaniKani from "../../native/SatenWaniKani";
 import {subscribeLookupProgressChanged} from "./lookupProgressEvents";
 import {
   requestKey,
@@ -45,7 +45,7 @@ export function useLookupProgress(requests: LookupProgressRequest[]): LookupProg
       const split = entry.indexOf(":");
       return {kind: entry.slice(0, split) === "kanji" ? "kanji" : "word", text: entry.slice(split + 1)};
     });
-    GatenWaniKani.lookupProgress(wanted)
+    SatenWaniKani.lookupProgress(wanted)
       .then((answer: LookupProgressAnswer) => {
         if (cancelled) return;
         const items = new Map<string, LookupProgressItem>();

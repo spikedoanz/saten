@@ -1,6 +1,6 @@
 import React, {useState} from "react";
 import {Linking, Text, View, useWindowDimensions} from "react-native";
-import * as GatenPlatform from "../native/GatenPlatform";
+import * as SatenPlatform from "../native/SatenPlatform";
 import {GEMINI_API_KEY_PRIVACY_NOTE, GEMINI_API_KEY_URL} from "./captions-copy";
 import {Button} from "./components";
 import {DialogShell} from "./DialogShell";
@@ -30,7 +30,7 @@ export function GeminiApiKeyDialog({
 
   const handleOpenKeyPage = () => {
     void Linking.openURL(GEMINI_API_KEY_URL).catch(() => {
-      void GatenPlatform.toast("Could not open Google AI Studio.");
+      void SatenPlatform.toast("Could not open Google AI Studio.");
     });
   };
 

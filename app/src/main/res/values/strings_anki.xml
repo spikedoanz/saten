@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  -->
@@ -35,7 +35,7 @@
     <string name="anki_settings_back">Back</string>
     <string name="anki_settings_save">Save</string>
     <string name="anki_settings_saved">Anki settings saved</string>
-    <string name="anki_settings_not_installed">Install AnkiDroid to add cards. You can configure Gaten cards here first.</string>
+    <string name="anki_settings_not_installed">Install AnkiDroid to add cards. You can configure Saten cards here first.</string>
     <string name="anki_settings_permission">Allow AnkiDroid access to choose existing decks and note types and add cards directly. Without access, Add to Anki is unavailable; grant access here.</string>
     <string name="anki_settings_connect">Allow AnkiDroid access</string>
     <string name="anki_settings_refresh">Refresh from AnkiDroid</string>
@@ -47,7 +47,7 @@
     <string name="anki_settings_tags">Tags</string>
     <string name="anki_settings_tags_help">Separate tags with spaces. Leave empty for no tags.</string>
     <string name="anki_settings_note_type">Note type</string>
-    <string name="anki_settings_managed">Gaten cards (customizable)</string>
+    <string name="anki_settings_managed">Saten cards (customizable)</string>
     <string name="anki_settings_unavailable_model">Saved note type (unavailable)</string>
     <string name="anki_settings_mapping_help">Choose what fills each Anki field. Map Expression to at least one field. Duplicates are checked using the first field across this note type, in all decks. Choose the note type again to reload changed fields.</string>
     <string name="anki_settings_existing_help">This note type keeps its own templates and styling from AnkiDroid. Cloze note types require cloze text and are not supported.</string>

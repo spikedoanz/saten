@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -11,8 +11,8 @@
  * restricted or missing lookup answers null so every surface simply omits the row.
  */
 import { useEffect, useState } from "react";
-import * as GatenWaniKani from "../../native/GatenWaniKani";
-import type { VocabularySubject } from "../../native/GatenWaniKani";
+import * as SatenWaniKani from "../../native/SatenWaniKani";
+import type { VocabularySubject } from "../../native/SatenWaniKani";
 import { useKanjiReferenceSource } from "../kanjiReference";
 
 interface VocabularyAnswer {
@@ -37,9 +37,9 @@ export function useWaniKaniVocabulary(
     setAnswer({ word: requestedWord, subject: null });
     (async () => {
       try {
-        const configured = await GatenWaniKani.isConfigured();
+        const configured = await SatenWaniKani.isConfigured();
         if (!configured) return;
-        const result = await GatenWaniKani.lookupVocabulary(requestedWord, false);
+        const result = await SatenWaniKani.lookupVocabulary(requestedWord, false);
         if (
           !cancelled &&
           result.status === "available" &&

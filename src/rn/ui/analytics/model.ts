@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -22,7 +22,7 @@
  * count was taken over — the copy beside the grid says so rather than letting the reader assume
  * midnight.
  */
-import type {WaniKaniLedgerSummary} from "../../native/GatenWaniKani";
+import type {WaniKaniLedgerSummary} from "../../native/SatenWaniKani";
 import type {AnkiActivityDay, AnkiCollectionCounts} from "./useAnkiStats";
 
 /**
@@ -202,7 +202,7 @@ function dayBefore(now: number, daysAgo: number): Date {
   return day;
 }
 
-/** What a grid counts: Anki's distinct cards, or the reviews Gaten itself sent to WaniKani. */
+/** What a grid counts: Anki's distinct cards, or the reviews Saten itself sent to WaniKani. */
 export type ActivityUnit = "cards" | "reviews";
 
 /** Caption for the Study activity active-days figure, singular for 1 and plural otherwise. */
@@ -351,7 +351,7 @@ export function localDateKey(date: Date): string {
 
 /**
  * The first local day the ledger can speak for, as `YYYY-MM-DD`, or null when it has recorded nothing.
- * Everything before it is unknown rather than zero: the ledger only holds reviews Gaten sent, so a day
+ * Everything before it is unknown rather than zero: the ledger only holds reviews Saten sent, so a day
  * before the first one says nothing about what was reviewed elsewhere. A ledger the cap has cut is
  * complete only from the day after the newest dropped review, because the cut day is partial.
  */

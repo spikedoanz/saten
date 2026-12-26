@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * Portions derived from CircleToSearch, Copyright (C) 2025 AKS-Labs
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -9,7 +9,7 @@
 
 <resources>
 
-    <style name="Theme.Gaten" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Theme.Saten" parent="Theme.AppCompat.DayNight.NoActionBar">
         <!-- The text stack charges the ellipsis it appends with the text view's *base* paint
              (StaticLayout.calculateEllipsis) while the drawn ellipsis comes from the spanned text, so
              a clamped "Recently looked up" gloss could be laid out wider than its lane and lose the
@@ -17,7 +17,7 @@
              glyph the same width. Every React Native text already carries the family as a span, so no
              visible text moves. -->
         <item name="android:fontFamily">@font/ibm_plex_sans_jp</item>
-        <!-- Default to Gaten's shipped Indigo Light accent so AppCompat's teal never leaks into
+        <!-- Default to Saten's shipped Indigo Light accent so AppCompat's teal never leaks into
              text cursors, selection handles or highlights (including OEM ROMs like ColorOS/OxygenOS
              that tint cursors and handles from theme attributes rather than drawable color filters).
              AccentThemeOverlay overrides these at runtime for the reader's active accent and mode. -->
@@ -31,7 +31,7 @@
     <!-- Runtime theme overlays matching Color.kt's AccentRoles primary tones (25% highlight alpha in
          light mode, 30% in dark mode). Applied via AccentThemeOverlay so platform and OEM text
          editors match the reader's chosen accent and mode. -->
-    <style name="ThemeOverlay.Gaten.Accent.Indigo.Light" parent="">
+    <style name="ThemeOverlay.Saten.Accent.Indigo.Light" parent="">
         <item name="colorAccent">#4338CA</item>
         <item name="colorControlActivated">#4338CA</item>
         <item name="android:colorAccent">#4338CA</item>
@@ -39,7 +39,7 @@
         <item name="android:textColorHighlight">#404338CA</item>
     </style>
 
-    <style name="ThemeOverlay.Gaten.Accent.Indigo.Dark" parent="">
+    <style name="ThemeOverlay.Saten.Accent.Indigo.Dark" parent="">
         <item name="colorAccent">#A5B4FC</item>
         <item name="colorControlActivated">#A5B4FC</item>
         <item name="android:colorAccent">#A5B4FC</item>
@@ -47,7 +47,7 @@
         <item name="android:textColorHighlight">#4DA5B4FC</item>
     </style>
 
-    <style name="ThemeOverlay.Gaten.Accent.Blue.Light" parent="">
+    <style name="ThemeOverlay.Saten.Accent.Blue.Light" parent="">
         <item name="colorAccent">#0B4FB8</item>
         <item name="colorControlActivated">#0B4FB8</item>
         <item name="android:colorAccent">#0B4FB8</item>
@@ -55,7 +55,7 @@
         <item name="android:textColorHighlight">#400B4FB8</item>
     </style>
 
-    <style name="ThemeOverlay.Gaten.Accent.Blue.Dark" parent="">
+    <style name="ThemeOverlay.Saten.Accent.Blue.Dark" parent="">
         <item name="colorAccent">#93C5FD</item>
         <item name="colorControlActivated">#93C5FD</item>
         <item name="android:colorAccent">#93C5FD</item>
@@ -63,7 +63,7 @@
         <item name="android:textColorHighlight">#4D93C5FD</item>
     </style>
 
-    <style name="ThemeOverlay.Gaten.Accent.Violet.Light" parent="">
+    <style name="ThemeOverlay.Saten.Accent.Violet.Light" parent="">
         <item name="colorAccent">#6D28D9</item>
         <item name="colorControlActivated">#6D28D9</item>
         <item name="android:colorAccent">#6D28D9</item>
@@ -71,7 +71,7 @@
         <item name="android:textColorHighlight">#406D28D9</item>
     </style>
 
-    <style name="ThemeOverlay.Gaten.Accent.Violet.Dark" parent="">
+    <style name="ThemeOverlay.Saten.Accent.Violet.Dark" parent="">
         <item name="colorAccent">#C4B5FD</item>
         <item name="colorControlActivated">#C4B5FD</item>
         <item name="android:colorAccent">#C4B5FD</item>
@@ -79,7 +79,7 @@
         <item name="android:textColorHighlight">#4DC4B5FD</item>
     </style>
 
-    <style name="ThemeOverlay.Gaten.Accent.Teal.Light" parent="">
+    <style name="ThemeOverlay.Saten.Accent.Teal.Light" parent="">
         <item name="colorAccent">#115E59</item>
         <item name="colorControlActivated">#115E59</item>
         <item name="android:colorAccent">#115E59</item>
@@ -87,7 +87,7 @@
         <item name="android:textColorHighlight">#40115E59</item>
     </style>
 
-    <style name="ThemeOverlay.Gaten.Accent.Teal.Dark" parent="">
+    <style name="ThemeOverlay.Saten.Accent.Teal.Dark" parent="">
         <item name="colorAccent">#5EEAD4</item>
         <item name="colorControlActivated">#5EEAD4</item>
         <item name="android:colorAccent">#5EEAD4</item>
@@ -95,7 +95,7 @@
         <item name="android:textColorHighlight">#4D5EEAD4</item>
     </style>
 
-    <style name="ThemeOverlay.Gaten.Accent.Green.Light" parent="">
+    <style name="ThemeOverlay.Saten.Accent.Green.Light" parent="">
         <item name="colorAccent">#166534</item>
         <item name="colorControlActivated">#166534</item>
         <item name="android:colorAccent">#166534</item>
@@ -103,7 +103,7 @@
         <item name="android:textColorHighlight">#40166534</item>
     </style>
 
-    <style name="ThemeOverlay.Gaten.Accent.Green.Dark" parent="">
+    <style name="ThemeOverlay.Saten.Accent.Green.Dark" parent="">
         <item name="colorAccent">#6EE7B7</item>
         <item name="colorControlActivated">#6EE7B7</item>
         <item name="android:colorAccent">#6EE7B7</item>
@@ -111,7 +111,7 @@
         <item name="android:textColorHighlight">#4D6EE7B7</item>
     </style>
 
-    <style name="ThemeOverlay.Gaten.Accent.Rose.Light" parent="">
+    <style name="ThemeOverlay.Saten.Accent.Rose.Light" parent="">
         <item name="colorAccent">#9F1239</item>
         <item name="colorControlActivated">#9F1239</item>
         <item name="android:colorAccent">#9F1239</item>
@@ -119,7 +119,7 @@
         <item name="android:textColorHighlight">#409F1239</item>
     </style>
 
-    <style name="ThemeOverlay.Gaten.Accent.Rose.Dark" parent="">
+    <style name="ThemeOverlay.Saten.Accent.Rose.Dark" parent="">
         <item name="colorAccent">#FDA4AF</item>
         <item name="colorControlActivated">#FDA4AF</item>
         <item name="android:colorAccent">#FDA4AF</item>
@@ -127,7 +127,7 @@
         <item name="android:textColorHighlight">#4DFDA4AF</item>
     </style>
 
-    <style name="ThemeOverlay.Gaten.Accent.Black.Light" parent="">
+    <style name="ThemeOverlay.Saten.Accent.Black.Light" parent="">
         <item name="colorAccent">#000000</item>
         <item name="colorControlActivated">#000000</item>
         <item name="android:colorAccent">#000000</item>
@@ -135,7 +135,7 @@
         <item name="android:textColorHighlight">#40000000</item>
     </style>
 
-    <style name="ThemeOverlay.Gaten.Accent.Black.Dark" parent="">
+    <style name="ThemeOverlay.Saten.Accent.Black.Dark" parent="">
         <item name="colorAccent">#FFFFFF</item>
         <item name="colorControlActivated">#FFFFFF</item>
         <item name="android:colorAccent">#FFFFFF</item>

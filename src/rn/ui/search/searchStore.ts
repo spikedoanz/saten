@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -23,8 +23,8 @@
  * blanks or flashes a spinner through the middle of a word. Only the first query of a session (no
  * results to keep) shows the waiting state while its debounce runs.
  *
- * "Asked" includes the searchability classification: `GatenDict.isSearchable` is a native bridge
- * call (`GatenDictModule.isSearchable`), so it is not run per keystroke either. A settled query
+ * "Asked" includes the searchability classification: `SatenDict.isSearchable` is a native bridge
+ * call (`SatenDictModule.isSearchable`), so it is not run per keystroke either. A settled query
  * costs one classification and, when it classifies as searchable, one lookup — and the notice for a
  * query the dictionary cannot answer arrives with that same classification, a debounce after the
  * reader stopped typing rather than on every key.
@@ -42,7 +42,7 @@ import {
   rememberSearch as dictRememberSearch,
   search as dictSearch,
   type SearchResult,
-} from "../../native/GatenDict";
+} from "../../native/SatenDict";
 
 /** How long typing settles before the dictionary is asked. */
 const SEARCH_DEBOUNCE_MS = 250;
@@ -52,7 +52,7 @@ export const QUERY_LIMIT = 32;
 
 export const ENGLISH_QUERY_LIMIT = 48;
 
-/** How many searched words the empty prompt offers — GatenDictModule.MAX_RECENT_SEARCHES. */
+/** How many searched words the empty prompt offers — SatenDictModule.MAX_RECENT_SEARCHES. */
 export const RECENT_SEARCH_LIMIT = 6;
 
 /** What the search screen is showing, or waiting for. */
@@ -354,7 +354,7 @@ export function createSearchStore(): SearchStore {
       return;
     }
     // Nothing is asked of the dictionary here — not even the searchability check, which is a native
-    // bridge call (`GatenDict.isSearchable` → `GatenDictModule.isSearchable`). One query costs one
+    // bridge call (`SatenDict.isSearchable` → `SatenDictModule.isSearchable`). One query costs one
     // check and one lookup, both when the typing settles (see `runSearch`), so a keystroke costs the
     // reader nothing but a state update.
     debounceTimer = setTimeout(() => {

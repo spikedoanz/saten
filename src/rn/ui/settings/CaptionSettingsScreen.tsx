@@ -2,9 +2,9 @@ import React, {useCallback, useEffect, useRef, useState} from "react";
 import {AppState, StyleSheet, Text, View} from "react-native";
 import {useNavigation} from "@react-navigation/native";
 import type {NativeStackNavigationProp} from "@react-navigation/native-stack";
-import * as GatenCaptions from "../../native/GatenCaptions";
-import type {CaptionSettingsPayload, SpeechMode} from "../../native/GatenCaptions";
-import * as GatenPlatform from "../../native/GatenPlatform";
+import * as SatenCaptions from "../../native/SatenCaptions";
+import type {CaptionSettingsPayload, SpeechMode} from "../../native/SatenCaptions";
+import * as SatenPlatform from "../../native/SatenPlatform";
 import {
   GEMINI_SPEECH_NAME,
   GEMINI_SPEECH_SHORT,
@@ -153,7 +153,7 @@ export function CaptionSettingsScreen({onClose}: {onClose: () => void}) {
   const navigation = useNavigation<NativeStackNavigationProp<SettingsStackParamList>>();
   const {request: requestLookupMode, dialog: lookupDialog} = useLookupModeRequest();
   const [settings, setSettings] = useState<CaptionSettingsPayload>(
-    GatenCaptions.DEFAULT_CAPTION_SETTINGS,
+    SatenCaptions.DEFAULT_CAPTION_SETTINGS,
   );
   const [addingGeminiKey, setAddingGeminiKey] = useState(false);
   const [savingGeminiKey, setSavingGeminiKey] = useState(false);
@@ -174,13 +174,13 @@ export function CaptionSettingsScreen({onClose}: {onClose: () => void}) {
   const refresh = useCallback(() => {
     readSeq.current += 1;
     const seq = readSeq.current;
-    void GatenCaptions.getCaptionSettings()
+    void SatenCaptions.getCaptionSettings()
       .then((next) => {
         if (seq === readSeq.current && mounted.current) setSettings(next);
       })
       .catch(() => {
         if (seq === readSeq.current && mounted.current) {
-          void GatenPlatform.toast("Could not read live caption settings.");
+          void SatenPlatform.toast("Could not read live caption settings.");
         }
       });
   }, []);
@@ -191,7 +191,7 @@ export function CaptionSettingsScreen({onClose}: {onClose: () => void}) {
       if (state === "active") refresh();
     });
     const focusSub = navigation.addListener("focus", refresh);
-    const unsubState = GatenCaptions.onCaptionStateChanged((event) => {
+    const unsubState = SatenCaptions.onCaptionStateChanged((event) => {
       if (!mounted.current) return;
       setSettings((prev) => ({
         ...prev,
@@ -222,12 +222,12 @@ export function CaptionSettingsScreen({onClose}: {onClose: () => void}) {
     readSeq.current += 1;
     setSavingEngine(true);
     setSettings((prev) => ({...prev, speechMode: mode}));
-    void GatenCaptions.setSpeechMode(mode)
+    void SatenCaptions.setSpeechMode(mode)
       .then((next) => {
         if (mounted.current) setSettings(next);
       })
       .catch(() => {
-        void GatenPlatform.toast("Could not change speech engine.");
+        void SatenPlatform.toast("Could not change speech engine.");
         refresh();
       })
       .finally(() => {
@@ -240,7 +240,7 @@ export function CaptionSettingsScreen({onClose}: {onClose: () => void}) {
     readSeq.current += 1;
     setSavingGeminiKey(true);
     setGeminiKeyError(null);
-    void GatenCaptions.setGeminiApiKey(apiKey)
+    void SatenCaptions.setGeminiApiKey(apiKey)
       .then((next) => {
         if (mounted.current) {
           setSettings(next);
@@ -266,7 +266,7 @@ export function CaptionSettingsScreen({onClose}: {onClose: () => void}) {
     if (!mounted.current || removingGeminiKey || savingEngine) return;
     readSeq.current += 1;
     setRemovingGeminiKey(true);
-    void GatenCaptions.clearGeminiApiKey()
+    void SatenCaptions.clearGeminiApiKey()
       .then((next) => {
         if (mounted.current) setSettings(next);
       })
@@ -275,7 +275,7 @@ export function CaptionSettingsScreen({onClose}: {onClose: () => void}) {
           error instanceof Error && error.message
             ? error.message
             : "Could not remove the Gemini API key.";
-        void GatenPlatform.toast(message);
+        void SatenPlatform.toast(message);
         refresh();
       })
       .finally(() => {
@@ -295,13 +295,13 @@ export function CaptionSettingsScreen({onClose}: {onClose: () => void}) {
       return;
     }
     setTogglingSession(true);
-    const action = isSessionActive ? GatenCaptions.stopCaptions() : GatenCaptions.startCaptions();
+    const action = isSessionActive ? SatenCaptions.stopCaptions() : SatenCaptions.startCaptions();
     void action
       .then(() => refresh())
       .catch((error: unknown) => {
         const message =
           error instanceof Error && error.message ? error.message : "Could not toggle live captions.";
-        void GatenPlatform.toast(message);
+        void SatenPlatform.toast(message);
       })
       .finally(() => {
         if (mounted.current) setTogglingSession(false);
@@ -309,24 +309,24 @@ export function CaptionSettingsScreen({onClose}: {onClose: () => void}) {
   };
 
   const handleRequestTile = () => {
-    void GatenCaptions.requestAddCaptionTile()
+    void SatenCaptions.requestAddCaptionTile()
       .then((result) => {
         if (result === "added" || result === "already_added") {
           if (mounted.current) setSettings((prev) => ({...prev, tileAdded: true}));
         } else if (result === "declined") {
-          void GatenPlatform.toast("Quick Settings tile was not added.");
+          void SatenPlatform.toast("Quick Settings tile was not added.");
         } else {
-          void GatenPlatform.toast("Add the Live captions tile from your Quick Settings editor.");
+          void SatenPlatform.toast("Add the Live captions tile from your Quick Settings editor.");
         }
       })
       .catch(() => {
-        void GatenPlatform.toast("Could not request Quick Settings tile.");
+        void SatenPlatform.toast("Could not request Quick Settings tile.");
       });
   };
 
   const handleDownloadJapaneseSpeech = () => {
-    void GatenCaptions.requestJapaneseSpeechDownload().catch(() => {
-      void GatenPlatform.toast("Could not open speech settings.");
+    void SatenCaptions.requestJapaneseSpeechDownload().catch(() => {
+      void SatenPlatform.toast("Could not open speech settings.");
     });
   };
 

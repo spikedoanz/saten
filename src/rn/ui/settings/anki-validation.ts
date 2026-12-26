@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -13,9 +13,9 @@
  * persisted field list can carry it; templates carry the same restriction, and a broken section
  * renders nothing, so it is refused while it is still being edited.
  */
-import type {AnkiSettingsError} from "../../native/GatenAnki";
+import type {AnkiSettingsError} from "../../native/SatenAnki";
 
-/** The Gaten value that fills one field of an Anki note type, as persisted. */
+/** The Saten value that fills one field of an Anki note type, as persisted. */
 export type AnkiField = "EXPRESSION" | "READING" | "MEANING" | "SENTENCE" | "IMAGE" | "EMPTY";
 
 export const NOTE_FIELDS = ["Expression", "Reading", "Meaning", "Sentence", "Image", "SentenceFront"];
@@ -139,8 +139,8 @@ function validMapping(modelFields: string[], fieldSources: string[]): boolean {
 
 /**
  * What makes this draft unusable for an add, or null when it is ready, in AnkiSettingsError order.
- * Templates are only checked while Gaten's own note type is used: a chosen note type renders its
- * own templates, which Gaten never touches.
+ * Templates are only checked while Saten's own note type is used: a chosen note type renders its
+ * own templates, which Saten never touches.
  */
 export function validationError(draft: {
   deckName: string;

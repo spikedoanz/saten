@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -15,7 +15,7 @@
  */
 import React, {useCallback, useEffect, useRef, useState} from "react";
 import {Text, View} from "react-native";
-import * as GatenAppInfo from "../native/GatenAppInfo";
+import * as SatenAppInfo from "../native/SatenAppInfo";
 import {Button, IconBadge} from "./components";
 import {DialogShell} from "./DialogShell";
 import {useTheme} from "./theme";
@@ -45,7 +45,7 @@ export function useWhatsNew(onboardingStep: number | null): {
     }
     decided.current = true;
     let live = true;
-    Promise.all([GatenAppInfo.getAppVersion(), GatenAppInfo.getLastSeenAppVersion()])
+    Promise.all([SatenAppInfo.getAppVersion(), SatenAppInfo.getLastSeenAppVersion()])
       .then(([current, lastSeen]) => {
         const decision = decideWhatsNew({
           current,
@@ -54,7 +54,7 @@ export function useWhatsNew(onboardingStep: number | null): {
           notes: notesFor,
         });
         if (decision.kind === "record") {
-          return GatenAppInfo.setLastSeenAppVersion(decision.version);
+          return SatenAppInfo.setLastSeenAppVersion(decision.version);
         }
         if (decision.kind === "show" && live) {
           setShown({version: decision.version, notes: decision.notes});
@@ -79,7 +79,7 @@ export function useWhatsNew(onboardingStep: number | null): {
     // Cleared first so a double tap cannot write twice; the write itself is fire-and-forget.
     shownRef.current = null;
     setShown(null);
-    void GatenAppInfo.setLastSeenAppVersion(current.version).catch(() => {});
+    void SatenAppInfo.setLastSeenAppVersion(current.version).catch(() => {});
   }, []);
 
   return {shown, dismiss};

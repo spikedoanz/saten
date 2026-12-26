@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -30,12 +30,12 @@ import {ScreenHeader} from "../ScreenHeader";
 import {kanjiReferenceLabel, showKanjiStrip, useKanjiReferenceSource} from "../kanjiReference";
 import {useTheme} from "../theme";
 import {CONTENT_COLUMN, contentInsetFor, spacing, typeScale} from "../tokens";
-import {displayHeadword, type SearchResult} from "../../native/GatenDict";
+import {displayHeadword, type SearchResult} from "../../native/SatenDict";
 import {BusySpinner, LoadingLine} from "../review/review-ui";
-import * as GatenAnki from "../../native/GatenAnki";
-import type {AnkiDeckResult} from "../../native/GatenAnki";
-import * as GatenDict from "../../native/GatenDict";
-import * as GatenWaniKani from "../../native/GatenWaniKani";
+import * as SatenAnki from "../../native/SatenAnki";
+import type {AnkiDeckResult} from "../../native/SatenAnki";
+import * as SatenDict from "../../native/SatenDict";
+import * as SatenWaniKani from "../../native/SatenWaniKani";
 import {hitFor, useSearchState} from "./searchStore";
 import {SEARCHING_NOTICE_TITLE, SearchNotice} from "./SearchScreen";
 import {ProgressLine} from "../wanikani/LookupProgressMark";
@@ -93,20 +93,20 @@ export function SearchWordScreen({
   useFocusEffect(
     useCallback(() => {
       let cancelled = false;
-      void GatenWaniKani.isConfigured().then((configured) => {
+      void SatenWaniKani.isConfigured().then((configured) => {
         if (!cancelled) setWanikaniConfigured(configured);
       });
       const entry = hitFor(entryId);
       if (entry) {
         if (recordedEntryId.current !== entry.id) {
           recordedEntryId.current = entry.id;
-          void GatenDict.rememberLookup(entry).catch((error: unknown) => {
+          void SatenDict.rememberLookup(entry).catch((error: unknown) => {
             recordedEntryId.current = null;
             console.warn("Could not save the recent word lookup", error);
           });
         }
         const readCount = () => {
-          void GatenDict.lookupCount(entry.id)
+          void SatenDict.lookupCount(entry.id)
             .then((count) => {
               if (!cancelled) setLookupCount({entryId: entry.id, count});
             })
@@ -114,7 +114,7 @@ export function SearchWordScreen({
         };
         if (origin === "search" && countedEntryId.current !== entry.id) {
           countedEntryId.current = entry.id;
-          void GatenDict.recordLookup(entry, "search")
+          void SatenDict.recordLookup(entry, "search")
             .catch((error: unknown) => {
               countedEntryId.current = null;
               console.warn("Could not count the word lookup", error);
@@ -451,7 +451,7 @@ export function AddToAnkiBar({
    */
   const loadDecks = () => {
     setDeckLoadFailed(false);
-    void GatenAnki.decks()
+    void SatenAnki.decks()
       .then((list) => setDecks(list))
       .catch(() => setDeckLoadFailed(true));
   };
@@ -478,7 +478,7 @@ export function AddToAnkiBar({
     setDeckSaving(true);
     setDeckError(null);
     try {
-      const refused = await GatenAnki.savePreferences({...anki.ankiSettings, deckName});
+      const refused = await SatenAnki.savePreferences({...anki.ankiSettings, deckName});
       if (refused) {
         setDeckError("Anki didn't accept that deck.");
         return;

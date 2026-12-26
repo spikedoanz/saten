@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
@@ -7,7 +7,7 @@
  * wordmark's coordinate space (y down, baseline 451, cap 435, x-height 321).
  *
  * a, e, n and t are the wordmark's own subpaths, split out of
- * `src/rn/assets/branding/gaten-wordmark-light.svg` and translated to start at x 0. The letters the
+ * `src/rn/assets/branding/saten-wordmark-light.svg` and translated to start at x 0. The letters the
  * wordmark does not carry are Poppins SemiBold outlines (google/fonts, OFL 1.1 — see NOTICE) scaled to
  * the wordmark's x-height or cap height and given the `stroke` a face of this weight needs to reach the
  * wordmark's 92-unit stem. `w` is the glyph's ink width including that stroke, so a row is

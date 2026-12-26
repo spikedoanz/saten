@@ -1,4 +1,4 @@
-import type {SpeechMode} from "../native/GatenCaptions";
+import type {SpeechMode} from "../native/SatenCaptions";
 
 export const STANDARD_SPEECH_NAME = "Standard";
 

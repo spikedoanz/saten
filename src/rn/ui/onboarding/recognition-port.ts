@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -21,13 +21,13 @@ import {
   getRecognitionSettings as nativeGetRecognitionSettings,
   setRecognitionMode as nativeSetRecognitionMode,
   subscribeDownloadProgress as nativeSubscribeDownloadProgress,
-} from "../../native/GatenRecognition";
+} from "../../native/SatenRecognition";
 import type {
   DownloadFailure,
   DownloadProgress,
   RecognitionEngine,
   RecognitionSettings,
-} from "../../native/GatenRecognition";
+} from "../../native/SatenRecognition";
 
 export type {DownloadFailure, DownloadProgress, RecognitionEngine, RecognitionSettings};
 

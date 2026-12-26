@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -17,21 +17,20 @@ import React, {useEffect, useState} from "react";
 import {AppState, ScrollView, View, useWindowDimensions} from "react-native";
 import {useIsFocused} from "@react-navigation/native";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
-import * as GatenAppInfo from "../../native/GatenAppInfo";
-import * as GatenAnki from "../../native/GatenAnki";
-import * as GatenCaptions from "../../native/GatenCaptions";
-import * as GatenRecognition from "../../native/GatenRecognition";
-import * as GatenWaniKani from "../../native/GatenWaniKani";
-import type {AnkiStatus} from "../../native/GatenAnki";
-import type {CaptionSettingsPayload} from "../../native/GatenCaptions";
-import type {RecognitionEngine, RecognitionSettings} from "../../native/GatenRecognition";
+import * as SatenAppInfo from "../../native/SatenAppInfo";
+import * as SatenAnki from "../../native/SatenAnki";
+import * as SatenCaptions from "../../native/SatenCaptions";
+import * as SatenRecognition from "../../native/SatenRecognition";
+import * as SatenWaniKani from "../../native/SatenWaniKani";
+import type {AnkiStatus} from "../../native/SatenAnki";
+import type {CaptionSettingsPayload} from "../../native/SatenCaptions";
+import type {RecognitionEngine, RecognitionSettings} from "../../native/SatenRecognition";
 import type {SettingsPageName} from "../navigation";
 import {sessionStateLabel} from "../captions-copy";
 import {useKanjiReferenceSource} from "../kanjiReference";
 import {useTheme} from "../theme";
 import {TabHeading} from "../TabHeading";
 import {FeedbackSheet} from "../support/FeedbackSheet";
-import {SupportSheet} from "../support/SupportSheet";
 import {BOTTOM_BAR_HEIGHT, contentInsetFor, spacing} from "../tokens";
 import {CONTENT_COLUMN, SettingsGroup, SettingsRow} from "./settings-components";
 
@@ -73,10 +72,9 @@ export function SettingsHub({onOpenPage}: {onOpenPage: (page: SettingsPageName) 
   const [ankiDeck, setAnkiDeck] = useState<string | null>(null);
   const [wanikaniConnected, setWanikaniConnected] = useState(false);
   const [versionName, setVersionName] = useState("");
-  const [supportOpen, setSupportOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
-  // Lookup mode is a system setting the reader grants outside Gaten, and a model or a token
+  // Lookup mode is a system setting the reader grants outside Saten, and a model or a token
   // changes inside a page, so the rows are read on every arrival — the return from one of the
   // pages this hub opens included — and every time the app comes back to the foreground while the
   // hub is the screen on show. `isFocused` is the
@@ -90,25 +88,25 @@ export function SettingsHub({onOpenPage}: {onOpenPage: (page: SettingsPageName) 
     }
     let cancelled = false;
     const readAll = () => {
-      void GatenAppInfo.isLookupModeActive().then((v) => {
+      void SatenAppInfo.isLookupModeActive().then((v) => {
         if (!cancelled) setLookupMode(v);
       });
-      void GatenRecognition.getRecognitionSettings().then((v) => {
+      void SatenRecognition.getRecognitionSettings().then((v) => {
         if (!cancelled) setRecognitionSettings(v);
       });
-      void GatenCaptions.getCaptionSettings().then((v) => {
+      void SatenCaptions.getCaptionSettings().then((v) => {
         if (!cancelled) setCaptionSettings(v);
       });
-      void GatenAnki.status().then((v) => {
+      void SatenAnki.status().then((v) => {
         if (!cancelled) setAnkiStatus(v);
       });
-      void GatenAnki.getPreferences().then((v) => {
+      void SatenAnki.getPreferences().then((v) => {
         if (!cancelled) setAnkiDeck(v.deckName);
       });
-      void GatenWaniKani.isConfigured().then((v) => {
+      void SatenWaniKani.isConfigured().then((v) => {
         if (!cancelled) setWanikaniConnected(v);
       });
-      void GatenAppInfo.getAppVersion().then((v) => {
+      void SatenAppInfo.getAppVersion().then((v) => {
         if (!cancelled) setVersionName(v);
       });
     };
@@ -211,13 +209,6 @@ export function SettingsHub({onOpenPage}: {onOpenPage: (page: SettingsPageName) 
               title="Send feedback"
               onPress={() => setFeedbackOpen(true)}
             />
-            {/* Always here, whatever the popup's own dismissal state: silencing the popup must
-                never take away the way to support the project. */}
-            <SettingsRow
-              icon="public"
-              title="Support Gaten"
-              onPress={() => setSupportOpen(true)}
-            />
             <SettingsRow
               icon="info"
               inkIcon="user"
@@ -229,7 +220,6 @@ export function SettingsHub({onOpenPage}: {onOpenPage: (page: SettingsPageName) 
         </View>
       </ScrollView>
       {feedbackOpen && <FeedbackSheet onDismiss={() => setFeedbackOpen(false)} />}
-      {supportOpen && <SupportSheet onDismiss={() => setSupportOpen(false)} />}
     </View>
   );
 }

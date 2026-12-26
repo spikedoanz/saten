@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -66,7 +66,7 @@ import {
 } from "../reference/ReferenceText";
 import {ReferenceExampleList} from "../reference/ReferenceExamples";
 import type {WaniKaniLessonSession} from "./review-store";
-import type {WaniKaniLessonItem} from "../../native/GatenWaniKani";
+import type {WaniKaniLessonItem} from "../../native/SatenWaniKani";
 
 /**
  * One teaching step's content. Every step is a titled block in the shared reference language, so a

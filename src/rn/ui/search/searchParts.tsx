@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -44,8 +44,8 @@ import {
   spacing,
   typeScale,
 } from "../tokens";
-import {displayHeadword, type SearchResult} from "../../native/GatenDict";
-import * as GatenDict from "../../native/GatenDict";
+import {displayHeadword, type SearchResult} from "../../native/SatenDict";
+import * as SatenDict from "../../native/SatenDict";
 import {LookupWordRow} from "./LookupRows";
 import {SearchArtwork} from "./SearchArtwork";
 import * as store from "./searchStore";
@@ -340,7 +340,7 @@ function useRecentLookups(): SearchResult[] | null {
     let newest = 0;
     const read = () => {
       const ticket = ++newest;
-      void GatenDict.recentLookups()
+      void SatenDict.recentLookups()
         .then((list) => {
           if (ticket === newest) setEntries(list);
         })
@@ -350,7 +350,7 @@ function useRecentLookups(): SearchResult[] | null {
         });
     };
     read();
-    const unsubscribe = GatenDict.onRecentLookupsChanged(read);
+    const unsubscribe = SatenDict.onRecentLookupsChanged(read);
     const appState = AppState.addEventListener("change", (status) => {
       if (status === "active") read();
     });

@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -21,8 +21,8 @@
  * list with it, because then those decks are no longer ours to show.
  */
 import {useCallback, useEffect, useSyncExternalStore} from "react";
-import * as Anki from "../../native/GatenAnki";
-import type {AnkiDeckResult} from "../../native/GatenAnki";
+import * as Anki from "../../native/SatenAnki";
+import type {AnkiDeckResult} from "../../native/SatenAnki";
 
 /** Why the decks are not on screen, in the names the rest of the Anki code uses. */
 export type AnkiDecksFailure = "NOT_INSTALLED" | "PERMISSION" | "NOT_SET_UP" | "PROVIDER";
@@ -41,7 +41,7 @@ export interface AnkiDecksState {
   decks: AnkiDeckResult[] | null;
   /** The decks the reader studies, in the same order, or null before the first read settles. */
   studyDecks: AnkiDeckResult[] | null;
-  /** The deck Gaten exports to, so the picker opens on the deck the reader already chose. */
+  /** The deck Saten exports to, so the picker opens on the deck the reader already chose. */
   configuredDeckName: string;
   /** True while a read is in flight; whatever is already on screen stays up. */
   refreshing: boolean;

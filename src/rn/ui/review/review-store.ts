@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -36,8 +36,8 @@ import {
 import {meaningMatches} from "./meaning-match";
 import {
   hasUnsupportedFieldMarkup,
-  isGatenLegacySchema,
-  isGatenSixFieldSchema,
+  isSatenLegacySchema,
+  isSatenSixFieldSchema,
   kanjiSourceFor,
   sentenceCardFor,
   type SentenceCard,
@@ -51,10 +51,9 @@ import {
   teachForward,
   teachPartsOf,
 } from "./wanikani-lesson-steps";
-import * as Anki from "../../native/GatenAnki";
-import {noteSupportMoment} from "../support/support-moments";
-import * as WaniKani from "../../native/GatenWaniKani";
-import type {WaniKaniOutboxState} from "../../native/GatenWaniKani";
+import * as Anki from "../../native/SatenAnki";
+import * as WaniKani from "../../native/SatenWaniKani";
+import type {WaniKaniOutboxState} from "../../native/SatenWaniKani";
 import {getAnkiDecks, loadAnkiDecks} from "../anki/useAnkiDecks";
 import {
   getWaniKaniStats,
@@ -68,7 +67,7 @@ import type {
   AnkiDeckResult,
   AnkiPreferencesResult,
   AnkiReviewButtons,
-} from "../../native/GatenAnki";
+} from "../../native/SatenAnki";
 import type {
   WaniKaniFailure,
   WaniKaniLessonItem,
@@ -77,7 +76,7 @@ import type {
   WaniKaniSavedLesson,
   WaniKaniReviewItem,
   WaniKaniReviewPreferences,
-} from "../../native/GatenWaniKani";
+} from "../../native/SatenWaniKani";
 
 /** Why an Anki review cannot go on — the Kotlin AnkiReviewFailure's own names. */
 export type ReviewFailure =
@@ -471,7 +470,7 @@ export interface WaniKaniPrompt {
 
 /**
  * How far apart, in prompts, a subject's meaning and reading are asked. WaniKani's own queue asks a
- * subject's two parts one after the other (a gap of one); Gaten spaces them by at least
+ * subject's two parts one after the other (a gap of one); Saten spaces them by at least
  * `REVIEW_PROMPT_MIN_GAP` prompts and never more than `REVIEW_PROMPT_MAX_GAP`, so the same subject
  * never asks for both back to back.
  */
@@ -1417,9 +1416,6 @@ class ReviewStore {
   private async enterWaniKaniHome(
     options: {force?: boolean; sessionFinished?: boolean} = {},
   ): Promise<void> {
-    if (options.sessionFinished) {
-      noteSupportMoment();
-    }
     const request = ++this.hubRequest;
     void this.syncOutbox(false);
     void this.readLessonOverview(request);
@@ -2754,7 +2750,7 @@ class ReviewStore {
    * shifted out of the answered-in time.
    *
    * `requeue` is false when the reader is only coming back from a detour this app opened —
-   * WaniKani's settings page, whose Get a token hands them to the browser. Nothing outside Gaten
+   * WaniKani's settings page, whose Get a token hands them to the browser. Nothing outside Saten
    * could have answered the card, and the reader must land back on the answer they left, with the
    * reference they had open, so the queue is not read again and nothing on screen is collapsed;
    * the time away is still not answer time, so only the session's clock is settled.
@@ -2768,7 +2764,7 @@ class ReviewStore {
     const { step } = this.state;
     if (step.kind === "blocked" &&
         (step.failure === "NOT_INSTALLED" || step.failure === "NOT_SET_UP")) {
-      // Installing or setting up AnkiDroid happens outside Gaten; recheck when the reader returns.
+      // Installing or setting up AnkiDroid happens outside Saten; recheck when the reader returns.
       this.openAnki();
       return;
     }
@@ -2885,7 +2881,7 @@ function toReviewCard(
 }
 
 /**
- * The sentence Gaten's own note type stored for the word. Card-only media and the note author's
+ * The sentence Saten's own note type stored for the word. Card-only media and the note author's
  * `GRAYLINE_MARKER` separator are dropped; everything else is the reader's own text, read offline.
  */
 function exampleSentenceFor(card: AnkiCardResult): string | null {
@@ -2905,8 +2901,8 @@ export function answerFieldsFor(
 ): ReviewCard["answerFields"] {
   if (card.fieldNames.length !== card.fields.length) return null;
 
-  const isSixFieldGaten = isGatenSixFieldSchema(card.fieldNames);
-  const isLegacyGaten = isGatenLegacySchema(card.fieldNames);
+  const isSixFieldSaten = isSatenSixFieldSchema(card.fieldNames);
+  const isLegacySaten = isSatenLegacySchema(card.fieldNames);
 
   let sources: string[] | null = null;
   if (
@@ -2917,7 +2913,7 @@ export function answerFieldsFor(
     preferences.modelFields.every((name, index) => name === card.fieldNames[index])
   ) {
     sources = preferences.fieldSources;
-  } else if (preferences?.modelId == null && (isLegacyGaten || isSixFieldGaten)) {
+  } else if (preferences?.modelId == null && (isLegacySaten || isSixFieldSaten)) {
     sources = card.fieldNames.map((name) => name.toUpperCase());
   }
   if (sources == null) return null;
@@ -2927,7 +2923,7 @@ export function answerFieldsFor(
   );
   if (hasImage) return null;
 
-  if (preferences?.modelId == null && isSixFieldGaten) {
+  if (preferences?.modelId == null && isSixFieldSaten) {
     const hasSentenceOrFront = sources.some(
       (source, index) =>
         (source === "SENTENCE" || source === "SENTENCEFRONT") &&
@@ -2951,13 +2947,13 @@ export function answerFieldsFor(
   const meaning = values.MEANING;
   if (!expression.trim() || !reading.trim() || !meaning.trim()) return null;
 
-  const isGatenSchema =
+  const isSatenSchema =
     preferences?.modelId == null &&
     (card.fieldNames.length === 3 ||
       card.fieldNames.length === 4 ||
       card.fieldNames.length === 6);
   if (hasUnsupportedFieldMarkup(expression) || hasUnsupportedFieldMarkup(reading)) return null;
-  if (isGatenSchema) {
+  if (isSatenSchema) {
     if (hasUnsupportedFieldMarkup(meaning, true)) return null;
   } else if (hasUnsupportedFieldMarkup(meaning)) {
     return null;

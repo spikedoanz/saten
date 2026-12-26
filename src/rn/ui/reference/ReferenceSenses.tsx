@@ -1,12 +1,12 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 /**
  * A dictionary word's meanings, the one way every surface that shows a dictionary word draws them:
- * the word page, the lookup sheet's entry and the Anki vocabulary answer, whose cards Gaten made
+ * the word page, the lookup sheet's entry and the Anki vocabulary answer, whose cards Saten made
  * from the same dictionary.
  */
 import React, { useState } from "react";

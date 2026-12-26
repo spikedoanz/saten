@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -16,7 +16,7 @@ import {Icon, StatusDot} from "../components";
 import {PressableScale} from "../PressableScale";
 import {shape, spacing, typeScale} from "../tokens";
 import {BusySpinner} from "../review/review-ui";
-import {displayHeadword, type FrequentLookup} from "../../native/GatenDict";
+import {displayHeadword, type FrequentLookup} from "../../native/SatenDict";
 import {LookupWordRow, type LookupRowAction} from "../search/LookupRows";
 import {
   ADD_FREQUENT_LABEL,

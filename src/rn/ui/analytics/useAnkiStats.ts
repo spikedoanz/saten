@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -40,7 +40,7 @@
  */
 import {useCallback, useEffect, useRef, useState} from "react";
 import {AppState} from "react-native";
-import * as Anki from "../../native/GatenAnki";
+import * as Anki from "../../native/SatenAnki";
 
 /**
  * How long a snapshot stays fresh. Five minutes: a read is 88 searches, which is not a cost to pay

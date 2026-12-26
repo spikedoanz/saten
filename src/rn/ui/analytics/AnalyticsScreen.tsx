@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -94,11 +94,11 @@ import {
   type AnkiStatsState,
 } from "./useAnkiStats";
 import {useWaniKaniStats, type WaniKaniStatsState} from "./useWaniKaniStats";
-import * as Anki from "../../native/GatenAnki";
+import * as Anki from "../../native/SatenAnki";
 import {BusySpinner} from "../review/review-ui";
 import {downloadAnkiDroid} from "../anki/anki-actions";
-import * as GatenPlatform from "../../native/GatenPlatform";
-import type {WaniKaniStatsSnapshot} from "../../native/GatenWaniKani";
+import * as SatenPlatform from "../../native/SatenPlatform";
+import type {WaniKaniStatsSnapshot} from "../../native/SatenWaniKani";
 import type {SettingsPageName} from "../navigation";
 
 /** The ring both summary sections lead with, at the size the design fixes. */
@@ -148,7 +148,7 @@ const ANKI_FAILURES: Record<
   PERMISSION: {
     tone: "neutral",
     title: "Anki access needed.",
-    detail: "Allow Gaten to read collection statistics.",
+    detail: "Allow Saten to read collection statistics.",
     downstream: "permission",
     fix: "grant",
   },
@@ -161,7 +161,7 @@ const ANKI_FAILURES: Record<
   },
   NOT_FOUND: {
     tone: "error",
-    title: "The deck Gaten reads is no longer in the collection.",
+    title: "The deck Saten reads is no longer in the collection.",
     detail: "Choose the deck again in Anki settings.",
     downstream: "error",
     fix: "settings",
@@ -187,11 +187,11 @@ function openOrSay(opened: Promise<boolean>, failure: string) {
   void opened
     .then((done) => {
       if (!done) {
-        void GatenPlatform.toast(failure);
+        void SatenPlatform.toast(failure);
       }
     })
     .catch(() => {
-      void GatenPlatform.toast(failure);
+      void SatenPlatform.toast(failure);
     });
 }
 
@@ -206,10 +206,10 @@ function grantAnkiAccess(refresh: () => void) {
         refresh();
         return;
       }
-      void GatenPlatform.toast("Anki access was not granted");
+      void SatenPlatform.toast("Anki access was not granted");
     })
     .catch(() => {
-      void GatenPlatform.toast("Could not ask for Anki access");
+      void SatenPlatform.toast("Could not ask for Anki access");
     });
 }
 
@@ -528,8 +528,8 @@ export function AnalyticsScreen({
   }
 
   // --- Study activity -------------------------------------------------------
-  // WaniKani's side is the ledger of reviews Gaten itself sent, so it is only read once the account
-  // has answered, and it names Gaten wherever it is shown.
+  // WaniKani's side is the ledger of reviews Saten itself sent, so it is only read once the account
+  // has answered, and it names Saten wherever it is shown.
   const ledger = useWaniKaniLedger(wkData != null, focused);
   const activitySource: "anki" | "wanikani" =
     wkData != null && (activityChoice === "wanikani" || (activityChoice == null && ankiData == null))
@@ -870,7 +870,7 @@ export function AnalyticsScreen({
                 selectedDayAgo={selectedDayAgo}
                 onSelectDay={toggleDay}
               />
-              {activitySource === "wanikani" && <Note>Only reviews done in Gaten.</Note>}
+              {activitySource === "wanikani" && <Note>Only reviews done in Saten.</Note>}
               {grid.partial && <Note>Some days unknown.</Note>}
             </>
           )}

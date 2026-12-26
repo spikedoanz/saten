@@ -1,6 +1,6 @@
 import {APP_FONT, spacing, typeScale} from "../tokens";
 
-const CARD_FONT_HOST = "https://fonts.gaten.invalid";
+const CARD_FONT_HOST = "https://fonts.saten.invalid";
 
 const CARD_FONT_FILES: Array<[weight: number, file: string]> = [
   [400, "plex-400.ttf"],
@@ -178,7 +178,7 @@ export function sentenceImageDocument(
   canvas: string,
   borderRadius: number
 ): string {
-  const src = `https://media.gaten.invalid/${encodeURIComponent(filename)}`;
+  const src = `https://media.saten.invalid/${encodeURIComponent(filename)}`;
   return (
     '<!doctype html><html><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">' +

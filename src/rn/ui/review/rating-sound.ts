@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,7 +9,7 @@
  * deck's button count: four buttons are Again/Hard/Good/Easy, three are Again/Good/Easy, and two are
  * Again/Good. Anything outside the clamped row plays nothing.
  */
-import type {FeedbackKind} from "../../native/GatenHaptics";
+import type {FeedbackKind} from "../../native/SatenHaptics";
 
 export function ratingSoundFor(ease: number, buttonCount: number): FeedbackKind | null {
   const count = Math.min(4, Math.max(2, buttonCount));

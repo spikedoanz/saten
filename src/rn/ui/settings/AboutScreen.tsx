@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -15,8 +15,8 @@
  */
 import React, {useEffect, useState} from "react";
 import {Text, View} from "react-native";
-import * as GatenAppInfo from "../../native/GatenAppInfo";
-import * as GatenPlatform from "../../native/GatenPlatform";
+import * as SatenAppInfo from "../../native/SatenAppInfo";
+import * as SatenPlatform from "../../native/SatenPlatform";
 import {useTheme} from "../theme";
 import {spacing, typeScale} from "../tokens";
 import {SettingsGroup, SettingsPageScaffold, SettingsRow} from "./settings-components";
@@ -25,7 +25,7 @@ import {SettingsGroup, SettingsPageScaffold, SettingsRow} from "./settings-compo
  * The published privacy policy. It is the same URL the Play listing points at, and it is linked from
  * inside the app because Play requires both.
  */
-const PRIVACY_POLICY_URL = "https://anurag-raut.github.io/Gaten/privacy/";
+const SOURCE_REPO_URL = "https://github.com/spikedoanz/saten";
 
 /** Where each attribution and licence lives. Opened in the browser, which may be nowhere. */
 const EDRDG_LICENCE_URL = "https://www.edrdg.org/edrdg/licence.html";
@@ -34,7 +34,6 @@ const MLKIT_TERMS_URL = "https://developers.google.com/ml-kit/terms";
 const WANIKANI_URL = "https://www.wanikani.com/";
 const ANKIDROID_URL = "https://ankidroid.org/";
 const GPL_URL = "https://www.gnu.org/licenses/gpl-3.0.html";
-const CIRCLETOSEARCH_URL = "https://github.com/AKS-Labs/CircleToSearch";
 const PLEX_URL = "https://github.com/IBM/plex";
 const WANAKANA_URL = "https://github.com/esnaultdev/wanakana-kt";
 
@@ -44,7 +43,7 @@ export function AboutScreen({onClose}: {onClose: () => void}) {
 
   useEffect(() => {
     let cancelled = false;
-    void GatenAppInfo.getAppVersion().then((v) => {
+    void SatenAppInfo.getAppVersion().then((v) => {
       if (!cancelled) setVersionName(v);
     });
     return () => {
@@ -53,13 +52,13 @@ export function AboutScreen({onClose}: {onClose: () => void}) {
   }, []);
 
   const open = (url: string) => {
-    void GatenPlatform.openUrl(url);
+    void SatenPlatform.openUrl(url);
   };
 
   return (
     <SettingsPageScaffold title="About" onClose={onClose}>
       <View style={{paddingVertical: spacing.m}}>
-        <Text style={[typeScale.titleLarge, {color: colors.onSurface}]}>Gaten</Text>
+        <Text style={[typeScale.titleLarge, {color: colors.onSurface}]}>Saten</Text>
         <Text style={[typeScale.bodySmall, {color: colors.onSurfaceVariant, marginTop: spacing.xs}]}>
           {versionName ? `Version ${versionName} · ` : ""}Japanese lookup, offline by default.
         </Text>
@@ -67,14 +66,8 @@ export function AboutScreen({onClose}: {onClose: () => void}) {
 
       <SettingsGroup title="Privacy" style={{marginTop: spacing.l}}>
         <Text style={[typeScale.bodySmall, {color: colors.onSurfaceVariant, paddingVertical: spacing.m}]}>
-          Lookup and recognition run on this device; screenshots stay here and are never uploaded. Optional network use: WaniKani when connected, and the OCR models you choose to download (any connection works; mobile data may incur charges). Nothing else is sent.
+          Lookup and recognition run on this device; screenshots stay here and are never uploaded. Optional network use: WaniKani when connected, and the OCR models you choose to download. Nothing else is sent.
         </Text>
-        <SettingsRow
-          icon="shield"
-          title="Privacy policy"
-          summary="What Gaten keeps, and when it uses the network"
-          onPress={() => open(PRIVACY_POLICY_URL)}
-        />
       </SettingsGroup>
 
       <SettingsGroup title="Attributions" style={{marginTop: spacing.xl}}>
@@ -99,13 +92,13 @@ export function AboutScreen({onClose}: {onClose: () => void}) {
         <SettingsRow
           icon="public"
           title="WaniKani"
-          summary="Content © Tofugu LLC · Gaten is not affiliated; no content bundled"
+          summary="Content © Tofugu LLC · Saten is not affiliated; no content bundled"
           onPress={() => open(WANIKANI_URL)}
         />
         <SettingsRow
           icon="public"
           title="Anki and AnkiDroid"
-          summary="Anki is a trademark of Ankitects Pty Ltd · Gaten is an unofficial companion, not affiliated with or endorsed by Anki or AnkiDroid"
+          summary="Anki is a trademark of Ankitects Pty Ltd · Saten is an unofficial companion, not affiliated with or endorsed by Anki or AnkiDroid"
           onPress={() => open(ANKIDROID_URL)}
         />
         <SettingsRow
@@ -129,7 +122,7 @@ export function AboutScreen({onClose}: {onClose: () => void}) {
             {color: colors.onSurfaceVariant, paddingVertical: spacing.m},
           ]}
         >
-          Gaten is free software under GPL-3.0-or-later, derived from CircleToSearch by AKS-Labs.
+          Saten is free software under GPL-3.0-or-later.
         </Text>
         <SettingsRow
           icon="gavel"
@@ -138,10 +131,10 @@ export function AboutScreen({onClose}: {onClose: () => void}) {
           onPress={() => open(GPL_URL)}
         />
         <SettingsRow
-          icon="gavel"
-          title="CircleToSearch"
-          summary="Original project by AKS-Labs"
-          onPress={() => open(CIRCLETOSEARCH_URL)}
+          icon="public"
+          title="Source code"
+          summary="spikedoanz/saten on GitHub"
+          onPress={() => open(SOURCE_REPO_URL)}
         />
       </SettingsGroup>
 

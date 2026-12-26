@@ -21,12 +21,12 @@ import Animated, {
   withSpring,
   withTiming,
 } from "react-native-reanimated";
-import * as GatenHaptics from "../../native/GatenHaptics";
+import * as SatenHaptics from "../../native/SatenHaptics";
 import {
   getFrequentSwipeTips,
   markFrequentSwipeUsed,
   type FrequentSwipeTips,
-} from "../../native/GatenAppInfo";
+} from "../../native/SatenAppInfo";
 import {Icon} from "../components";
 import {holdPager} from "../pagerHold";
 import {useTheme} from "../theme";
@@ -297,7 +297,7 @@ export const FrequentSwipeRow = forwardRef<FrequentSwipeRowHandle, FrequentSwipe
   ]);
 
   const tick = useCallback(() => {
-    void GatenHaptics.play("tick").catch(() => {});
+    void SatenHaptics.play("tick").catch(() => {});
   }, []);
 
   const beginLeaveJS = useCallback(

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import * as GatenRtk from "../../native/GatenRtk";
-import * as GatenWaniKani from "../../native/GatenWaniKani";
+import * as SatenRtk from "../../native/SatenRtk";
+import * as SatenWaniKani from "../../native/SatenWaniKani";
 import {
   extractRtkKanjiMeaning,
   extractWaniKaniKanjiMeaning,
@@ -28,8 +28,8 @@ function resolveOne(
   }
   const request = (
     source === "rtk"
-      ? GatenRtk.lookupKanji(character).then(extractRtkKanjiMeaning)
-      : GatenWaniKani.lookupKanji(character, false).then(extractWaniKaniKanjiMeaning)
+      ? SatenRtk.lookupKanji(character).then(extractRtkKanjiMeaning)
+      : SatenWaniKani.lookupKanji(character, false).then(extractWaniKaniKanjiMeaning)
   )
     .then((resolution) => {
       if (resolution.cacheable) {

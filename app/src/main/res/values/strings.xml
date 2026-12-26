@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * Portions derived from CircleToSearch, Copyright (C) 2025 AKS-Labs
  * SPDX-License-Identifier: GPL-3.0-or-later
  -->
 
 <resources>
-    <string name="app_name">Gaten</string>
-    <string name="accessibility_service_description">Gaten reads the text shown on your screen, and takes a screenshot for text that is not exposed as text, only when you start a Japanese lookup. Everything stays on your device.</string>
+    <string name="app_name">Saten</string>
+    <string name="accessibility_service_description">Saten reads the text shown on your screen, and takes a screenshot for text that is not exposed as text, only when you start a Japanese lookup. Everything stays on your device.</string>
 
     <!-- General -->
     <string name="btn_cancel">Cancel</string>
@@ -22,28 +22,28 @@
       and each real failure keeps its own message: a service that is not ready, a shade that would
       not close and a permission screen that would not open are three different things to do next.
     -->
-    <string name="toast_turn_on_lookup_mode">Turn on lookup mode in Gaten</string>
+    <string name="toast_turn_on_lookup_mode">Turn on lookup mode in Saten</string>
     <string name="toast_tile_service_not_ready">Lookup service is not ready\nTry again</string>
     <string name="toast_tile_collapse_failed">Could not close Quick Settings\nUse the floating button or a key</string>
 
     <!-- Accessibility Disclosure Dialog -->
     <string name="title_accessibility_permission">Grant Accessibility Permission</string>
-    <string name="body_accessibility_permission_lead">Gaten uses the accessibility service to read the text shown on screen and take a screenshot only when you start a lookup, and to close the lookup when something interrupts it. Nothing it reads leaves your device.</string>
+    <string name="body_accessibility_permission_lead">Saten uses the accessibility service to read the text shown on screen and take a screenshot only when you start a lookup, and to close the lookup when something interrupts it. Nothing it reads leaves your device.</string>
     <string name="action_read_details">Read the details</string>
     <string name="action_hide_details">Hide the details</string>
-    <string name="body_accessibility_permission">Gaten uses the accessibility service when you start a lookup: it reads the text the app on screen shows, so what you look up is exactly what the app says, and takes a screenshot so Gaten can recognise text the app does not expose, such as images, video and manga. It also detects interruptions so the lookup closes automatically. Neither the screen text nor the screenshot ever leaves your device — Japanese text is looked up entirely offline. Gaten does not read password fields or notification messages, and it does not type for you.\n\nOptional, and off until you ask: WaniKani if you connect a personal access token. Connecting checks that token with wanikani.com, and each kanji you tap asks it for that character\'s page. With a token connected, Gaten also reads your own study progress from wanikani.com - the level you are on, the reviews due now and in the next 24 hours, and how your items are spread across its review stages - and keeps it on this device for the analytics screen; no lesson or review is ever answered or changed. Your selected sentence, the other words and the screenshot stay on the device.</string>
+    <string name="body_accessibility_permission">Saten uses the accessibility service when you start a lookup: it reads the text the app on screen shows, so what you look up is exactly what the app says, and takes a screenshot so Saten can recognise text the app does not expose, such as images, video and manga. It also detects interruptions so the lookup closes automatically. Neither the screen text nor the screenshot ever leaves your device — Japanese text is looked up entirely offline. Saten does not read password fields or notification messages, and it does not type for you.\n\nOptional, and off until you ask: WaniKani if you connect a personal access token. Connecting checks that token with wanikani.com, and each kanji you tap asks it for that character\'s page. With a token connected, Saten also reads your own study progress from wanikani.com - the level you are on, the reviews due now and in the next 24 hours, and how your items are spread across its review stages - and keeps it on this device for the analytics screen; no lesson or review is ever answered or changed. Your selected sentence, the other words and the screenshot stay on the device.</string>
     <string name="label_accessibility_agree">I understand how this permission will be used and agree to proceed</string>
 
     <!--
       Quick Settings Tile. The tile is named for what it does, not for the app: Android attributes
-      it to Gaten by itself. Its label is the same string the in-app page uses for the surface.
+      it to Saten by itself. Its label is the same string the in-app page uses for the surface.
     -->
     <string name="tile_label">Screen lookup</string>
     <string name="qs_tile_label">Screen lookup</string>
     <!-- The tile's subtitle, on versions that show one: whether it is available and ready. -->
     <string name="tile_subtitle_ready">Ready</string>
     <string name="tile_subtitle_setup_needed">Setup needed</string>
-    <string name="tile_subtitle_disabled">Disabled in Gaten</string>
+    <string name="tile_subtitle_disabled">Disabled in Saten</string>
     <string name="toast_notification_settings_error">Could not open notification access settings</string>
 
     <!-- The floating lookup bubble's own window; it has no composition to read strings from. -->
@@ -56,10 +56,10 @@
     <string name="caption_tile_label">Live Captions</string>
     <string name="caption_tile_subtitle_active">On</string>
     <string name="caption_tile_subtitle_paused">Paused</string>
-    <string name="toast_turn_on_caption_accessibility">Turn on accessibility access in Gaten</string>
+    <string name="toast_turn_on_caption_accessibility">Turn on accessibility access in Saten</string>
     <string name="toast_caption_screenshot_unavailable">Could not capture screen for Anki card</string>
     <string name="caption_notification_channel_name">Live captions</string>
-    <string name="caption_notification_channel_description">Shows while Gaten is captioning Japanese speech</string>
+    <string name="caption_notification_channel_description">Shows while Saten is captioning Japanese speech</string>
     <string name="caption_notification_title">Live captions</string>
     <string name="caption_notification_listening_device">Captioning device audio</string>
     <string name="caption_notification_paused">Paused</string>

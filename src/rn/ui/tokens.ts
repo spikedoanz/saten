@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -103,7 +103,7 @@ export const EXIT_EASING_REANIMATED = ReanimatedEasing.bezier(0.4, 0, 1, 1);
  * The bundled face the whole app is drawn in, Latin and Japanese alike. IBM Plex Sans JP carries
  * IBM Plex's Latin design alongside the Japanese glyphs, so a mixed string stays in one face with no
  * per-script split — the same arrangement the Compose type scale uses
- * (`app/src/main/java/com/gaten/app/ui/theme/Type.kt`). A glyph the face does not carry still falls
+ * (`app/src/main/java/com/saten/app/ui/theme/Type.kt`). A glyph the face does not carry still falls
  * back to the platform's own, as any font does.
  * The name is registered in `MainApplication`; it is not a system family.
  */
@@ -118,7 +118,7 @@ export const APP_FONT = "IBM Plex Sans JP";
  */
 export const KANJI_LETTERING = {fontWeight: "500", fontFamily: APP_FONT} as const;
 
-/** Shared text roles from docs/Gaten_Ink_Design_Language_v1.md. Display roles retain Japanese reading sizes. */
+/** Shared text roles from docs/Saten_Ink_Design_Language_v1.md. Display roles retain Japanese reading sizes. */
 export const typeScale = {
   displayMedium: {fontSize: 40, lineHeight: 48, fontWeight: "500", fontFamily: APP_FONT},
   displaySmall: {fontSize: 34, lineHeight: 44, fontWeight: "500", fontFamily: APP_FONT},

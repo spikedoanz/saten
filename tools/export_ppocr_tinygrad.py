@@ -21,7 +21,7 @@ Key optimizations:
   - 8 tight width buckets `[192, 320, 448, 576, 768, 960, 1152, 1280]` sharing
     1 deduplicated `weights.bin` to eliminate width-bucket padding waste.
 
-Exports a zero-dependency binary bundle (`TGCL` v2) for Gaten's JNI OpenCL runner:
+Exports a zero-dependency binary bundle (`TGCL` v2) for Saten's JNI OpenCL runner:
   - weights.bin: deduplicated 64-byte aligned FP16/constant weights (~38.3 MB)
   - model.tgcl : unique OpenCL C kernels, Phase-0 init schedule, per-bucket
                  Phase-1 inference schedules.

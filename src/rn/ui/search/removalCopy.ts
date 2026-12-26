@@ -1,11 +1,11 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 /** What the "Remove from Anki" confirmation says, from the removal plan alone: one line and the deck. Pure. */
-import type {RemovalPlan} from "../../native/GatenAnki";
+import type {RemovalPlan} from "../../native/SatenAnki";
 
 export interface RemovalCopy {
   title: string;
@@ -20,7 +20,7 @@ export function removalCopy(plan: RemovalPlan): RemovalCopy {
   if (plan.notes.length === 0) {
     return {
       title: "Can't remove from Anki",
-      body: "Anki's match is a different word, so Gaten won't delete it.",
+      body: "Anki's match is a different word, so Saten won't delete it.",
       deck: null,
       confirmLabel: null,
     };

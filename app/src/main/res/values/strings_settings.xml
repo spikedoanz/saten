@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  -->
@@ -15,7 +15,7 @@
 
     <!-- Settings hub: the screen itself, and the group each row sits in -->
     <string name="settings_title">Settings</string>
-    <string name="settings_subtitle">What Gaten reads, where it sends it, and how it looks.</string>
+    <string name="settings_subtitle">What Saten reads, where it sends it, and how it looks.</string>
     <string name="settings_group_lookup">Look up</string>
     <string name="settings_group_study">Study</string>
     <string name="settings_group_app">App</string>
@@ -30,7 +30,7 @@
     <string name="settings_row_appearance_value">%1$s &#183; %2$s</string>
     <string name="settings_row_anki_title">Anki cards</string>
     <string name="settings_row_anki_missing">AnkiDroid is not installed</string>
-    <string name="settings_row_anki_permission">Allow Gaten to add cards to AnkiDroid</string>
+    <string name="settings_row_anki_permission">Allow Saten to add cards to AnkiDroid</string>
     <string name="settings_row_anki_deck">Cards go to the &#8220;%1$s&#8221; deck</string>
     <string name="settings_row_wanikani_title">WaniKani</string>
     <string name="settings_row_wanikani_on">Connected</string>
@@ -43,7 +43,7 @@
     <string name="settings_status_on">Screen access is on</string>
     <string name="settings_status_on_support">Circle any Japanese text on screen to look it up.</string>
     <string name="settings_status_off">Screen access is off</string>
-    <string name="settings_status_off_support">Gaten cannot read the screen until you turn it on.</string>
+    <string name="settings_status_off_support">Saten cannot read the screen until you turn it on.</string>
     <string name="settings_action_turn_on">Turn on</string>
 
     <!-- The way out of every settings page -->
@@ -65,11 +65,11 @@
     <string name="settings_lookup_floating_support">Tap the bubble on screen to look up.</string>
     <string name="settings_lookup_floating_needs_access">Appears once screen access is on.</string>
     <string name="settings_lookup_tile_title">Quick Settings tile</string>
-    <string name="settings_lookup_tile_support">Add Gaten to Quick Settings to look up from the notification shade.</string>
+    <string name="settings_lookup_tile_support">Add Saten to Quick Settings to look up from the notification shade.</string>
     <string name="settings_lookup_tile_added">Added to Quick Settings</string>
-    <string name="settings_lookup_tile_remove_help">To remove it, open the Quick Settings editor and drag Gaten out.</string>
+    <string name="settings_lookup_tile_remove_help">To remove it, open the Quick Settings editor and drag Saten out.</string>
     <string name="settings_lookup_tile_add">Add tile</string>
-    <string name="settings_lookup_tile_manual">Open the Quick Settings editor and drag Gaten into your tiles.</string>
+    <string name="settings_lookup_tile_manual">Open the Quick Settings editor and drag Saten into your tiles.</string>
     <string name="settings_lookup_tile_add_failed">Could not add the tile. Try the Quick Settings editor.</string>
     <string name="settings_lookup_key_title">Hardware key (Key Mapper)</string>
     <string name="settings_lookup_key_setup">Set up</string>
@@ -78,20 +78,20 @@
     <string name="settings_lookup_cd_copy">Copy the trigger action</string>
     <string name="settings_lookup_group_media">While a lookup is open</string>
     <string name="settings_lookup_media_title">Pause video while looking up</string>
-    <string name="settings_lookup_media_support_on">Gaten pauses what is playing when a lookup opens, and plays it again when it closes.</string>
-    <string name="settings_lookup_media_support_off">Without notification access Gaten sends a media pause key instead, which stops some players and not others.</string>
+    <string name="settings_lookup_media_support_on">Saten pauses what is playing when a lookup opens, and plays it again when it closes.</string>
+    <string name="settings_lookup_media_support_off">Without notification access Saten sends a media pause key instead, which stops some players and not others.</string>
     <string name="settings_lookup_media_granted">Allowed</string>
     <string name="settings_lookup_media_denied">Not allowed</string>
 
     <!-- Appearance: theme and accent -->
     <string name="settings_appearance_title">Appearance</string>
     <string name="settings_appearance_theme_title">Theme</string>
-    <string name="settings_appearance_theme_support">Follow your device, or keep Gaten light or dark on its own.</string>
+    <string name="settings_appearance_theme_support">Follow your device, or keep Saten light or dark on its own.</string>
     <string name="settings_appearance_theme_system">System</string>
     <string name="settings_appearance_theme_light">Light</string>
     <string name="settings_appearance_theme_dark">Dark</string>
     <string name="settings_appearance_accent_title">Accent</string>
-    <string name="settings_appearance_accent_support">The one colour in Gaten: buttons, the edge outline and the lasso.</string>
+    <string name="settings_appearance_accent_support">The one colour in Saten: buttons, the edge outline and the lasso.</string>
     <string name="settings_appearance_accent_indigo">Indigo</string>
     <string name="settings_appearance_accent_blue">Blue</string>
     <string name="settings_appearance_accent_violet">Violet</string>
@@ -103,7 +103,7 @@
     <!-- About: version, what stays on the device, and who made what -->
     <string name="settings_about_title">About</string>
     <string name="settings_about_tagline">Circle Japanese on screen. Read it offline.</string>
-    <string name="settings_about_version">Gaten %1$s</string>
+    <string name="settings_about_version">Saten %1$s</string>
     <string name="settings_about_offline_title">Offline by default</string>
     <string name="settings_about_offline_body">The dictionary, the recognition and the lookup all run on this device, and the screenshot never leaves it.</string>
     <string name="settings_about_network_title">Optional network use</string>
@@ -115,14 +115,14 @@
     <string name="settings_about_attr_wanikani">WaniKani</string>
     <string name="settings_about_attr_plex">IBM Plex typefaces</string>
     <string name="settings_about_attr_wanakana">wanakana</string>
-    <string name="settings_about_plex">SIL Open Font License 1.1 &#8212; IBM Corp. and the Plex Project Authors. Bundled to draw Gaten&#8217;s Latin and Japanese text.</string>
+    <string name="settings_about_plex">SIL Open Font License 1.1 &#8212; IBM Corp. and the Plex Project Authors. Bundled to draw Saten&#8217;s Latin and Japanese text.</string>
     <string name="settings_about_wanakana">MIT licence &#8212; the Kotlin port of WanaKana. Turns typed romaji into kana for dictionary search.</string>
-    <string name="settings_about_dict">JMdict and JMnedict, the dictionary Gaten reads: © EDRDG, CC BY-SA 4.0</string>
+    <string name="settings_about_dict">JMdict and JMnedict, the dictionary Saten reads: © EDRDG, CC BY-SA 4.0</string>
     <string name="settings_about_ocr">Optional recommended reader for ordinary screen and novel text (PaddlePaddle, Apache-2.0) run on ONNX Runtime; delivered by Google Play</string>
-    <string name="settings_about_mlkit">Google&#8217;s on-device text recognition, bundled with Gaten and the default reader</string>
-    <string name="settings_about_wanikani">Reference content © Tofugu LLC. Gaten is not affiliated with WaniKani, and nothing from it is bundled with the app.</string>
+    <string name="settings_about_mlkit">Google&#8217;s on-device text recognition, bundled with Saten and the default reader</string>
+    <string name="settings_about_wanikani">Reference content © Tofugu LLC. Saten is not affiliated with WaniKani, and nothing from it is bundled with the app.</string>
     <string name="settings_about_licence_title">Licence</string>
-    <string name="settings_about_licence_body">Gaten is free software under GPL-3.0-or-later, derived from CircleToSearch by AKS-Labs.</string>
+    <string name="settings_about_licence_body">Saten is free software under GPL-3.0-or-later.</string>
     <string name="settings_about_link_licence">Read the licence</string>
     <string name="settings_about_link_source">CircleToSearch on GitHub</string>
 </resources>

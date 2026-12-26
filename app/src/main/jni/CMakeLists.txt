@@ -5,7 +5,7 @@ project(appmodules)
 # Official React Native New Architecture app target (globs only top-level OnLoad.cpp).
 include(${REACT_ANDROID_DIR}/cmake-utils/ReactNative-application.cmake)
 
-# Saten / Gaten tinygrad Adreno OpenCL OCR inference runtime (zero external deps,
+# Saten tinygrad Adreno OpenCL OCR inference runtime (zero external deps,
 # dynamically loads /vendor/lib64/libOpenCL.so via dlopen at runtime).
 add_library(tinygrad_ocr SHARED
     tinygrad/tinygrad_cl_runner.cpp

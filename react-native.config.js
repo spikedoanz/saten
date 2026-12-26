@@ -1,5 +1,5 @@
 /*
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * Portions derived from CircleToSearch, Copyright (C) 2025 AKS-Labs
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -13,7 +13,7 @@ module.exports = {
     android: {
       sourceDir: 'app',
       appName: 'app',
-      packageName: 'com.gaten.app',
+      packageName: 'com.saten.app',
     },
   },
 };

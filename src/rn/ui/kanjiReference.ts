@@ -1,7 +1,7 @@
 /**
  * The kanji reference choice, shared by every surface that opens kanji details.
  *
- * The choice lives on the device (`GatenRtk.getReferenceSource`). This module keeps the last known
+ * The choice lives on the device (`SatenRtk.getReferenceSource`). This module keeps the last known
  * value in one place so the settings page, the word page, the lookup overlay and the review screen
  * all agree the moment it changes — a screen never has to guess from the previous source's content.
  *
@@ -12,8 +12,8 @@
  * default of its own.
  */
 import {useEffect, useSyncExternalStore} from "react";
-import * as GatenRtk from "../native/GatenRtk";
-import type {KanjiReferenceSource} from "../native/GatenRtk";
+import * as SatenRtk from "../native/SatenRtk";
+import type {KanjiReferenceSource} from "../native/SatenRtk";
 
 export type {KanjiReferenceSource};
 
@@ -42,7 +42,7 @@ export function getKanjiReferenceSource(): KanjiReferenceSource {
 
 /** Reads the device and adopts its answer. A failed read leaves the last known value in force. */
 function readFromDevice(): Promise<KanjiReferenceSource> {
-  return GatenRtk.getReferenceSource()
+  return SatenRtk.getReferenceSource()
     .then((source) => {
       cached = source;
       loaded = true;
@@ -81,7 +81,7 @@ export function reloadKanjiReferenceSource(): Promise<KanjiReferenceSource> {
 export async function setKanjiReferenceSource(
   source: KanjiReferenceSource
 ): Promise<KanjiReferenceSource> {
-  const stored = await GatenRtk.setReferenceSource(source);
+  const stored = await SatenRtk.setReferenceSource(source);
   cached = stored;
   loaded = true;
   announce();

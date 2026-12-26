@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -19,7 +19,7 @@
  */
 import React, {useCallback, useEffect, useRef, useState} from "react";
 import {AppState, StyleSheet} from "react-native";
-import * as GatenAppInfo from "../../native/GatenAppInfo";
+import * as SatenAppInfo from "../../native/SatenAppInfo";
 import {PressableScale} from "../PressableScale";
 import {useTheme} from "../theme";
 import {BusySpinner} from "../review/review-ui";
@@ -53,7 +53,7 @@ export function useLookupStatus(focused: boolean) {
   const read = useCallback(() => {
     readSeq.current += 1;
     const seq = readSeq.current;
-    void GatenAppInfo.isLookupModeActive()
+    void SatenAppInfo.isLookupModeActive()
       .then((enabled) => {
         if (seq !== readSeq.current) {
           return;

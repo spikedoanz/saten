@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -17,7 +17,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { AppState } from "react-native";
-import * as Haptics from "../../native/GatenHaptics";
+import * as Haptics from "../../native/SatenHaptics";
 import {
   reviewStore,
   type ReviewState,
@@ -79,7 +79,7 @@ export const reviewActions = {
  *
  * `settingsDetour` says the reader is on a page this flow opened that can leave the app — WaniKani's
  * settings, whose Get a token hands them to the browser. The foreground edge then does not re-read
- * the queue: the card is not stale, because nothing outside Gaten could have answered it, and the
+ * the queue: the card is not stale, because nothing outside Saten could have answered it, and the
  * reader must land back on the answer they left, with the reference they had open.
  */
 export function useReview(settingsDetour = false): ReviewState & {

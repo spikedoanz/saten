@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -53,7 +53,7 @@ import {ScreenHeader} from "../ScreenHeader";
 import {spacing, typeScale} from "../tokens";
 import {useTheme} from "../theme";
 import {AnkiServiceMark, ToriiServiceMark} from "../home/HomeArtwork";
-import type {AnkiReviewButtons} from "../../native/GatenAnki";
+import type {AnkiReviewButtons} from "../../native/SatenAnki";
 import DeckThumbnail from "./DeckThumbnail";
 import {answerShake} from "./wanikani-cue";
 

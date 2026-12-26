@@ -1,6 +1,6 @@
 import {useEffect} from "react";
 import {AppState} from "react-native";
-import * as GatenWaniKani from "../../native/GatenWaniKani";
+import * as SatenWaniKani from "../../native/SatenWaniKani";
 import {notifyLookupProgressChanged} from "./lookupProgressEvents";
 
 /** A copy synced more recently than this is not synced again on automatic triggers. */
@@ -44,9 +44,9 @@ export function createLookupProgressSyncer(deps: LookupProgressSyncDeps): () => 
 }
 
 const syncLookupProgressOnce = createLookupProgressSyncer({
-  isConfigured: GatenWaniKani.isConfigured,
-  getLookupProgressEnabled: GatenWaniKani.getLookupProgressEnabled,
-  syncLookupProgress: GatenWaniKani.syncLookupProgress,
+  isConfigured: SatenWaniKani.isConfigured,
+  getLookupProgressEnabled: SatenWaniKani.getLookupProgressEnabled,
+  syncLookupProgress: SatenWaniKani.syncLookupProgress,
   notifyChanged: notifyLookupProgressChanged,
 });
 

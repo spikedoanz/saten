@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  -->
@@ -15,12 +15,12 @@
 
     <!-- Settings screen -->
     <string name="wk_settings_back">Back</string>
-    <string name="wk_settings_explain">WaniKani is reference content: its meanings, readings, radicals and mnemonics for the kanji you tap in a lookup. Connecting checks your token with WaniKani, and every page you open is kept on this device so it stays readable offline. Connected, Gaten also reads your own study progress &#8212; the level you are on, the reviews due now and over the next 24 hours, and how your items are spread across WaniKani&#8217;s review stages &#8212; for the analytics screen, and keeps it on this device. It never touches lessons, never answers a review, and never changes anything in your account.</string>
-    <string name="wk_settings_coverage">WaniKani&#8217;s pages cover the kanji and radicals of its own curriculum, so a kanji outside it has no page here: Gaten says so instead of inventing content. Radical names are WaniKani&#8217;s own, not linguistic definitions.</string>
-    <string name="wk_settings_attribution">WaniKani and its content belong to Tofugu LLC. These pages are an unofficial third-party reference, not affiliated with or endorsed by WaniKani, and nothing from WaniKani is bundled with Gaten or exported to Anki.</string>
+    <string name="wk_settings_explain">WaniKani is reference content: its meanings, readings, radicals and mnemonics for the kanji you tap in a lookup. Connecting checks your token with WaniKani, and every page you open is kept on this device so it stays readable offline. Connected, Saten also reads your own study progress &#8212; the level you are on, the reviews due now and over the next 24 hours, and how your items are spread across WaniKani&#8217;s review stages &#8212; for the analytics screen, and keeps it on this device. It never touches lessons, never answers a review, and never changes anything in your account.</string>
+    <string name="wk_settings_coverage">WaniKani&#8217;s pages cover the kanji and radicals of its own curriculum, so a kanji outside it has no page here: Saten says so instead of inventing content. Radical names are WaniKani&#8217;s own, not linguistic definitions.</string>
+    <string name="wk_settings_attribution">WaniKani and its content belong to Tofugu LLC. These pages are an unofficial third-party reference, not affiliated with or endorsed by WaniKani, and nothing from WaniKani is bundled with Saten or exported to Anki.</string>
     <string name="wk_settings_token_label">Personal access token</string>
     <string name="wk_settings_token_placeholder">Paste your token</string>
-    <string name="wk_settings_token_help">Create a token with read-only access on WaniKani and paste it here. It is kept on this device only — encrypted, outside backups — and is sent only to api.wanikani.com. Gaten never shows it again.</string>
+    <string name="wk_settings_token_help">Create a token with read-only access on WaniKani and paste it here. It is kept on this device only — encrypted, outside backups — and is sent only to api.wanikani.com. Saten never shows it again.</string>
     <string name="wk_settings_token_page">Open WaniKani token settings</string>
     <string name="wk_settings_connect">Save and connect</string>
     <string name="wk_settings_recheck">Recheck connection</string>
@@ -28,7 +28,7 @@
     <string name="wk_settings_checking">Checking</string>
     <string name="wk_settings_status_none">Not connected. Kanji pages say what to do until you connect.</string>
     <string name="wk_settings_status_saved">Connected: a token is saved on this device.</string>
-    <string name="wk_settings_connected">Connected. Gaten can read WaniKani&#8217;s reference content.</string>
+    <string name="wk_settings_connected">Connected. Saten can read WaniKani&#8217;s reference content.</string>
     <string name="wk_settings_connected_levels">Connected. Your account covers WaniKani&#8217;s first %1$d levels; kanji beyond them are shown as outside your subscription.</string>
     <string name="wk_settings_invalid">WaniKani rejected that token. Check it was copied in full.</string>
     <string name="wk_settings_unreachable">Could not connect to WaniKani: %1$s</string>
@@ -60,15 +60,15 @@
     <string name="wk_stale_support">Could not refresh WaniKani</string>
     <string name="wk_loading">Loading WaniKani</string>
     <string name="wk_retry">Try again</string>
-    <string name="wk_open_app">Open Gaten</string>
+    <string name="wk_open_app">Open Saten</string>
     <string name="wk_no_entry_kanji">No WaniKani entry for %1$s</string>
     <string name="wk_no_entry_vocabulary">No WaniKani entry for %1$s</string>
     <string name="wk_no_entry_radical">No WaniKani entry for this radical</string>
     <string name="wk_restricted_kanji">%1$s is outside your subscription</string>
     <string name="wk_restricted_vocabulary">%1$s is outside your subscription</string>
     <string name="wk_restricted_radical">This radical is outside your subscription</string>
-    <string name="wk_needs_token">Connect WaniKani in Gaten</string>
-    <string name="wk_auth">Reconnect WaniKani in Gaten</string>
+    <string name="wk_needs_token">Connect WaniKani in Saten</string>
+    <string name="wk_auth">Reconnect WaniKani in Saten</string>
     <string name="wk_unreachable">Could not load WaniKani</string>
 
     <!-- Why a WaniKani request could not be answered -->

@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -10,7 +10,7 @@
  */
 import React from "react";
 import {Text, View, useWindowDimensions} from "react-native";
-import type {RemovalPlan} from "../../native/GatenAnki";
+import type {RemovalPlan} from "../../native/SatenAnki";
 import {Button, Icon} from "../components";
 import {DialogShell} from "../DialogShell";
 import {useTheme} from "../theme";

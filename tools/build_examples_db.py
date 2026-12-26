@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build the on-device example-sentence asset used by Gaten's review answer.
+"""Build the on-device example-sentence asset used by Saten's review answer.
 
 Downloads the Tanaka Corpus (`examples.utf.gz`, the example-sentence file published with JMdict by
 the Electronic Dictionary Research and Development Group), verifies its SHA-256, and converts it
@@ -51,7 +51,7 @@ ARCHIVE_SHA256 = "83171272bb2edf605a145bf40956aa99c737ef90f4b6db53b2bab894265171
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSET_PATH = os.path.join(REPO_ROOT, "app", "src", "main", "assets", "db", "examples.sqlite")
 DATA_MD_PATH = os.path.join(REPO_ROOT, "docs", "jp-prototype", "dictionary", "EXAMPLES.md")
-DOWNLOAD_CACHE = os.path.join(tempfile.gettempdir(), "gaten-examples-build-cache")
+DOWNLOAD_CACHE = os.path.join(tempfile.gettempdir(), "saten-examples-build-cache")
 
 LICENSE_LINE = (
     "Tanaka Corpus example sentences © Electronic Dictionary Research and Development Group "
@@ -290,7 +290,7 @@ def write_data_md(db_path, sentence_count, term_count):
 
 def main():
     gz_path = download_archive()
-    work_dir = tempfile.mkdtemp(prefix="gaten-examples-")
+    work_dir = tempfile.mkdtemp(prefix="saten-examples-")
     try:
         built = os.path.join(work_dir, "examples.sqlite")
         sentence_count, term_count = build_sqlite(gz_path, built)

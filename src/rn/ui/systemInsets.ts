@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -12,7 +12,7 @@
  * edge-to-edge gesture navigation that inset is zero — the system draws no bar, only the gesture
  * handle — so the floating bottom bar and bottom-padded content would otherwise sit flush against
  * the screen edge. The system-gesture inset is the strip the platform reserves for that handle, and
- * it is read from the native shell (`GatenShell.getSystemGestureInsets`) and merged in here. A
+ * it is read from the native shell (`SatenShell.getSystemGestureInsets`) and merged in here. A
  * device with neither a navigation bar nor a gesture strip still keeps [MIN_BOTTOM_INSET] so nothing
  * ever touches the bottom edge.
  */

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  -->
@@ -18,7 +18,7 @@
     <string name="experience_anki_deck_new">%1$d new</string>
     <string name="experience_anki_deck_learning">%1$d learning</string>
     <string name="experience_anki_deck_review">%1$d to review</string>
-    <string name="experience_anki_deck_default">Gaten exports here</string>
+    <string name="experience_anki_deck_default">Saten exports here</string>
 
     <!-- Review: one card -->
     <string name="experience_anki_question">Question</string>

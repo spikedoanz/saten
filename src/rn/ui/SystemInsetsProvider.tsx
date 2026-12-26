@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -26,7 +26,7 @@ import {
   SafeAreaInsetsContext,
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
-import * as ShellBridge from "../native/GatenShell";
+import * as ShellBridge from "../native/SatenShell";
 import {mergeBottomInset} from "./systemInsets";
 
 export function SystemInsetsProvider({children}: {children: React.ReactNode}) {

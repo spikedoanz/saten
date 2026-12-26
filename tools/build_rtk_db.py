@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build the offline Remembering the Kanji (RTK) reference asset used by Gaten.
+"""Build the offline Remembering the Kanji (RTK) reference asset used by Saten.
 
 Downloads one frozen revision of Arthur944/remembering-the-kanji-stories `final.csv`, verifies its
 SHA-256, and converts the semicolon-delimited rows into the compact SQLite database the app reads:

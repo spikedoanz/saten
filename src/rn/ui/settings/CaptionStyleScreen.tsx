@@ -1,14 +1,14 @@
 import React, {useCallback, useEffect, useMemo, useRef, useState} from "react";
 import {AppState, PanResponder, Pressable, Text, View, useWindowDimensions} from "react-native";
-import * as GatenCaptions from "../../native/GatenCaptions";
+import * as SatenCaptions from "../../native/SatenCaptions";
 import type {
   CaptionBoxLayoutPayload,
   CaptionSettingsPayload,
   CaptionStylePayload,
   TextOutline,
-} from "../../native/GatenCaptions";
-import * as GatenHaptics from "../../native/GatenHaptics";
-import * as GatenPlatform from "../../native/GatenPlatform";
+} from "../../native/SatenCaptions";
+import * as SatenHaptics from "../../native/SatenHaptics";
+import * as SatenPlatform from "../../native/SatenPlatform";
 import {captionSampleLines} from "../captions-copy";
 import {DisclosureChevron, Collapsible} from "../Collapsible";
 import {Button, Icon} from "../components";
@@ -184,7 +184,7 @@ function isLightHex(hex: string): boolean {
 }
 
 function tick(): void {
-  void GatenHaptics.play("tick").catch(() => {});
+  void SatenHaptics.play("tick").catch(() => {});
 }
 
 function presetMatches(style: CaptionStylePayload, preset: StylePreset): boolean {
@@ -859,7 +859,7 @@ function CustomColorDialog({
 export function CaptionStyleScreen({onClose}: {onClose: () => void}) {
   const {colors} = useTheme();
   const [settings, setSettings] = useState<CaptionSettingsPayload>(
-    GatenCaptions.DEFAULT_CAPTION_SETTINGS,
+    SatenCaptions.DEFAULT_CAPTION_SETTINGS,
   );
   const [draftStyle, setDraftStyle] = useState<CaptionStylePayload | null>(null);
   const [orientation, setOrientation] = useState<PreviewOrientation>("landscape");
@@ -879,13 +879,13 @@ export function CaptionStyleScreen({onClose}: {onClose: () => void}) {
   const refresh = useCallback(() => {
     readSeq.current += 1;
     const seq = readSeq.current;
-    void GatenCaptions.getCaptionSettings()
+    void SatenCaptions.getCaptionSettings()
       .then((next) => {
         if (seq === readSeq.current && mounted.current) setSettings(next);
       })
       .catch(() => {
         if (seq === readSeq.current && mounted.current) {
-          void GatenPlatform.toast("Could not read caption style.");
+          void SatenPlatform.toast("Could not read caption style.");
         }
       });
   }, []);
@@ -917,12 +917,12 @@ export function CaptionStyleScreen({onClose}: {onClose: () => void}) {
       readSeq.current += 1;
       setDraftStyle(null);
       setSettings((prev) => ({...prev, style: {...prev.style, ...patch}}));
-      void GatenCaptions.updateCaptionStyle(patch)
+      void SatenCaptions.updateCaptionStyle(patch)
         .then((next) => {
           if (mounted.current) setSettings(next);
         })
         .catch(() => {
-          void GatenPlatform.toast("Could not save caption style.");
+          void SatenPlatform.toast("Could not save caption style.");
           refresh();
         });
     },
@@ -944,13 +944,13 @@ export function CaptionStyleScreen({onClose}: {onClose: () => void}) {
   const resetLayout = () => {
     tick();
     setDraftStyle(null);
-    void GatenCaptions.resetCaptionLayout()
+    void SatenCaptions.resetCaptionLayout()
       .then((next) => {
         if (mounted.current) setSettings(next);
-        void GatenPlatform.toast("Caption position and size reset.");
+        void SatenPlatform.toast("Caption position and size reset.");
       })
       .catch(() => {
-        void GatenPlatform.toast("Could not reset caption layout.");
+        void SatenPlatform.toast("Could not reset caption layout.");
       });
   };
 

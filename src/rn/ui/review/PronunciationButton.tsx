@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -15,8 +15,8 @@ import {StyleSheet, Text, View} from "react-native";
 import {spacing, typeScale} from "../tokens";
 import {useTheme} from "../theme";
 import {IconButton} from "../components";
-import * as WaniKani from "../../native/GatenWaniKani";
-import type {WaniKaniAudio} from "../../native/GatenWaniKani";
+import * as WaniKani from "../../native/SatenWaniKani";
+import type {WaniKaniAudio} from "../../native/SatenWaniKani";
 
 export function PronunciationButton({
   subjectId,

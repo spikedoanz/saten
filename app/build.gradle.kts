@@ -1,5 +1,5 @@
 /*
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * Portions derived from CircleToSearch, Copyright (C) 2025 AKS-Labs
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -18,7 +18,7 @@ val reactAbis = providers.gradleProperty("reactNativeArchitectures")
     .getOrElse(listOf("arm64-v8a", "armeabi-v7a", "x86_64"))
 
 android {
-    namespace = "com.gaten.app"
+    namespace = "com.saten.app"
     compileSdk = 36
 
     signingConfigs {
@@ -34,7 +34,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.gaten"
+        applicationId = "com.saten"
         minSdk = 29
         targetSdk = 36
         versionCode = providers.gradleProperty("versionCode").orElse("1").get().toInt()

@@ -12,15 +12,15 @@ import {
   useWindowDimensions,
 } from "react-native";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
-import * as GatenAnki from "../../native/GatenAnki";
+import * as SatenAnki from "../../native/SatenAnki";
 import type {
   AnkiCardImageMode,
   AnkiCardStyle,
   AnkiPreferencesResult,
-} from "../../native/GatenAnki";
-import {displayHeadword} from "../../native/GatenDict";
-import * as GatenLookupSheet from "../../native/GatenLookupSheet";
-import type {SentenceBox} from "../../native/GatenLookupSheet";
+} from "../../native/SatenAnki";
+import {displayHeadword} from "../../native/SatenDict";
+import * as SatenLookupSheet from "../../native/SatenLookupSheet";
+import type {SentenceBox} from "../../native/SatenLookupSheet";
 import {Button, IconButton} from "../components";
 import {PressableScale} from "../PressableScale";
 import {LoadingLine} from "../review/review-ui";
@@ -110,7 +110,7 @@ export function AnkiCardCustomizer({
     if (!visible || galleryUri != null) return;
     let cancelled = false;
     setPreviewLoading(imageMode !== "none");
-    void GatenAnki.generateImagePreview(
+    void SatenAnki.generateImagePreview(
       imageMode,
       sentenceContext?.sentenceBoxes ?? null,
       sentenceContext?.cropToSentence ?? true,
@@ -135,7 +135,7 @@ export function AnkiCardCustomizer({
 
   useEffect(() => {
     return () => {
-      if (inOverlay) GatenLookupSheet.setTextEntryActive(false);
+      if (inOverlay) SatenLookupSheet.setTextEntryActive(false);
     };
   }, [inOverlay]);
 
@@ -174,7 +174,7 @@ export function AnkiCardCustomizer({
 
   const pickImage = async () => {
     try {
-      const picked = await GatenAnki.pickGalleryImage();
+      const picked = await SatenAnki.pickGalleryImage();
       if (picked) {
         setGalleryUri(picked);
       }
@@ -183,7 +183,7 @@ export function AnkiCardCustomizer({
   };
 
   const handleAdd = () => {
-    if (inOverlay) GatenLookupSheet.setTextEntryActive(false);
+    if (inOverlay) SatenLookupSheet.setTextEntryActive(false);
     const effectiveImageMode: AnkiCardImageMode =
       galleryUri != null ? "uri" : hasScreenshot ? imageMode : "none";
     onAdd({
@@ -200,7 +200,7 @@ export function AnkiCardCustomizer({
   };
 
   const handleClose = () => {
-    if (inOverlay) GatenLookupSheet.setTextEntryActive(false);
+    if (inOverlay) SatenLookupSheet.setTextEntryActive(false);
     onClose();
   };
 
@@ -242,10 +242,10 @@ export function AnkiCardCustomizer({
             selectionHandleColor={colors.accent}
             underlineColorAndroid="transparent"
             onFocus={() => {
-              if (inOverlay) GatenLookupSheet.setTextEntryActive(true);
+              if (inOverlay) SatenLookupSheet.setTextEntryActive(true);
             }}
             onBlur={() => {
-              if (inOverlay) GatenLookupSheet.setTextEntryActive(false);
+              if (inOverlay) SatenLookupSheet.setTextEntryActive(false);
             }}
             style={[typeScale.bodyMedium, styles.sentenceInput, {color: colors.onSurface}]}
           />

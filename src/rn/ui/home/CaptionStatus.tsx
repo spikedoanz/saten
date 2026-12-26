@@ -1,8 +1,8 @@
 import React, {useCallback, useEffect, useRef, useState} from "react";
 import {AppState, StyleSheet, View} from "react-native";
 import Svg, {Path, Rect} from "react-native-svg";
-import * as GatenCaptions from "../../native/GatenCaptions";
-import type {CaptionSessionState} from "../../native/GatenCaptions";
+import * as SatenCaptions from "../../native/SatenCaptions";
+import type {CaptionSessionState} from "../../native/SatenCaptions";
 import {PressableScale} from "../PressableScale";
 import {useTheme} from "../theme";
 
@@ -15,7 +15,7 @@ export function useCaptionStatus(focused: boolean): CaptionSessionState {
   const read = useCallback(() => {
     readSeq.current += 1;
     const seq = readSeq.current;
-    void GatenCaptions.getCaptionSettings()
+    void SatenCaptions.getCaptionSettings()
       .then((settings) => {
         if (seq !== readSeq.current) return;
         setSessionState(settings.sessionState);
@@ -35,7 +35,7 @@ export function useCaptionStatus(focused: boolean): CaptionSessionState {
         read();
       }
     });
-    const captionSub = GatenCaptions.onCaptionStateChanged((event) => {
+    const captionSub = SatenCaptions.onCaptionStateChanged((event) => {
       if (
         event.sessionState === "idle" ||
         event.sessionState === "starting" ||

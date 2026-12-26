@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,13 +7,13 @@
 /**
  * The in-app feedback sheet raised from Settings → App → Send feedback.
  *
- * Keeps Gaten's privacy contract intact: nothing is sent automatically, and the exact non-PII
+ * Keeps Saten's privacy contract intact: nothing is sent automatically, and the exact non-PII
  * app/Android summary included in bug reports is shown right in the dialog before the reader taps.
  */
 import React, {useEffect, useState} from "react";
 import {StyleSheet, Text, View} from "react-native";
-import * as GatenAppInfo from "../../native/GatenAppInfo";
-import type {DiagnosticsInfo} from "../../native/GatenAppInfo";
+import * as SatenAppInfo from "../../native/SatenAppInfo";
+import type {DiagnosticsInfo} from "../../native/SatenAppInfo";
 import {Button, Icon, IconBadge} from "../components";
 import {DialogShell} from "../DialogShell";
 import {useTheme} from "../theme";
@@ -25,7 +25,7 @@ import {
 } from "./feedback-links";
 
 const FEEDBACK_BODY =
-  "Found a bug or have an idea for Gaten? Reports open on GitHub — nothing is sent from the app automatically.";
+  "Found a bug or have an idea for Saten? Reports open on GitHub — nothing is sent from the app automatically.";
 
 export function FeedbackSheet({
   onDismiss,
@@ -39,7 +39,7 @@ export function FeedbackSheet({
 
   useEffect(() => {
     let cancelled = false;
-    void GatenAppInfo.getDiagnosticsInfo()
+    void SatenAppInfo.getDiagnosticsInfo()
       .then((info) => {
         if (!cancelled) setDiagnostics(info);
       })

@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -457,7 +457,7 @@ export function AnalyticsSection({
 /**
  * The switch between the sources one grid can show. Word tabs, as the design language has them: no
  * fill, no pill, the selected word in the accent over a short underline. Never a "both" choice — the
- * two sources count different things (Anki's distinct cards, Gaten's WaniKani reviews), and adding
+ * two sources count different things (Anki's distinct cards, Saten's WaniKani reviews), and adding
  * them would be a number nobody measured.
  */
 export function SourceTabs<T extends string>({

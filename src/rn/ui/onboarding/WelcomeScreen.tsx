@@ -1,11 +1,11 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 /**
- * The Welcome screen: ten seconds that say what Gaten does — see a word, open Gaten, circle it,
+ * The Welcome screen: ten seconds that say what Saten does — see a word, open Saten, circle it,
  * read it, add it to Anki — before the reader meets onboarding page 1.
  *
  * It is the state *before* page 1, never a step of its own: shown while the stored step is still 0
@@ -48,10 +48,10 @@ import Animated, {
 import {SafeAreaView, useSafeAreaInsets} from "react-native-safe-area-context";
 import Svg, {Ellipse, Path} from "react-native-svg";
 import {useTheme} from "../theme";
-import {GatenWordmark} from "../home/GatenWordmark";
+import {SatenWordmark} from "../home/SatenWordmark";
 import {Button} from "../components";
 import {APP_FONT, CONTENT_COLUMN, contentInsetFor, spacing} from "../tokens";
-import {G_MARK_PATH, G_MARK_VIEWBOX} from "./welcome-g-mark";
+import {S_MARK_PATH, S_MARK_STROKE, S_MARK_VIEWBOX} from "./welcome-s-mark";
 import {
   ADDED_LABEL,
   ADD_LABEL,
@@ -122,10 +122,17 @@ function AnkiMark({size}: {size: number}) {
 }
 
 /** The floating button's mark, at its ink box, untinted: the app's own Light mark. */
-function GMark({width, height}: {width: number; height: number}) {
+function SMark({width, height}: {width: number; height: number}) {
   return (
-    <Svg width={width} height={height} viewBox={G_MARK_VIEWBOX}>
-      <Path d={G_MARK_PATH} fill="#000000" fillRule="evenodd" />
+    <Svg width={width} height={height} viewBox={S_MARK_VIEWBOX}>
+      <Path
+        d={S_MARK_PATH}
+        fill="#000000"
+        stroke="#000000"
+        strokeWidth={S_MARK_STROKE}
+        strokeLinejoin="round"
+        fillRule="evenodd"
+      />
     </Svg>
   );
 }
@@ -141,7 +148,7 @@ function withAlpha(hex: string, alpha: number): string {
 /**
  * The artwork follows light/dark but not the reader's accent: onboarding is shown with the app's
  * default Indigo, so the stage's tones are fixed. Same values as `OnboardingArtwork`, from
- * `app/src/main/java/com/gaten/app/ui/theme/Color.kt` (IndigoLight / IndigoDark).
+ * `app/src/main/java/com/saten/app/ui/theme/Color.kt` (IndigoLight / IndigoDark).
  */
 const INDIGO_LIGHT = {accent: "#4338CA", onAccent: "#FFFFFF"};
 const INDIGO_DARK = {accent: "#A5B4FC", onAccent: "#111111"};
@@ -220,7 +227,7 @@ function Segment({
 
 /**
  * The Welcome screen. [out] is the flow's handoff clock: 0 while the screen owns the frame, 1 once
- * "Set up Gaten" has handed over to onboarding page 1 — the screen drifts out on it while the page
+ * "Set up Saten" has handed over to onboarding page 1 — the screen drifts out on it while the page
  * beneath drifts in, on the flow's own page-transition curve. [onStart] is the press.
  */
 export function WelcomeScreen({out, onStart}: {out: SharedValue<number>; onStart: () => void}) {
@@ -360,7 +367,7 @@ export function WelcomeScreen({out, onStart}: {out: SharedValue<number>; onStart
       <SafeAreaView style={{flex: 1}} edges={["top", "left", "right"]}>
         {/* The copy and the stage scroll when they cannot fit — a large text size on a short screen
             squeezes the stage out first, and whatever is left scrolls — while the footer stays
-            pinned below the scroller, so "Set up Gaten" is never pushed off the screen. */}
+            pinned below the scroller, so "Set up Saten" is never pushed off the screen. */}
         <ScrollView
           style={{flex: 1}}
           showsVerticalScrollIndicator={false}
@@ -376,7 +383,7 @@ export function WelcomeScreen({out, onStart}: {out: SharedValue<number>; onStart
                 marginTop: WORDMARK_TOP_OFFSET,
               }}
             >
-              <GatenWordmark />
+              <SatenWordmark />
             </View>
             <Text
               allowFontScaling={false}
@@ -511,7 +518,7 @@ export function WelcomeScreen({out, onStart}: {out: SharedValue<number>; onStart
                       />
                     </Animated.View>
 
-                    {/* The accent ellipse drawing around 合点, and the ring following its tip. */}
+                    {/* The accent ellipse drawing around 言葉, and the ring following its tip. */}
                     <Svg
                       width={STAGE_WIDTH}
                       height={STAGE_HEIGHT}
@@ -573,7 +580,7 @@ export function WelcomeScreen({out, onStart}: {out: SharedValue<number>; onStart
                         bubbleStyle,
                       ]}
                     >
-                      <GMark width={27} height={24} />
+                      <SMark width={18} height={26} />
                     </Animated.View>
                     <Animated.View
                       style={[
@@ -847,7 +854,7 @@ export function WelcomeScreen({out, onStart}: {out: SharedValue<number>; onStart
             {paddingHorizontal: inset, paddingBottom: insets.bottom + spacing.xl, paddingTop: spacing.l},
           ]}
         >
-          <Button label="Set up Gaten" fullWidth onPress={onStart} />
+          <Button label="Set up Saten" fullWidth onPress={onStart} />
         </View>
       </SafeAreaView>
     </Animated.View>

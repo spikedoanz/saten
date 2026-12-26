@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -12,7 +12,7 @@
  * is pinned to — set for a wrong answer, cleared for a right one.
  */
 import {useEffect, useRef, useState} from "react";
-import * as Haptics from "../../native/GatenHaptics";
+import * as Haptics from "../../native/SatenHaptics";
 import type {AnswerJudgement} from "./wanikani-cue";
 
 export function useJudgedAnswer<S>(

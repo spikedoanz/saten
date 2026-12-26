@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -22,8 +22,8 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
-import {GatenCardWebView} from "../../native/GatenCardWebView";
-import * as GatenWaniKani from "../../native/GatenWaniKani";
+import {SatenCardWebView} from "../../native/SatenCardWebView";
+import * as SatenWaniKani from "../../native/SatenWaniKani";
 import type {
   KanjiSubject,
   RadicalSubject,
@@ -31,7 +31,7 @@ import type {
   WaniKaniFailure,
   WaniKaniLookupResult,
   WaniKaniSubject,
-} from "../../native/GatenWaniKani";
+} from "../../native/SatenWaniKani";
 import {Button, Icon, IconButton} from "../components";
 import {
   FIRST_SECTION_GAP,
@@ -103,7 +103,7 @@ const FAILURE_COPY: Record<WaniKaniFailure, string> = {
   RATE_LIMITED: "WaniKani is limiting requests just now",
   SERVER: "WaniKani reported a server error",
   TOO_LARGE: "the answer was too large to keep",
-  MALFORMED: "WaniKani sent something Gaten could not read",
+  MALFORMED: "WaniKani sent something Saten could not read",
   STORAGE: "this device could not save the answer",
 };
 
@@ -182,10 +182,10 @@ export function WaniKaniPanel({
       try {
         const result =
           target.kind === "kanji"
-            ? await GatenWaniKani.lookupKanji(target.character, retryCount > 0)
+            ? await SatenWaniKani.lookupKanji(target.character, retryCount > 0)
             : target.kind === "vocabulary"
-              ? await GatenWaniKani.lookupVocabulary(target.word, retryCount > 0)
-              : await GatenWaniKani.lookupRadical(target.id, retryCount > 0);
+              ? await SatenWaniKani.lookupVocabulary(target.word, retryCount > 0)
+              : await SatenWaniKani.lookupRadical(target.id, retryCount > 0);
         if (!cancelled) {
           setAnswer({key: targetKey, result, failure: null});
         }
@@ -588,7 +588,7 @@ function AvailableContent({
 /**
  * The radical's SVG in the locked-down native card WebView; the document reloads only when it
  * differs (the native side caches on the document itself). The lock-down — no JavaScript, no
- * storage, no network, no navigation — lives in GatenCardWebViewManager.
+ * storage, no network, no navigation — lives in SatenCardWebViewManager.
  */
 function RadicalImage({
   svg,
@@ -603,7 +603,7 @@ function RadicalImage({
 }) {
   const document = useMemo(() => svgDocument(svg, dark), [svg, dark]);
   return (
-    <GatenCardWebView
+    <SatenCardWebView
       document={document}
       backgroundColor={background}
       mode="svg"

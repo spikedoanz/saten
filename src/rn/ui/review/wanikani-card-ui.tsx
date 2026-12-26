@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -18,7 +18,7 @@ import {StyleSheet, Text, View} from "react-native";
 import {spacing, typeScale} from "../tokens";
 import {useTheme} from "../theme";
 import {WANIKANI_TYPE_LABELS} from "./wanikani-labels";
-import type {WaniKaniLessonItem} from "../../native/GatenWaniKani";
+import type {WaniKaniLessonItem} from "../../native/SatenWaniKani";
 
 type SubjectType = WaniKaniLessonItem["type"];
 

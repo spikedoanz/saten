@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -14,9 +14,9 @@
  */
 import React, {useEffect, useState} from "react";
 import {Text, useWindowDimensions, View} from "react-native";
-import * as GatenHaptics from "../../native/GatenHaptics";
-import * as GatenTheme from "../../native/GatenTheme";
-import type {Accent, ThemeMode} from "../../native/GatenTheme";
+import * as SatenHaptics from "../../native/SatenHaptics";
+import * as SatenTheme from "../../native/SatenTheme";
+import type {Accent, ThemeMode} from "../../native/SatenTheme";
 import {PressableScale} from "../PressableScale";
 import {SwitchRow, SettingsGroup, SettingsPageScaffold, RowIcon} from "./settings-components";
 import {useTheme} from "../theme";
@@ -45,7 +45,7 @@ export function AppearanceSettingsScreen({onClose}: {onClose: () => void}) {
     void Promise.all(
       ACCENTS.map(async (accent) => ({
         accent,
-        primary: (await GatenTheme.colors(modeCandidate, accent)).primary,
+        primary: (await SatenTheme.colors(modeCandidate, accent)).primary,
       }))
     ).then((resolved) => {
       if (cancelled) return;
@@ -66,7 +66,7 @@ export function AppearanceSettingsScreen({onClose}: {onClose: () => void}) {
   const [soundsEnabled, setSoundsEnabled] = useState(false);
   useEffect(() => {
     let cancelled = false;
-    void GatenHaptics.getSoundsEnabled().then((v) => {
+    void SatenHaptics.getSoundsEnabled().then((v) => {
       if (!cancelled) setSoundsEnabled(v);
     });
     return () => {
@@ -77,9 +77,9 @@ export function AppearanceSettingsScreen({onClose}: {onClose: () => void}) {
   const toggleSounds = (next: boolean) => {
     if (next === soundsEnabled) return;
     setSoundsEnabled(next);
-    void GatenHaptics.setSoundsEnabled(next)
+    void SatenHaptics.setSoundsEnabled(next)
       .then(() => {
-        if (next) void GatenHaptics.play("answerRight").catch(() => {});
+        if (next) void SatenHaptics.play("answerRight").catch(() => {});
       })
       .catch(() => {});
   };

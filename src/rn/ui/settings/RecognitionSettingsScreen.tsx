@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -20,14 +20,14 @@
  */
 import React, {useEffect, useRef, useState} from "react";
 import {AppState, Text, View} from "react-native";
-import * as GatenPlatform from "../../native/GatenPlatform";
-import * as GatenRecognition from "../../native/GatenRecognition";
+import * as SatenPlatform from "../../native/SatenPlatform";
+import * as SatenRecognition from "../../native/SatenRecognition";
 import type {
   DownloadProgress,
   EngineStatus,
   RecognitionEngine,
   RecognitionSettings,
-} from "../../native/GatenRecognition";
+} from "../../native/SatenRecognition";
 import {Button, Icon} from "../components";
 import {ModelOptionsMenu} from "../ModelOptionsMenu";
 import {DeleteModelConfirmDialog} from "../DeleteModelConfirmDialog";
@@ -52,7 +52,7 @@ import {
 const ML_KIT: RecognitionEngine = "ml_kit";
 
 const HELP_PARAGRAPHS = [
-  "Every lookup reads the selection with the mode you choose here. Standard is included with Gaten, so text is read out of the box with nothing to download.",
+  "Every lookup reads the selection with the mode you choose here. Standard is included with Saten, so text is read out of the box with nothing to download.",
   "Enhanced is optional and downloads only when you press Download and confirm, then works offline. It is recommended for ordinary screen and novel text. Any connection works; Wi-Fi is recommended, and mobile data may incur charges.",
   "Standard finds the lines in every mode. When Enhanced cannot read a selection — it is not installed yet, or its read fails or holds no Japanese — Standard reads it instead.",
 ];
@@ -210,12 +210,12 @@ function EngineRow({
       {!engine.installed && progressShown != null && (
         <View style={{marginBottom: spacing.m, marginStart: 22 + spacing.m, gap: spacing.xs}}>
           <DownloadBar progress={progressShown} />
-          {GatenRecognition.canCancelDownload() && (
+          {SatenRecognition.canCancelDownload() && (
             <Button
               variant="text"
               label="Cancel"
               onPress={() => {
-                void GatenRecognition.cancelDownload().catch(() => {});
+                void SatenRecognition.cancelDownload().catch(() => {});
               }}
               fullWidth
             />
@@ -261,7 +261,7 @@ export function RecognitionSettingsScreen({onClose}: {onClose: () => void}) {
   // A download started here — or in onboarding, or before this screen opened — reports its bytes
   // through the module's own event, so the row shows the real percent rather than a static word.
   useEffect(() => {
-    const unsubscribe = GatenRecognition.subscribeDownloadProgress((next) => {
+    const unsubscribe = SatenRecognition.subscribeDownloadProgress((next) => {
       if (mounted.current) setProgress(next);
     });
     return () => unsubscribe();
@@ -272,13 +272,13 @@ export function RecognitionSettingsScreen({onClose}: {onClose: () => void}) {
   const refresh = () => {
     readSeq.current += 1;
     const seq = readSeq.current;
-    void GatenRecognition.getRecognitionSettings()
+    void SatenRecognition.getRecognitionSettings()
       .then((next) => {
         if (seq === readSeq.current && mounted.current) setSettings(next);
       })
       .catch(() => {
         if (seq === readSeq.current && mounted.current) {
-          void GatenPlatform.toast("Could not read text recognition settings.");
+          void SatenPlatform.toast("Could not read text recognition settings.");
         }
       });
   };
@@ -314,9 +314,9 @@ export function RecognitionSettingsScreen({onClose}: {onClose: () => void}) {
     readSeq.current += 1;
     setSaving(true);
     setSettings({...settings, mode});
-    void GatenRecognition.setRecognitionMode(mode)
+    void SatenRecognition.setRecognitionMode(mode)
       .catch(() => {
-        void GatenPlatform.toast("Could not save the recognition engine.");
+        void SatenPlatform.toast("Could not save the recognition engine.");
       })
       // Re-read once the save has settled, so the screen converges on what was persisted.
       .then(() => refresh())
@@ -334,7 +334,7 @@ export function RecognitionSettingsScreen({onClose}: {onClose: () => void}) {
     }
     setRequested(engine);
     setProgress(null);
-    void GatenRecognition.downloadRecognitionEngine(engine)
+    void SatenRecognition.downloadRecognitionEngine(engine)
       .then(() => {
         // Re-read rather than trust the response: a mode chosen while the download ran is the
         // newest truth, and refresh() applies only reads it started itself.
@@ -345,7 +345,7 @@ export function RecognitionSettingsScreen({onClose}: {onClose: () => void}) {
           error instanceof Error && error.message
             ? error.message
             : "The model could not be downloaded.";
-        void GatenPlatform.toast(message);
+        void SatenPlatform.toast(message);
         refresh();
       })
       .finally(() => {
@@ -399,7 +399,7 @@ export function RecognitionSettingsScreen({onClose}: {onClose: () => void}) {
     if (!mounted.current || deleting || saving || requested !== null) return;
     readSeq.current += 1;
     setDeleting(true);
-    void GatenRecognition.deleteOcrPack()
+    void SatenRecognition.deleteOcrPack()
       .then((next) => {
         if (mounted.current) {
           setSettings(next);
@@ -411,7 +411,7 @@ export function RecognitionSettingsScreen({onClose}: {onClose: () => void}) {
           error instanceof Error && error.message
             ? error.message
             : "The model could not be deleted.";
-        void GatenPlatform.toast(message);
+        void SatenPlatform.toast(message);
         refresh();
       })
       .finally(() => {

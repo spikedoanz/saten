@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -31,7 +31,7 @@ import {
 } from "react-native";
 import {KeyboardAvoidingView} from "react-native-keyboard-controller";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
-import * as GatenPlatform from "../../native/GatenPlatform";
+import * as SatenPlatform from "../../native/SatenPlatform";
 import {FieldLabel, TextField} from "../settings/settings-components";
 import {FAILURE_LABELS} from "../settings/WaniKaniSettingsScreen";
 import {CONTENT_COLUMN, contentInsetFor, spacing, typeScale} from "../tokens";
@@ -217,7 +217,7 @@ export function WaniKaniConnect({
               <Text
                 accessibilityRole="link"
                 onPress={() => {
-                  void GatenPlatform.openUrl(WANIKANI_TOKEN_URL).catch(() => {});
+                  void SatenPlatform.openUrl(WANIKANI_TOKEN_URL).catch(() => {});
                 }}
                 style={[typeScale.bodySmall, styles.link, {color: colors.accent, flex: 1}]}
               >

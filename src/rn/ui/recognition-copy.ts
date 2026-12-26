@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -13,7 +13,7 @@
  * docs/ocr-engines.md is the source of truth for any claim: the bundled reader is the Japanese text
  * recognizer, and the optional one is the recommended reader for ordinary screen and novel text.
  */
-import type {RecognitionEngine} from "../native/GatenRecognition";
+import type {RecognitionEngine} from "../native/SatenRecognition";
 
 export const STANDARD_ENGINE_SUMMARY = "Clear, regular text in standard fonts";
 

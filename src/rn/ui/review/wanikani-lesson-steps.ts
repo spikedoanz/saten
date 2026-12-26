@@ -10,7 +10,7 @@
  * Kept free of runtime imports — the lesson subject is imported for its type alone — so the rules
  * can be exercised on their own, without the bridges the store around them names.
  */
-import type {WaniKaniLessonItem} from "../../native/GatenWaniKani";
+import type {WaniKaniLessonItem} from "../../native/SatenWaniKani";
 
 /** One teaching step, in the fixed order a subject is taught in. */
 export type LessonStep = "meaning" | "reading" | "composition" | "examples";

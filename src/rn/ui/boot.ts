@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -13,7 +13,7 @@
  * a third sequential bridge hop. Starting it here makes it concurrent with the theme's own reads
  * while keeping a single in-flight request and the shell's fresh retry intact.
  */
-import * as GatenAppInfo from "../native/GatenAppInfo";
+import * as SatenAppInfo from "../native/SatenAppInfo";
 
 let primed: Promise<number> | null = null;
 
@@ -25,7 +25,7 @@ let primed: Promise<number> | null = null;
  */
 export function primeOnboardingStep(): Promise<number> {
   if (primed == null) {
-    const started = GatenAppInfo.getOnboardingStep();
+    const started = SatenAppInfo.getOnboardingStep();
     // The early start must not surface as an unhandled rejection before the shell consumes it.
     started.catch(() => {
       if (primed === started) {

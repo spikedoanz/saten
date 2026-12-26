@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,11 +7,11 @@
 /** The home screen's read-only view of Anki, WaniKani and locally opened dictionary entries. */
 import {useCallback, useEffect, useRef, useState} from "react";
 import {AppState} from "react-native";
-import * as Anki from "../../native/GatenAnki";
-import * as GatenDict from "../../native/GatenDict";
-import type {AnkiDeckResult} from "../../native/GatenAnki";
-import type {FrequentLookup} from "../../native/GatenDict";
-import type {WaniKaniFailure} from "../../native/GatenWaniKani";
+import * as Anki from "../../native/SatenAnki";
+import * as SatenDict from "../../native/SatenDict";
+import type {AnkiDeckResult} from "../../native/SatenAnki";
+import type {FrequentLookup} from "../../native/SatenDict";
+import type {WaniKaniFailure} from "../../native/SatenWaniKani";
 import {loadAnkiDecks, useAnkiDecks, type AnkiDecksState} from "../anki/useAnkiDecks";
 import {useWaniKaniStats} from "../analytics/useWaniKaniStats";
 import {primeRecentLookupHits} from "../search/searchStore";
@@ -316,7 +316,7 @@ export function useHomeDashboard(focused: boolean): HomeDashboardData {
     setFrequentLookupsStatus((current) => (current === "ready" ? "ready" : "loading"));
     setFrequentLookupsError(null);
     void (async () => {
-      const candidates = await GatenDict.frequentLookups(FREQUENT_CANDIDATES);
+      const candidates = await SatenDict.frequentLookups(FREQUENT_CANDIDATES);
       const ankiReady = await Anki.status().then((status) => status === "ready", () => false);
       const kept = await selectFrequent(
         candidates,
@@ -395,7 +395,7 @@ export function useHomeDashboard(focused: boolean): HomeDashboardData {
       }
       const saved = hiding.current
         .catch(() => {})
-        .then(() => GatenDict.hideFromFrequent(entryId));
+        .then(() => SatenDict.hideFromFrequent(entryId));
       hiding.current = saved;
       saved.then(
         () => {
@@ -525,7 +525,7 @@ export function useHomeDashboard(focused: boolean): HomeDashboardData {
       setFrequentLookups((rows) => restoreFrequent(rows, row, index, FREQUENT_SHOWN));
       const undone = hiding.current
         .catch(() => {})
-        .then(() => GatenDict.unhideFromFrequent(entryId));
+        .then(() => SatenDict.unhideFromFrequent(entryId));
       hiding.current = undone;
       undone.then(
         () => {
@@ -553,7 +553,7 @@ export function useHomeDashboard(focused: boolean): HomeDashboardData {
             }
           }
         }
-        await GatenDict.unhideFromFrequent(entryId);
+        await SatenDict.unhideFromFrequent(entryId);
         if (!failed) {
           clearPendingHidden(entryId);
           enterIntentsRef.current.set(entryId, {kind: "undo", direction: 1});

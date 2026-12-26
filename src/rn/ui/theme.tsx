@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -23,11 +23,11 @@ import React, {
   useState,
 } from "react";
 import {Alert, findNodeHandle, requireNativeComponent, useColorScheme, type ViewProps} from "react-native";
-import * as ThemeBridge from "../native/GatenTheme";
-import type {Accent, ThemeChoices, ThemeColorMap, ThemeMode} from "../native/GatenTheme";
+import * as ThemeBridge from "../native/SatenTheme";
+import type {Accent, ThemeChoices, ThemeColorMap, ThemeMode} from "../native/SatenTheme";
 
 /**
- * Gaten's own roles over the Material map. The action roles point at the accent — a button and the
+ * Saten's own roles over the Material map. The action roles point at the accent — a button and the
  * selected navigation pill are the same tone — while the named `accent`/`accentSubtle` aliases let a
  * screen say "accent" where the meaning is the accent itself rather than an action.
  */
@@ -83,7 +83,7 @@ interface ResolvedTheme {
 }
 
 const NativeThemeTransition = requireNativeComponent<ViewProps & {revision: number}>(
-  "GatenThemeTransition",
+  "SatenThemeTransition",
 );
 
 function reportSaveError(error: unknown) {

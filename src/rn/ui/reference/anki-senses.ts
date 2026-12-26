@@ -1,5 +1,5 @@
 /**
- * A Gaten Anki card's meaning field as dictionary senses: one per line and per top-level "; ", the
+ * A Saten Anki card's meaning field as dictionary senses: one per line and per top-level "; ", the
  * shape the dictionary's own `glosses` have, so the meaning section draws a card and a word alike.
  */
 const OPENERS = "([（";

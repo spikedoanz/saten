@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -13,11 +13,11 @@
  * exactly — the geometry, the scene boundaries, the easing and the fade windows — while the DOM
  * prototype itself is not. Time [t] runs 0..10, five two-second scenes:
  *
- *  1. 0-2  the reading sheet, なるほど、合点がいった。
- *  2. 2-4  the G button slides in and ripples at 2.8
- *  3. 4-6  the accent ellipse draws around 合点 (4.1-5.0), the word fills 14% at 5.0
+ *  1. 0-2  the reading sheet, わからない言葉がある。
+ *  2. 2-4  the S button slides in and ripples at 2.8
+ *  3. 4-6  the accent ellipse draws around 言葉 (4.1-5.0), the word fills 14% at 5.0
  *  4. 6-8  the result card rises (6.0-6.5)
- *  5. 8-10 the pill becomes ✓ Added at 8.4, 合点 arcs into the Anki mark (8.7-9.3), the +1
+ *  5. 8-10 the pill becomes ✓ Added at 8.4, 言葉 arcs into the Anki mark (8.7-9.3), the +1
  *          badge shows at 9.3, and everything fades out from 9.4
  *
  * The loop is the screen's only driver: one Reanimated shared value holding 0..10. Every number
@@ -36,24 +36,24 @@ export const LOOP_MS = SCENE_MS * SCENE_COUNT;
 /** The one caption per scene, cross-fading at the scene boundaries. */
 export const WELCOME_CAPTIONS: readonly string[] = [
   "See a word you don't know",
-  "Open Gaten",
-  "Circle it",
+  "Open Saten",
+  "Tap it",
   "See what it means",
   "Add it to Anki",
 ];
 
-/** The reading sheet's sentence, split so the word 合点 can be measured on its own. */
-export const SENTENCE_BEFORE = "なるほど、";
-export const SENTENCE_WORD = "合点";
-export const SENTENCE_AFTER = "がいった。";
+/** The reading sheet's sentence, split so the word 言葉 can be measured on its own. */
+export const SENTENCE_BEFORE = "わからない";
+export const SENTENCE_WORD = "言葉";
+export const SENTENCE_AFTER = "がある。";
 
 /** The one label the screen exposes; the stage and the captions are never announced. */
 export const WELCOME_LABEL =
-  "Gaten looks up words you circle on screen and saves them to Anki.";
+  "Saten looks up words on screen and saves them to Anki.";
 
 /** The result card's own copy, and the pill's two states. */
-export const MEANING_LINE = "understanding, consent";
-export const READING_LINE = "がてん";
+export const MEANING_LINE = "word, language, expression";
+export const READING_LINE = "ことば";
 export const ADD_LABEL = "Add to Anki";
 export const ADDED_LABEL = "✓ Added";
 export const PLUS_LABEL = "+1";
@@ -109,7 +109,7 @@ export function ellipseLength(rx: number, ry: number): number {
 }
 
 /**
- * The word's box before the sentence has been measured: なるほど、 is five full-width glyphs at the
+ * The word's box before the sentence has been measured: わからない is five full-width glyphs at the
  * sentence's 24 dp, so the word starts at 20 + 5 * 24 and is two full-width glyphs wide. The
  * screen replaces it with the real measurement on the first layout pass; the fallback only covers
  * the frames before that, and the tests.
@@ -147,7 +147,7 @@ export interface WelcomeFrame {
   /** The Anki mark, in from 8.0-8.3, bumping at 9.2-9.5. */
   ankiOpacity: number;
   ankiScale: number;
-  /** The 合点 card arcing into the mark, 8.7-9.3 s. */
+  /** The 言葉 card arcing into the mark, 8.7-9.3 s. */
   flyOpacity: number;
   flyX: number;
   flyY: number;

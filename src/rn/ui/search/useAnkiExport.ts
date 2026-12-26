@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -15,7 +15,7 @@
  * under the same configuration.
  */
 import {useSyncExternalStore} from "react";
-import * as GatenAnki from "../../native/GatenAnki";
+import * as SatenAnki from "../../native/SatenAnki";
 import type {
   AnkiCardImageMode,
   AnkiCardInput,
@@ -23,10 +23,10 @@ import type {
   AnkiPreferencesResult,
   AnkiStatus,
   RemovalPlan,
-} from "../../native/GatenAnki";
-import type {SentenceBox} from "../../native/GatenLookupSheet";
-import * as GatenHaptics from "../../native/GatenHaptics";
-import {displayHeadword, type SearchResult} from "../../native/GatenDict";
+} from "../../native/SatenAnki";
+import type {SentenceBox} from "../../native/SatenLookupSheet";
+import * as SatenHaptics from "../../native/SatenHaptics";
+import {displayHeadword, type SearchResult} from "../../native/SatenDict";
 import {notesAddedSince} from "./frequentLookups";
 
 /** How long the "Added ✓" cue stays on the button after a note was written. */
@@ -358,8 +358,8 @@ async function resolveAddCard(
   }
   if (card.imageMode === "spotlight" || card.imageMode === "full") {
     const available =
-      typeof GatenAnki.hasScreenshot === "function"
-        ? await GatenAnki.hasScreenshot().catch(() => false)
+      typeof SatenAnki.hasScreenshot === "function"
+        ? await SatenAnki.hasScreenshot().catch(() => false)
         : false;
     return available ? card : {...card, imageMode: "none"};
   }
@@ -371,8 +371,8 @@ async function readConfig(): Promise<{
   settings: AnkiPreferencesResult;
 }> {
   const [status, settings] = await Promise.all([
-    GatenAnki.status(),
-    GatenAnki.getPreferences(),
+    SatenAnki.status(),
+    SatenAnki.getPreferences(),
   ]);
   return {status, settings};
 }
@@ -399,7 +399,7 @@ export async function prepareExport(entry: ExportEntry, context?: ExportContext)
   setExport(entry.id, attempt);
   let duplicate = false;
   try {
-    duplicate = await GatenAnki.isDuplicate(buildAnkiCard(entry, context, settings));
+    duplicate = await SatenAnki.isDuplicate(buildAnkiCard(entry, context, settings));
   } catch {
     duplicate = false;
   }
@@ -438,7 +438,7 @@ export async function addToAnki(entry: ExportEntry, context?: ExportContext): Pr
   let next: ExportState;
   try {
     const card = await resolveAddCard(entry, context, settings);
-    const result = await GatenAnki.addNote(card);
+    const result = await SatenAnki.addNote(card);
     next =
       result === "added"
         ? {kind: "done", outcome: "added"}
@@ -506,7 +506,7 @@ export async function requestRemoval(entry: ExportEntry, context?: ExportContext
   const {outcome} = current;
   const savedSettings = state.exports[entry.id]?.settings ?? state.ankiSettings;
   await runRemoval(entry.id, outcome, async () => {
-    const plan = await GatenAnki.removalPlan(buildAnkiCard(entry, context, savedSettings));
+    const plan = await SatenAnki.removalPlan(buildAnkiCard(entry, context, savedSettings));
     return plan.notes.length === 0 && plan.keptMatches === 0
       ? {kind: "idle"}
       : {kind: "done", outcome, confirm: plan};
@@ -522,14 +522,14 @@ export async function confirmRemoval(entry: ExportEntry, context?: ExportContext
   const savedSettings = state.exports[entry.id]?.settings ?? state.ankiSettings;
   await runRemoval(entry.id, outcome, async () => {
     const card = buildAnkiCard(entry, context, savedSettings);
-    await GatenAnki.removeNotes(
+    await SatenAnki.removeNotes(
       card,
       confirm.notes.map((note) => note.noteId),
     );
-    void GatenHaptics.play("confirm").catch(() => {});
+    void SatenHaptics.play("confirm").catch(() => {});
     const stillThere =
       confirm.keptMatches > 0 &&
-      (await GatenAnki.isDuplicate(card).catch(() => false));
+      (await SatenAnki.isDuplicate(card).catch(() => false));
     return stillThere ? {kind: "done", outcome: "duplicate"} : {kind: "idle"};
   });
 }
@@ -563,14 +563,14 @@ export async function undoAdd(
   const savedSettings = state.exports[entry.id]?.settings ?? state.ankiSettings;
   await runRemoval(entry.id, "added", async () => {
     const card = buildAnkiCard(entry, context, savedSettings);
-    const plan = await GatenAnki.removalPlan(card);
+    const plan = await SatenAnki.removalPlan(card);
     const noteIds = notesAddedSince(plan.notes, since);
     if (noteIds == null) {
       result = {removed: false, error: "It was already in Anki before this add."};
       return {kind: "done", outcome: "added"};
     }
     if (noteIds.length > 0) {
-      await GatenAnki.removeNotes(card, noteIds);
+      await SatenAnki.removeNotes(card, noteIds);
     }
     result = {removed: noteIds.length > 0};
     return {kind: "idle"};
@@ -595,8 +595,8 @@ export function cancelRemoval(entryId: number): void {
 }
 
 function celebrate(entryId: number) {
-  void GatenHaptics.play("confirm").catch(() => {});
-  void GatenHaptics.play("added").catch(() => {});
+  void SatenHaptics.play("confirm").catch(() => {});
+  void SatenHaptics.play("added").catch(() => {});
   set({celebrating: entryId});
   setTimeout(() => {
     if (state.celebrating === entryId) {

@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -14,7 +14,7 @@ import {
 } from "react-native";
 import Animated, {FadeInDown, FadeOutDown, useReducedMotion} from "react-native-reanimated";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
-import * as UpdateBridge from "../native/GatenUpdate";
+import * as UpdateBridge from "../native/SatenUpdate";
 import {Button, Icon, IconButton} from "./components";
 import type {IconName} from "./icons";
 import {useTheme} from "./theme";
@@ -47,8 +47,8 @@ const PROMPT_CONFIG: Record<UpdateBridge.UpdatePrompt, PromptConfig> = {
   },
   play_handoff: {
     message: "Update via Google Play",
-    detail: "If you started the update, Google Play will continue it in the background. You can close Gaten.",
-    action: {label: "View progress", accessibilityHint: "Opens Gaten in Google Play to check the update"},
+    detail: "If you started the update, Google Play will continue it in the background. You can close Saten.",
+    action: {label: "View progress", accessibilityHint: "Opens Saten in Google Play to check the update"},
     icon: "download",
     tone: "primary",
   },

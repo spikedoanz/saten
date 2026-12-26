@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -26,7 +26,7 @@ import {ReferenceMeanings} from "../reference/ReferenceMeanings";
 import {ReferenceExampleList} from "../reference/ReferenceExamples";
 import {PronunciationButton} from "./PronunciationButton";
 import {DETAIL_TAB_LABELS, defaultDetailTab, detailTabs, type DetailTab} from "./wanikani-detail-tabs";
-import type {WaniKaniComponent, WaniKaniReviewItem} from "../../native/GatenWaniKani";
+import type {WaniKaniComponent, WaniKaniReviewItem} from "../../native/SatenWaniKani";
 
 /** What the details read from a subject; a lesson item also names what it is built from. */
 type AnswerSubject = Pick<

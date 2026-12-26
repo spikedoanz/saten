@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -21,7 +21,7 @@
  *
  * The trigger and the dialog are separate pieces because one host needs them apart. The review flow
  * replaces the screen under the dialog while the reader is away — AnkiDroid's own installation and
- * setup happen outside Gaten, and the screen comes back re-read — and a dialog mounted inside that
+ * setup happen outside Saten, and the screen comes back re-read — and a dialog mounted inside that
  * screen would be unmounted with it. The review screen keeps the dialog above the step it draws, so
  * the reader returns to the block they left.
  */
@@ -31,8 +31,8 @@ import {Button, Icon, IconButton} from "../components";
 import {DialogShell} from "../DialogShell";
 import {PressableScale} from "../PressableScale";
 import {getAnkiDecks, loadAnkiDecks, useAnkiDecksState} from "../anki/useAnkiDecks";
-import * as GatenAnki from "../../native/GatenAnki";
-import * as GatenPlatform from "../../native/GatenPlatform";
+import * as SatenAnki from "../../native/SatenAnki";
+import * as SatenPlatform from "../../native/SatenPlatform";
 import {ANKI_STORE_URL} from "../anki/anki-actions";
 import {shape, spacing, typeScale} from "../tokens";
 import {useTheme} from "../theme";
@@ -116,16 +116,16 @@ function ExternalLink({
   const open = () => {
     setOpenFailed(false);
     setCopyFailed(false);
-    void GatenPlatform.openUrl(url)
+    void SatenPlatform.openUrl(url)
       .then((opened) => setOpenFailed(!opened))
       .catch(() => setOpenFailed(true));
   };
 
   const copy = () => {
     setCopyFailed(false);
-    void GatenPlatform.copyToClipboard(url)
+    void SatenPlatform.copyToClipboard(url)
       .then((copied) => {
-        if (copied) void GatenPlatform.toast("Link copied");
+        if (copied) void SatenPlatform.toast("Link copied");
         else setCopyFailed(true);
       })
       .catch(() => setCopyFailed(true));
@@ -165,7 +165,7 @@ function ExternalLink({
 
 /**
  * WaniKani's three steps: open the site's token page, create a token with every permission selected,
- * and paste it in here. The permission step has no control of its own — no Gaten action can tick a
+ * and paste it in here. The permission step has no control of its own — no Saten action can tick a
  * box on wanikani.com — so it states the instruction and nothing more.
  */
 function WaniKaniSetup({onOpenTokenForm}: {onOpenTokenForm: () => void}) {
@@ -192,7 +192,7 @@ function WaniKaniSetup({onOpenTokenForm}: {onOpenTokenForm: () => void}) {
 
       <StepDivider />
 
-      <SetupBlock number={3} title="Connect Gaten">
+      <SetupBlock number={3} title="Connect Saten">
         <Text style={[styles.body, {color: colors.onSurfaceVariant}]}>
           Paste into ‘Personal access token’, then tap ‘Connect WaniKani’.
         </Text>
@@ -205,7 +205,7 @@ function WaniKaniSetup({onOpenTokenForm}: {onOpenTokenForm: () => void}) {
 }
 
 /**
- * AnkiDroid's two steps: install the app, then let Gaten read it. Both stay visible whatever is
+ * AnkiDroid's two steps: install the app, then let Saten read it. Both stay visible whatever is
  * known, because the reader is reading the whole path — only the controls and the copy that answers
  * the known state change. What the reader does *inside* Anki is Anki's own business: step 1 carries
  * the store link and, when the collection is not set up yet, the way into the app; choosing a deck
@@ -249,7 +249,7 @@ function AnkiSetup() {
 
   const openTheApp = () => {
     setOpenFailed(false);
-    void GatenAnki.openAnkiDroid()
+    void SatenAnki.openAnkiDroid()
       .then((opened) => {
         if (!opened) setOpenFailed(true);
       })
@@ -258,7 +258,7 @@ function AnkiSetup() {
 
   const allowAccess = () => {
     setPermissionMessage(null);
-    void GatenAnki.requestPermission()
+    void SatenAnki.requestPermission()
       .then((granted) => {
         if (granted) {
           // The shared deck state is what knows about the collection now; read it again rather than
@@ -313,9 +313,9 @@ function AnkiSetup() {
 
       <StepDivider />
 
-      <SetupBlock number={2} title="Connect Gaten">
+      <SetupBlock number={2} title="Connect Saten">
         <Text style={[styles.body, {color: colors.onSurfaceVariant}]}>
-          Let Gaten read your collection and save cards.
+          Let Saten read your collection and save cards.
         </Text>
         {read === "needsPermission" && (
           <View style={styles.action}>

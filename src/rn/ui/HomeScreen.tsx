@@ -1,5 +1,5 @@
 /**
- * Gaten
+ * Saten
  * Copyright (C) 2026 Anurag Raut
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -29,11 +29,10 @@ import Animated, {
   useReducedMotion,
 } from "react-native-reanimated";
 import {Icon} from "./components";
-import {SupportPrompt} from "./support/SupportPrompt";
 import {useTheme} from "./theme";
 import {BOTTOM_BAR_HEIGHT, CONTENT_COLUMN, contentInsetFor, MAX_CONTENT_WIDTH, PAGE_EASING_REANIMATED, spacing} from "./tokens";
 import {HomeDashboard} from "./home/HomeDashboard";
-import {GatenWordmark, wordmarkLineHeight} from "./home/GatenWordmark";
+import {SatenWordmark, wordmarkLineHeight} from "./home/SatenWordmark";
 import {CaptionStatusButton, useCaptionStatus} from "./home/CaptionStatus";
 import {LookupStatusButton, useLookupStatus} from "./home/LookupStatus";
 import {
@@ -48,7 +47,7 @@ import {
 } from "./search/searchParts";
 import {PressableScale} from "./PressableScale";
 import * as store from "./search/searchStore";
-import {displayHeadword, type SearchResult} from "../native/GatenDict";
+import {displayHeadword, type SearchResult} from "../native/SatenDict";
 import {
   addedFrequentMessage,
   hiddenFrequentMessage,
@@ -325,8 +324,8 @@ export function HomeScreen({
                   : undefined}
                 exiting={FadeOutUp.duration(motionDuration).easing(PAGE_EASING_REANIMATED)}
               >
-                <View accessible accessibilityRole="header" accessibilityLabel="Gaten">
-                  <GatenWordmark />
+                <View accessible accessibilityRole="header" accessibilityLabel="Saten">
+                  <SatenWordmark />
                 </View>
                 <View style={styles.brandSpacer} />
                 <CaptionStatusButton
@@ -429,9 +428,6 @@ export function HomeScreen({
           scrollEventThrottle={16}
         />
       </KeyboardAvoidingView>
-      {/* Only while Home is the screen on show: the same gate that keeps it off a pushed page's
-          dialogs keeps it off another tab, so it can never stack on a dialog the reader raised. */}
-      {focused && <SupportPrompt />}
       {focused && !searchMode && home.frequentNotice != null ? (
         <FrequentSnackbar
           notice={home.frequentNotice}
